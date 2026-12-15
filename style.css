@@ -78,6 +78,7 @@ h1,h2,h3,h4,p{margin:0}
 a.case-card:hover h2{color:var(--text)}
 
 @media (width < 900px){
+  .chips{max-width:460px}
   .case-card__visual--shot-corner,.case-card__visual--shot-bottom{flex:none;width:min(640px,100% - 48px);height:auto;margin:40px auto 0;padding:0;align-items:center;border-radius:14px 14px 0 0}
   .case-card__visual--shot-corner img,.case-card__visual--shot-bottom img{border-radius:0}
   .case-card__visual--shot-bottom{aspect-ratio:1360 / 977}
@@ -87,6 +88,7 @@ a.case-card:hover h2{color:var(--text)}
 }
 
 @media (max-width:479px){
+  .chips{max-width:343px}
   .case-card__visual--row{aspect-ratio:1200 / 1120}
 }
 
