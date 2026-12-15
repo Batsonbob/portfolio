@@ -21,6 +21,7 @@ img,video{display:block;max-width:100%;height:auto}
 a{color:var(--text);text-decoration:none;transition:color .15s}
 :focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
 h1,h2,h3,h4,p{margin:0}
+.nowrap{white-space:nowrap}
 .wrap{max-width:1360px;margin:0 auto;padding:0 var(--pad)}
 .visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .site-header a,.case-card__link{padding:4px 8px;border-radius:10px}
@@ -121,6 +122,11 @@ a.case-card:hover h2{color:var(--text)}
 .case-hero__visual--full{padding:0}
 .case-hero__visual--full img{max-width:none;border-radius:0;max-height:640px;object-fit:cover}
 .case-hero__visual--uncropped img{max-height:none;object-fit:contain}
+.case-stats{position:relative;margin:0;padding:clamp(22px,2.2vw,32px) clamp(24px,4vw,64px) clamp(28px,3vw,44px);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px clamp(20px,3vw,48px)}
+.case-stats::before{content:"";position:absolute;top:0;left:clamp(24px,4vw,64px);right:clamp(24px,4vw,64px);height:1px;background:rgba(255,255,255,.12)}
+.case-stats div{display:flex;flex-direction:column-reverse;justify-content:flex-end;gap:8px}
+.case-stats dt{font-size:17px;line-height:25px;color:var(--soft)}
+.case-stats dd{margin:0;font-size:clamp(34px,3.4vw,50px);line-height:1.1;font-weight:500;letter-spacing:-.03em;color:var(--pc);white-space:nowrap}
 
 .case-meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:24px 40px;padding:40px clamp(8px,2vw,24px);border-bottom:1px solid var(--line)}
 .case-meta dt{font-size:14px;line-height:20px;color:var(--muted)}
@@ -218,5 +224,9 @@ a.next-case:hover{color:var(--text)}
   .toggle__body{padding:0 18px 18px 18px}
   .case-card:nth-child(even){flex-direction:row}
   .case-hero__intro{font-size:18px;line-height:28px}
+  .case-stats{grid-template-columns:1fr;gap:14px}
+  .case-stats div{display:grid;grid-template-columns:var(--stat-w,104px) minmax(0,1fr);gap:16px;align-items:center}
+  .case-stats dt{font-size:16px;line-height:23px}
+  .case-stats dd{order:-1;font-size:32px}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
