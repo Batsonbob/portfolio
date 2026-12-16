@@ -114,7 +114,6 @@ a.case-card:hover h2{color:var(--text)}
   .case-card__visual--phones{-webkit-mask-image:linear-gradient(90deg,#000 72%,transparent 99%);mask-image:linear-gradient(90deg,#000 72%,transparent 99%)}
   .case-card__visual--phones img{inset:0;width:100%;height:100%;transform:none}
   .case-card.t-adaptika{--case-height:35.2cqw}
-  .case-card.t-fly{--case-height:37.5cqw}
   .case-card.t-hoper{--case-height:31cqw}
 }
 
