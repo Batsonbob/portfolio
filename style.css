@@ -206,7 +206,38 @@ details.toggle > summary:hover{color:var(--pc)}
 .next-case__line{display:block;margin-top:10px;color:var(--soft)}
 .next-case__arrow{font-size:40px;line-height:40px;color:var(--accent)}
 a.next-case:hover{color:var(--text)}
-.case-card:is(:hover,:focus-visible,:active),.next-case:is(:hover,:focus-visible,:active){box-shadow:0 0 0 1px rgba(255,255,255,.24),0 0 24px rgba(255,255,255,.18)}
+.case-card,.next-case{transition:box-shadow .3s ease}
+.case-card:is(:hover,:focus-visible,:active),.next-case:is(:hover,:focus-visible,:active){box-shadow:0 0 32px rgba(255,255,255,.2)}
+
+/* ---------- motion ---------- */
+.case-card{--ease:cubic-bezier(.22,1,.36,1)}
+.case-card__visual img{scale:var(--zoom,1);transition:scale .8s var(--ease)}
+.case-card__link span{display:inline-block;transition:translate .5s var(--ease)}
+@media (hover:hover) and (prefers-reduced-motion:no-preference){
+  .case-card:hover{--zoom:1.035}
+  .case-card:hover .case-card__link span{translate:8px 0}
+}
+
+/* появление на главной: класс anim ставит скрипт в <head>, без него всё видно сразу */
+@keyframes anim-letter{from{opacity:0;filter:blur(6px)}}
+@keyframes anim-rise{from{opacity:0;translate:0 12px}}
+.anim-word{display:inline-block;white-space:nowrap}
+.anim-word .anim-part{display:inline-block;white-space:pre}
+.anim:not(.anim-go) .intro > *{opacity:0}
+.anim-go .anim-part{animation:anim-letter .45s cubic-bezier(.22,1,.36,1) both}
+.anim-go .intro__photo{animation:anim-rise .55s ease both}
+.anim-go .chips li{animation:anim-rise .5s ease both}
+.anim-go .intro__cases{animation:anim-rise .5s ease 1.05s both}
+
+.anim :is(.case-card,.cta):not(.is-in){opacity:0;translate:0 32px}
+.anim .case-card:not(.is-in){--zoom:1.08}
+.anim .case-card:not(.is-in) .case-card__text > *{opacity:0;translate:0 16px;filter:blur(4px)}
+.anim :is(.case-card,.cta).is-in{transition:opacity .7s ease var(--d,0s),translate .8s cubic-bezier(.22,1,.36,1) var(--d,0s),box-shadow .3s ease}
+.anim .case-card.is-in .case-card__text > *{transition:opacity .55s ease,translate .7s var(--ease),filter .55s ease;transition-delay:calc(var(--d,0s) + var(--step,.12s))}
+.case-card__text > :nth-child(2){--step:.19s}
+.case-card__text > :nth-child(3){--step:.26s}
+.case-card__text > :nth-child(4){--step:.33s}
+.anim .is-now,.anim .is-now *{transition:none!important}
 
 /* ---------- lightbox ---------- */
 .lightbox{padding:0;border:0;background:transparent;max-width:none;max-height:none;width:100vw;height:100vh}
