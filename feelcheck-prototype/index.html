@@ -41,7 +41,7 @@ button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:tra
 .pw{position:relative}
 .phone{position:absolute;left:0;top:0;width:414px;height:868px;padding:12px;border-radius:56px;background:#140D0C;box-shadow:0 0 0 1.5px #3B2A27,0 40px 80px -30px rgba(60,20,14,.55);transform-origin:0 0}
 @media (max-width:899px){.wrap{grid-template-columns:1fr;justify-items:center;gap:20px}.side{justify-self:center;max-width:520px;gap:14px;text-align:center;justify-items:center}.steps,.note{display:none}.side h1{font-size:32px}.lede{font-size:15px}}
-html.emb{color-scheme:normal}body.emb{background:transparent}body.emb .scr{pointer-events:none}body.emb .side{display:none}body.emb .wrap{grid-template-columns:1fr;justify-items:center;padding:8px}
+html.emb{color-scheme:normal}body.emb{background:transparent}body.emb .scr{pointer-events:none}body.emb .side{display:none}body.emb .wrap{grid-template-columns:1fr;justify-items:center;align-content:start;padding:0;min-height:0}
 </style>
 
 <div class="wrap">
@@ -511,7 +511,7 @@ let k=1;
 function fit(){
   const emb=document.body.classList.contains('emb'),small=innerWidth<500,narrow=innerWidth<900;
   const W=small?390:414,H=small?844:868;
-  const aw=innerWidth-(small?16:32),ah=innerHeight-(emb?16:narrow?150:48);
+  const aw=emb?innerWidth:innerWidth-(small?16:32),ah=emb?innerHeight:innerHeight-(narrow?150:48);
   phone.style.padding=small?'0':'';phone.style.borderRadius=small?'44px':'';
   k=narrow&&!emb?Math.min(1,aw/W,Math.max(ah,H*.62)/H):Math.min(1,aw/W,ah/H);
   phone.style.transform=`scale(${k})`;phone.style.width=W+'px';phone.style.height=H+'px';
