@@ -177,7 +177,7 @@ a.case-card:hover h2{color:var(--text)}
 .prose figure img.is-small{width:auto;max-width:100%}
 .prose figcaption{margin-top:10px;font-size:15px;line-height:22px;color:var(--muted)}
 .prose .proto{display:flex;justify-content:center;padding:28px 16px;background:var(--bg);border-radius:var(--r-xl)}
-.prose .proto iframe{display:block;width:100%;max-width:520px;height:760px;border:0;background:transparent}
+.prose .proto iframe{display:block;width:100%;max-width:520px;height:760px;border:0;background:transparent;pointer-events:none}
 .prose p.proto__open{margin-top:14px;font-size:15px;line-height:22px}
 .prose figure.is-icon img{width:auto;max-height:160px;background:none;border-radius:0}
 .cols{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:20px;align-items:start}

@@ -41,7 +41,7 @@ button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:tra
 .pw{position:relative}
 .phone{position:absolute;left:0;top:0;width:414px;height:868px;padding:12px;border-radius:56px;background:#140D0C;box-shadow:0 0 0 1.5px #3B2A27,0 40px 80px -30px rgba(60,20,14,.55);transform-origin:0 0}
 @media (max-width:899px){.wrap{grid-template-columns:1fr;justify-items:center;gap:20px}.side{justify-self:center;max-width:520px;gap:14px;text-align:center;justify-items:center}.steps,.note{display:none}.side h1{font-size:32px}.lede{font-size:15px}}
-html.emb{color-scheme:normal}body.emb{background:transparent}body.emb .side{display:none}body.emb .wrap{grid-template-columns:1fr;justify-items:center;padding:8px}
+html.emb{color-scheme:normal}body.emb{background:transparent}body.emb .scr{pointer-events:none}body.emb .side{display:none}body.emb .wrap{grid-template-columns:1fr;justify-items:center;padding:8px}
 </style>
 
 <div class="wrap">
@@ -656,7 +656,7 @@ async function play(){
 }
 function stop(){run++;T.classList.remove('show','down');$('#auto span').textContent='Автопоказ'}
 $('#auto').addEventListener('click',()=>{$('#auto span').textContent==='Стоп'?stop():play()});
-scr.addEventListener('pointerdown',e=>{if(e.isTrusted&&$('#auto span').textContent==='Стоп')stop()},true);
+scr.addEventListener('pointerdown',e=>{if(e.isTrusted&&!document.body.classList.contains('emb')&&$('#auto span').textContent==='Стоп')stop()},true);
 
 /* старт */
 function start(d){
