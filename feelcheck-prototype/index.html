@@ -41,7 +41,7 @@ button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:tra
 .pw{position:relative}
 .phone{position:absolute;left:0;top:0;width:414px;height:868px;padding:12px;border-radius:56px;background:#140D0C;box-shadow:0 0 0 1.5px #3B2A27,0 40px 80px -30px rgba(60,20,14,.55);transform-origin:0 0}
 @media (max-width:899px){.wrap{grid-template-columns:1fr;justify-items:center;gap:20px}.side{justify-self:center;max-width:520px;gap:14px;text-align:center;justify-items:center}.steps,.note{display:none}.side h1{font-size:32px}.lede{font-size:15px}}
-body.emb{background:transparent}body.emb .side{display:none}body.emb .wrap{grid-template-columns:1fr;justify-items:center;padding:8px}
+html.emb{color-scheme:normal}body.emb{background:transparent}body.emb .side{display:none}body.emb .wrap{grid-template-columns:1fr;justify-items:center;padding:8px}
 </style>
 
 <div class="wrap">
@@ -663,7 +663,7 @@ function start(d){
   renderWeek();
   window.claude?.hot?.snapshot?.(()=>({cur:st.cur,cat:st.cat,sit:st.sit,chips:[...st.chips],saved:st.saved,time:st.time,view:st.view}));
   const h=location.hash.slice(1);
-  if(h==='embed')document.body.classList.add('emb');
+  if(h==='embed'){document.body.classList.add('emb');document.documentElement.classList.add('emb')}
   fit();
   if(d&&d.cur&&d.cur!=='home'){st.cat=d.cat||null;st.sit=d.sit||null;(d.chips||[]).forEach(c=>st.chips.add(c));st.saved=!!d.saved;st.time=d.time||'';st.view=d.view||'week';$('#splash').classList.add('off');show(d.cur,false)}
   else if(h!=='auto'&&h!=='embed')splash();
