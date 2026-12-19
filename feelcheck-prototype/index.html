@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Прототип Feel check</title>
+<meta name="claude:search" content="Кликабельный анимированный прототип мобильного приложения Feel check в рамке телефона. Пользователь проходит проверку состояния: выбирает тему, ситуацию и ощущения в теле, а в конце видит экран эмоции «Гнев» с раскрывающимися по скроллу блоками и календарь с новой записью. Начинается с заставки с логотипом. Есть автопоказ сценария с пальцем-указателем. Похоже на интерактивный макет из Figma или Protopie.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geologica:wght@500;600;700&family=Onest:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#F3E3DE,#1B1110);--ink:light-dark(#3E2420,#F6E7E3);--mut:light-dark(#7A5953,#C9A9A3);--line:light-dark(#E3CCC6,#3A2622);--card:light-dark(#FFF8F5,#261917);--acc:#6F4036;--e:cubic-bezier(.22,.8,.24,1);--soft:cubic-bezier(.25,.8,.25,1);--hd:'Geologica',system-ui,sans-serif;--tx:'Onest',system-ui,sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--tx);overflow-x:clip}
+button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:2px solid #E9A27F;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.wrap{min-height:100%;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(24px,5vw,72px);align-items:center;max-width:1240px;margin:0 auto;padding:24px max(16px,4vw)}
+.side{display:grid;gap:22px;max-width:440px;justify-self:end}
+.side h1{margin:0;font:700 clamp(36px,4.4vw,52px)/1.05 var(--hd);letter-spacing:-.02em;display:flex;align-items:center;gap:10px}
+.side h1 i{width:16px;height:16px;border-radius:50%;background:#F2B97E;display:inline-block}
+.lede{margin:0;font-size:17px;color:var(--mut)}
+.ctrl{display:flex;flex-wrap:wrap;gap:10px}
+.cb{height:48px;padding:0 20px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);font-weight:600;display:inline-flex;align-items:center;gap:8px}
+.cb.pri{background:var(--acc);border-color:var(--acc);color:#fff}
+.cb svg{width:18px;height:18px}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.steps button{width:100%;display:flex;align-items:center;gap:12px;padding:8px 12px;border:0;border-radius:14px;background:none;text-align:left;color:var(--mut);font-weight:500}
+.steps button b{width:26px;height:26px;border-radius:50%;border:1.5px solid var(--line);display:grid;place-items:center;font:600 13px var(--tx);flex:none}
+.steps li.on button{background:var(--card);color:var(--ink)}
+.steps li.on b{background:var(--acc);border-color:var(--acc);color:#fff}
+.steps li.done b{border-color:var(--acc);color:var(--ink)}
+.note{margin:0;font-size:14px;color:var(--mut)}
+.pw{position:relative}
+.phone{position:absolute;left:0;top:0;width:414px;height:868px;padding:12px;border-radius:56px;background:#140D0C;box-shadow:0 0 0 1.5px #3B2A27,0 40px 80px -30px rgba(60,20,14,.55);transform-origin:0 0}
+@media (max-width:899px){.wrap{grid-template-columns:1fr;justify-items:center;gap:20px}.side{justify-self:center;max-width:520px;gap:14px;text-align:center;justify-items:center}.steps,.note{display:none}.side h1{font-size:32px}.lede{font-size:15px}}
+body.emb{background:transparent}body.emb .side{display:none}body.emb .wrap{grid-template-columns:1fr;justify-items:center;padding:8px}
+</style>
+
+<div class="wrap">
+  <div class="side">
+    <h1>feel check<i></i></h1>
+    <p class="lede">Кликабельный прототип мини-приложения: от ситуации и ощущений в теле к названию эмоции. Этот сценарий ведёт к гневу.</p>
+    <div class="ctrl">
+      <button class="cb pri" id="auto" type="button"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l10.5-6.5z"/></svg><span>Автопоказ</span></button>
+      <button class="cb" id="again" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.8 12a8.2 8.2 0 1 0 2.4-5.8"/><path d="M3.5 3.8v4.4h4.4"/></svg>Сначала</button>
+    </div>
+    <ol class="steps" id="steps"></ol>
+    <p class="note">На экране результата листай вниз: блоки раскрываются по очереди. После сохранения откроется календарь.</p>
+  </div>
+  <div class="pw" id="pw"><div class="phone" id="phone"><div class="scr" id="scr">
+
+<style>
+.scr{position:relative;width:390px;height:844px;border-radius:44px;overflow:hidden;font-family:var(--tx);color:#5C3632;background:#8E5246;isolation:isolate;user-select:none;-webkit-user-select:none}
+.scr button{border:0;background:none;padding:0;color:inherit}
+.bgm{position:absolute;inset:0;background:linear-gradient(180deg,#8E5246 0%,#A6665A 25%,#B16B58 42%,#DE8E7E 75%,#E9B3A7 88%,#F7DDD7 100%)}
+.s{position:absolute;inset:0;opacity:0;visibility:hidden;transform:translateX(100%);transition:transform .55s var(--e),opacity .45s var(--e),visibility 0s .55s}
+.s.on{opacity:1;visibility:visible;transform:none;transition:transform .55s var(--e),opacity .45s var(--e),visibility 0s}
+.s.l{transform:translateX(-32%)}.s.r{transform:translateX(100%)}
+.s.nt,.s.nt *{transition:none!important}
+.ab0{position:absolute}
+.w{color:#fff}
+.btn{position:absolute;left:16px;width:358px;height:58px;border-radius:999px;background:#6F4036!important;color:#fff!important;font:600 19px var(--tx);display:flex;align-items:center;justify-content:center;gap:10px;transition:transform .15s,opacity .3s,background .2s}
+.btn:active,.btn.pressed{transform:scale(.97)}
+.btn[disabled]{opacity:.45;cursor:default}
+.ghost{position:absolute;left:16px;top:688px;width:358px;height:54px;border-radius:999px;border:1.5px solid rgba(111,64,54,.55)!important;font:500 16px var(--tx);color:#5C3632}
+.ghost:active,.ghost.pressed{transform:scale(.98);background:rgba(111,64,54,.08)!important}
+.toast{position:absolute;left:50%;top:18px;z-index:30;opacity:0;transform:translate(-50%,-160%);background:rgba(43,22,19,.92);color:#fff;font:500 14px var(--tx);padding:10px 16px;border-radius:999px;white-space:nowrap;transition:transform .45s var(--e),opacity .3s}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.touch{position:absolute;left:0;top:0;z-index:40;width:46px;height:46px;border-radius:50%;background:rgba(255,255,255,.42);border:2px solid rgba(255,255,255,.9);box-shadow:0 4px 14px rgba(40,10,6,.35);pointer-events:none;opacity:0;transition:transform .55s var(--e),opacity .3s}
+.touch.show{opacity:1}.touch.down{scale:.78;background:rgba(255,255,255,.7)}
+</style>
+<div class="bgm"></div>
+
+<style>
+.splash{position:absolute;inset:0;z-index:20;padding-bottom:40px;background:linear-gradient(180deg,#8E5246 0%,#A6665A 25%,#B16B58 42%,#DE8E7E 75%,#E9B3A7 88%,#F7DDD7 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;transition:opacity .8s ease,transform 1s var(--soft),visibility 0s 1s}
+.splash.off{opacity:0;visibility:hidden;transform:scale(1.04)}
+.ico{position:relative;width:132px;height:132px;border-radius:34px;overflow:hidden;background:linear-gradient(180deg,#8A5048 0%,#9C5C50 30%,#B87262 52%,#D98E7C 70%,#EDB7A9 86%,#F7DDD7 100%);box-shadow:0 18px 40px rgba(85,30,22,.32),inset 0 0 0 1px rgba(255,255,255,.18)}
+.ico .sun{position:absolute;left:47px;top:11px;width:38px;height:38px;border-radius:50%;background:#FFD8A3;box-shadow:0 0 18px 6px rgba(255,216,163,.55)}
+.ico img{position:absolute;left:12px;top:48px;width:108px}
+.wm{font:700 34px/40px var(--hd);color:#fff;letter-spacing:-.02em;display:flex;align-items:center;gap:8px}
+.wm i{width:14px;height:14px;border-radius:50%;background:#FFD8A3}
+.splash.play .ico{animation:icoIn 1.1s var(--soft) both}
+.splash.play .ico .sun{animation:fade .9s .5s both,glow 2.6s 1.4s ease-in-out infinite}
+.splash.play .ico img{animation:pandaUp 1.3s .35s var(--soft) both}
+.splash.play .wm{animation:soft 1s .6s var(--soft) both}
+@keyframes icoIn{from{opacity:0;transform:scale(.88)}}
+@keyframes pandaUp{from{transform:translateY(36px)}}
+@keyframes glow{50%{box-shadow:0 0 24px 9px rgba(255,216,163,.75)}}
+</style>
+<div class="splash" id="splash" aria-label="Заставка"><div class="ico"><i class="sun"></i><img src="assets/panda-hello.png" alt=""></div><div class="wm">feel check<i></i></div></div>
+
+<style>
+#s-home .sky{left:168px;top:35px;width:222px;animation:sky 9s ease-in-out infinite}
+@keyframes sky{50%{transform:translate(-3px,2px)}}
+.logo{left:24px;top:19px;font:700 21px/28px var(--hd);letter-spacing:-.01em;display:flex;align-items:center;gap:6px}
+.logo i{width:16px;height:16px;border-radius:50%;background:#FFD8A3}
+.date{right:24px;top:21px;height:31px;padding:0 12px;border-radius:999px;background:rgba(255,255,255,.2);font:500 13px/31px var(--tx)}
+.hi{left:26px;top:74px;font:500 16px/20px var(--tx)}
+.hh{left:26px;top:97px;margin:0;font:700 46px/55px var(--hd);letter-spacing:-.02em}
+.glow{left:24px;top:377px;width:342px;height:193px;border-radius:32px;box-shadow:0 0 70px 18px rgba(255,236,228,.45)}
+.hcard{left:16px;top:378px;width:358px;height:193px;border-radius:32px;background:#fff}
+.hcard p{position:absolute;left:0;right:0;margin:0;text-align:center;font:500 17px/22px var(--tx);color:#5C3632}
+.hcard .bt{left:28px;width:302px;top:115px}
+.panda{left:98px;top:230px;width:196px;transform-origin:50% 90%}
+.week{left:16px;top:595px;width:358px;height:122px;border-radius:24px;background:#fff;padding:18px 20px 0}
+.week .t{display:flex;justify-content:space-between;font:600 17px/20px var(--tx)}
+.week .t span{display:flex;align-items:center;gap:2px}
+.days{margin-top:12px;display:grid;grid-template-columns:repeat(7,1fr);justify-items:center}
+.days div{display:grid;justify-items:center;gap:6px;font:500 12px/14px var(--tx);color:#795A57}
+.days u{position:relative;width:34px;height:34px;border-radius:50%;text-decoration:none;display:grid;place-items:center;font:700 12px var(--tx);color:#5C3632}
+.days u.today{border:1.5px dashed #8A6A64}
+.days u em{position:absolute;inset:4px;border-radius:50%;background:#fff;display:grid;place-items:center;font-style:normal}
+.nav{left:16px;top:754px;width:358px;height:58px;border-radius:999px;background:#fff;box-shadow:0 10px 30px rgba(119,61,51,.18);display:flex;align-items:center;justify-content:space-between;padding:0 6px}
+.nav .on{height:46px;padding:0 18px;border-radius:999px;background:#6F4036;color:#fff;display:flex;align-items:center;gap:8px;font:500 15px var(--tx)}
+.nav button:not(.on){position:absolute;top:6px;width:46px;height:46px;display:grid;place-items:center;color:#795A57}
+.nav button:nth-child(2){left:155px}.nav button:nth-child(3){left:271px}
+.nav svg{width:20px;height:20px}
+#s-home.play .sky{animation:skyIn 1.6s .2s var(--soft) both,sky 9s 1.8s ease-in-out infinite}
+#s-home.play .hi,#s-home.play .hh{animation:soft 1.2s var(--soft) both}
+#s-home.play .hh{animation-delay:.12s}
+#s-home.play .glow,#s-home.play .hcard{animation:soft 1.2s .3s var(--soft) both}
+#s-home.play .panda{animation:peek 1.5s .5s var(--soft) both,breathe 5s 2s ease-in-out infinite}
+#s-home.play .week{animation:soft 1.2s .55s var(--soft) both}
+#s-home.play .nav{animation:soft 1.2s .7s var(--soft) both}
+@keyframes up{from{opacity:0;transform:translateY(18px)}}
+@keyframes soft{from{opacity:0;transform:translateY(10px)}}
+@keyframes skyIn{from{opacity:0;transform:translateY(-6px)}}
+@keyframes peek{from{opacity:0;transform:translateY(18px)}}
+@keyframes breathe{50%{transform:scale(1.008)}}
+</style>
+<section class="s on" id="s-home" aria-label="Главная">
+  <img class="ab0 sky" src="assets/sky-day.png" alt="">
+  <div class="ab0 logo w">feel check<i></i></div>
+  <div class="ab0 date w" id="date">чт, 19 марта</div>
+  <div class="ab0 hi w">Добрый день</div>
+  <h2 class="ab0 hh w">Как ты<br>сейчас?</h2>
+  <div class="ab0 glow"></div>
+  <div class="ab0 hcard">
+    <p style="top:44px">Отметь, что чувствуешь</p>
+    <p style="top:72px;font-weight:400">Это займет 1 минуту</p>
+    <button class="btn bt" id="go-check" type="button">Проверить себя</button>
+  </div>
+  <img class="ab0 panda" src="assets/panda-hello.png" alt="Красная панда выглядывает из-за карточки">
+  <div class="ab0 week">
+    <div class="t">Эта неделя<span>Календарь<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></span></div>
+    <div class="days" id="days"></div>
+  </div>
+  <nav class="ab0 nav" aria-label="Разделы">
+    <button class="on" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 9.5V20h14V9.5"/></svg>Главная</button>
+    <button type="button" data-soon aria-label="Календарь"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/></svg></button>
+    <button type="button" data-soon aria-label="Настройки"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.2 2h-.4a2 2 0 0 0-2 2v.2a2 2 0 0 1-1 1.7l-.4.3a2 2 0 0 1-2 0l-.2-.1a2 2 0 0 0-2.7.7l-.2.4a2 2 0 0 0 .7 2.7l.2.1a2 2 0 0 1 1 1.7v.5a2 2 0 0 1-1 1.7l-.2.1a2 2 0 0 0-.7 2.7l.2.4a2 2 0 0 0 2.7.7l.2-.1a2 2 0 0 1 2 0l.4.3a2 2 0 0 1 1 1.7v.2a2 2 0 0 0 2 2h.4a2 2 0 0 0 2-2v-.2a2 2 0 0 1 1-1.7l.4-.3a2 2 0 0 1 2 0l.2.1a2 2 0 0 0 2.7-.7l.2-.4a2 2 0 0 0-.7-2.7l-.2-.1a2 2 0 0 1-1-1.7v-.5a2 2 0 0 1 1-1.7l.2-.1a2 2 0 0 0 .7-2.7l-.2-.4a2 2 0 0 0-2.7-.7l-.2.1a2 2 0 0 1-2 0l-.4-.3a2 2 0 0 1-1-1.7V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg></button>
+  </nav>
+</section>
+
+<style>
+.prog{position:absolute;left:16px;top:24px;width:358px;height:20px;display:flex;align-items:center;gap:8px;z-index:5;color:#fff;opacity:0;transform:translateY(-8px);transition:opacity .4s,transform .4s var(--e);pointer-events:none}
+.prog.show{opacity:1;transform:none}
+.prog i{width:80px;height:5px;border-radius:3px;background:rgba(255,255,255,.35);overflow:hidden;position:relative}
+.prog i::after{content:"";position:absolute;inset:0;background:#fff;transform:scaleX(0);transform-origin:left;transition:transform .6s var(--e)}
+.prog i.f::after{transform:none}
+.prog span{margin-left:auto;font:600 15px var(--tx)}
+.st-h{left:16px;margin:0;font:700 40px/48px var(--hd);letter-spacing:-.02em;color:#fff}
+.st-p{left:16px;margin:0;font:500 15px/20px var(--tx);color:#fff}
+.pill{left:16px;top:64px;height:32px;padding:0 14px 0 6px!important;border-radius:999px;background:rgba(255,255,255,.2)!important;color:#fff!important;display:flex;align-items:center;gap:8px;font:500 14px var(--tx);white-space:nowrap}
+.pill i{width:22px;height:22px;border-radius:50%;background:#fff;color:#5C3632;display:grid;place-items:center}
+.pill i svg{width:13px;height:13px}
+.pill b{font-weight:500;opacity:.9}
+.grid{left:16px;top:209px;width:358px;display:grid;grid-template-columns:173px 173px;gap:12px}
+.tile{position:relative;height:100px;border-radius:20px;background:#fff!important;border:1.5px solid transparent!important;text-align:left;padding:14px 16px!important;display:flex;flex-direction:column;justify-content:space-between;transition:transform .15s,background .25s,border-color .25s}
+.tile:active,.tile.pressed{transform:scale(.97)}
+.tile .ic{width:34px;height:34px;border-radius:50%;background:#F9EEEB;display:grid;place-items:center;color:#5C3632;transition:background .25s}
+.tile .ic svg{width:18px;height:18px}
+.tile .lb{font:500 16px/20px var(--tx);color:#5C3632}
+.tile .ck{position:absolute;top:12px;right:12px;width:22px;height:22px;border-radius:50%;background:#6F4036;color:#fff;display:grid;place-items:center;transform:scale(0);transition:transform .35s cubic-bezier(.3,1.6,.5,1)}
+.tile.sel{background:#F6DED8!important;border-color:#8A5548!important}
+.tile.sel .ic{background:#fff}
+.tile.sel .ck{transform:none}
+.sits{left:16px;top:221px;width:358px;display:grid;gap:12px}
+.sit{position:relative;height:92px;border-radius:22px;background:#fff!important;border:1.5px solid transparent!important;padding:0 20px!important;display:flex;align-items:center;gap:12px;text-align:left;transition:transform .15s,background .25s,border-color .25s}
+.sit:active,.sit.pressed{transform:scale(.98)}
+.sit span{flex:1;display:grid;gap:4px}
+.sit strong{font:600 17px/22px var(--tx);color:#5C3632}
+.sit small{font:400 14px/18px var(--tx);color:#795A57}
+.sit em{flex:none;width:26px;height:26px;border-radius:50%;border:1.5px solid #8A5548;position:relative;transition:background .25s,border-color .25s}
+.sit em::after{content:"";position:absolute;inset:7px;border-radius:50%;background:#fff;transform:scale(0);transition:transform .35s cubic-bezier(.3,1.6,.5,1)}
+.sit.sel{background:#F6DED8!important;border-color:#8A5548!important}
+.sit.sel em{background:#6F4036;border-color:#6F4036}
+.sit.sel em::after{transform:none}
+.area{left:16px;top:200px;width:358px;height:538px;overflow-y:auto;scrollbar-width:none;overscroll-behavior:contain;border-radius:24px}
+.area::-webkit-scrollbar{display:none}
+.grp{background:#fff;border-radius:24px;padding:16px 16px 18px;margin-bottom:12px}
+.grp header{display:flex;justify-content:space-between;align-items:center;font:600 17px/20px var(--tx);margin-bottom:12px}
+.grp header small{font:600 13px var(--tx);opacity:0;transition:opacity .25s}
+.grp header small.v{opacity:1}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{position:relative;height:38px;padding:0 16px!important;border-radius:999px;border:1.5px solid #F3DDD8!important;background:#fff!important;font:500 15px var(--tx);color:#5C3632;display:flex;align-items:center;gap:0;transition:background .25s,color .25s,border-color .25s,transform .15s}
+.chip:active,.chip.pressed{transform:scale(.95)}
+.chip svg{width:0;height:16px;transition:width .25s var(--e),margin .25s var(--e)}
+.chip.sel{background:#6F4036!important;border-color:#6F4036!important;color:#fff}
+.chip.sel svg{width:16px;margin-right:8px}
+.s.on .tile,.s.on .sit,.s.on .grp{animation:up .5s var(--e) both;animation-delay:calc(var(--i,0)*45ms + .12s)}
+</style>
+<div class="prog" id="prog"><i></i><i></i><i></i><span id="prog-t">Шаг 1 из 3</span></div>
+
+<section class="s" id="s-cat" aria-label="Шаг 1">
+  <h2 class="ab0 st-h" style="top:64px">Что тебя<br>задело?</h2>
+  <p class="ab0 st-p" style="top:168px">Выбери, с чем это связано больше всего</p>
+  <div class="ab0 grid" id="cats"></div>
+  <button class="ghost" type="button" data-skip="sit">Не знаю - пропустить</button>
+  <button class="btn" style="top:754px" id="n-cat" type="button" disabled>Дальше</button>
+</section>
+
+<section class="s" id="s-sit" aria-label="Шаг 2">
+  <button class="ab0 pill" type="button" id="pill-sit"><i></i><span></span><b>· изменить</b></button>
+  <h2 class="ab0 st-h" style="top:104px">Что именно<br>случилось?</h2>
+  <div class="ab0 sits" id="sits"></div>
+  <button class="ghost" type="button" data-skip="body">Не знаю - пропустить</button>
+  <button class="btn" style="top:754px" id="n-sit" type="button" disabled>Дальше</button>
+</section>
+
+<section class="s" id="s-body" aria-label="Шаг 3">
+  <div class="ab0 pill" id="pill-body"><i></i><span></span></div>
+  <h2 class="ab0 st-h" style="top:104px">Где это в теле?</h2>
+  <p class="ab0 st-p" style="top:160px;font-size:16px">Отметь всё, что замечаешь</p>
+  <div class="ab0 area" id="area"></div>
+  <button class="btn" style="top:754px" id="n-body" type="button" disabled>К результату</button>
+</section>
+
+<style>
+#s-res{background:#F4DFD9}
+.rs{position:absolute;inset:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none}
+.rs::-webkit-scrollbar{display:none}
+.ri{position:relative;min-height:calc(100% + 140px);padding:440px 16px 150px;background:linear-gradient(180deg,#550D07 0,#550D07 360px,#7A2A20 560px,#E7B8AC 860px,#F4DFD9 1080px,#F4DFD9 100%)}
+.r-k{left:0;right:0;top:36px;text-align:center;font:500 16px var(--tx);color:#fff}
+.r-panda{left:69px;top:3px;width:252px;transform-origin:50% 100%}
+.r-name{left:24px;top:199px;width:342px;height:116px;border-radius:24px;background:#fff;box-shadow:0 0 40px 10px rgba(255,255,255,.32);display:grid;place-items:center;font:700 46px var(--hd);color:#550D07;letter-spacing:-.02em}
+.r-also{left:0;right:0;top:333px;text-align:center;font:500 14px/18px var(--tx);color:#fff}
+.r-tags{left:0;right:0;top:357px;display:flex;justify-content:center;gap:8px}
+.r-tags span{height:32px;padding:0 16px;border-radius:999px;background:#fff;font:600 14px/32px var(--tx);color:#5C3632}
+.r-other{left:50%;top:405px;transform:translateX(-50%);font:500 14px var(--tx)!important;color:#fff!important;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
+.desc{background:#fff;border-radius:24px;overflow:hidden;box-shadow:0 8px 24px rgba(56,36,36,.08)}
+.desc>p{margin:0;padding:20px 20px 16px;font:400 15px/23px var(--tx);color:#573833}
+.acc{border-top:1px solid #F3ECEA}
+.ah{width:100%;height:64px;padding:0 16px!important;display:flex;align-items:center;gap:12px;text-align:left}
+.ah>i{width:34px;height:34px;flex:none;border-radius:50%;background:#F9EEEB;color:#543028;display:grid;place-items:center}
+.ah>i svg{width:18px;height:18px}
+.ah span{flex:1;font:600 16px/20px var(--hd);color:#382424}
+.ah>svg{width:22px;height:22px;transition:transform .45s var(--e)}
+.acc.open .ah>svg{transform:rotate(180deg)}
+.ab{display:grid;grid-template-rows:0fr;transition:grid-template-rows .6s var(--e)}
+.acc.open .ab{grid-template-rows:1fr}
+.abi{overflow:hidden;min-height:0}
+.abp{padding:0 16px 20px;display:grid;gap:10px;font:400 14px/20px var(--tx);color:#573833}
+.acc.open .abp>*{animation:up .5s var(--e) both;animation-delay:calc(var(--i,0)*70ms + .1s)}
+.lab{font:600 13px/18px var(--tx);color:#886C68;margin-top:4px}
+.tg{display:flex;flex-wrap:wrap;gap:6px}
+.tg span{height:30px;padding:0 12px;border-radius:999px;background:#EBE2E1;color:#550D07;display:inline-flex;align-items:center;font:500 14px var(--tx)}
+.tg.o span{background:#fff;color:#573833;box-shadow:inset 0 0 0 1px #D3C0BF}
+.tg.q span{height:auto;padding:7px 12px;border-radius:14px 14px 14px 4px;background:#F9EEEB;color:#573833}
+.ul{display:grid;gap:7px;margin:0;padding:0;list-style:none}
+.ul li{display:flex;gap:10px}
+.ul li::before{content:"";width:6px;height:6px;margin-top:7px;flex:none;border-radius:50%;background:#550D07}
+.bx{border-radius:14px;padding:12px 14px;display:grid;gap:8px;border:1px solid #F3ECEA}
+.bx.f{background:#EBE2E1;border-color:#EBE2E1}
+.bx.s{background:#F9EEEB;border-color:#F9EEEB}
+.bx h4{margin:0;font:600 14px/20px var(--tx);color:#550D07;display:flex;align-items:center;gap:8px}
+.bx.f h4,.bx.s h4{color:#382424}
+.fade{position:absolute;left:0;right:0;bottom:0;height:120px;background:linear-gradient(180deg,rgba(244,223,217,0),#F4DFD9 70%);pointer-events:none}
+.save svg{width:20px;height:20px}
+.save .ok{display:none}
+.save.done .ok{display:block}.save.done .no{display:none}
+.save.done{animation:pop .5s cubic-bezier(.3,1.6,.5,1)}
+@keyframes pop{40%{transform:scale(1.04)}}
+#s-res.play .r-k{animation:up .6s .15s var(--e) both}
+#s-res.play .r-panda{animation:rise 1.1s .45s var(--soft) both}
+#s-res.play .r-name{animation:card .7s .2s var(--e) both}
+#s-res.play .r-also{animation:up .5s .7s var(--e) both}
+#s-res.play .r-tags span{animation:up .5s var(--e) both;animation-delay:calc(var(--i)*80ms + .8s)}
+#s-res.play .r-other{animation:fade .5s 1.05s both}
+#s-res.play .desc{animation:up .7s 1s var(--e) both}
+@keyframes rise{from{opacity:0;transform:translateY(120px) scale(.9)}}
+@keyframes card{from{opacity:0;transform:scale(.9)}}
+@keyframes fade{from{opacity:0}}
+</style>
+<section class="s" id="s-res" aria-label="Результат — гнев">
+  <div class="rs" id="rs"><div class="ri" id="ri">
+    <div class="ab0 r-k">Похоже это</div>
+    <img class="ab0 r-panda" src="assets/panda-anger.png" alt="Злая красная панда подняла лапы с когтями из-за плашки">
+    <div class="ab0 r-name">Гнев</div>
+    <div class="ab0 r-also">Ещё может быть</div>
+    <div class="ab0 r-tags"><span style="--i:0">раздражение</span><span style="--i:1">обида</span><span style="--i:2">возмущение</span></div>
+    <button class="ab0 r-other" type="button" id="other">Не то? Выбрать другую эмоцию</button>
+    <div class="desc">
+      <p>Гнев появляется, когда нарушают твои границы или поступают несправедливо. Он даёт энергию, чтобы защитить себя и то, что важно.</p>
+      <div class="acc" id="acc-body">
+        <button class="ah" type="button"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9.5" cy="8" r="3.5"/><path d="M3.5 20c0-3.6 2.7-6 6-6s6 2.4 6 6"/><path d="M18.5 3.5v4M16.5 5.5h4"/></svg></i><span>Как ощущается в теле</span><svg viewBox="0 0 24 24" fill="none" stroke="#8997C8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>
+        <div class="ab"><div class="abi"><div class="abp">
+          <div class="lab" style="--i:0">В теле</div>
+          <div class="tg" style="--i:1"><span>Напряжены мышцы</span><span>Сжаты зубы</span><span>Сжаты кулаки</span><span>Горит лицо</span><span>Бросает в жар</span><span>Вот-вот взорвусь</span><span>Трудно сдержаться</span><span>Слезы от злости</span></div>
+          <div class="lab" style="--i:2">Хочется</div>
+          <div class="tg o" style="--i:3"><span>Ударить или что-то бросить</span><span>Накричать</span><span>Съязвить</span><span>Уйти, хлопнув дверью</span><span>Ответить тем же</span></div>
+        </div></div></div>
+      </div>
+      <div class="acc" id="acc-when">
+        <button class="ah" type="button"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg></i><span>Когда возникает</span><svg viewBox="0 0 24 24" fill="none" stroke="#8997C8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>
+        <div class="ab"><div class="abi"><div class="abp">
+          <ul class="ul" style="--i:0"><li>Тебе мешают добраться до важной цели</li><li>Тебе или близким сделали больно</li><li>Тебя или близких оскорбляют или запугивают</li><li>С тобой обращаются без уважения</li><li>Все идет не так, как ты ожидаешь</li></ul>
+          <div class="lab" style="--i:1">Мысли, которые его усиливают</div>
+          <div class="tg q" style="--i:2"><span>«Это нечестно»</span><span>«Так не должно быть»</span><span>«Это они виноваты»</span><span>«Правда на моей стороне»</span></div>
+        </div></div></div>
+      </div>
+      <div class="acc" id="acc-help">
+        <button class="ah" type="button"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7.5-4.6-7.5-10.2A4.2 4.2 0 0 1 12 7.2a4.2 4.2 0 0 1 7.5 2.6C19.5 15.4 12 20 12 20z"/></svg></i><span>Что может помочь</span><svg viewBox="0 0 24 24" fill="none" stroke="#8997C8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>
+        <div class="ab"><div class="abi"><div class="abp">
+          <div class="bx f" style="--i:0"><h4><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#550D07" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg>Сверь с фактами</h4><div>Гнев уместен, если:</div><ul class="ul"><li>тебе мешают в чем-то важном</li><li>тебе или близким сделали больно или угрожают</li><li>тебя, близких или твоих людей оскорбили</li></ul></div>
+          <div class="bx" style="--i:1"><h4>Если повод реальный</h4><ul class="ul"><li>Защити себя, если это не обернется против тебя</li><li>Ищи, как обойти препятствие</li><li>Сделай так, чтобы это не повторилось</li><li>Держись подальше от тех, кто угрожает</li></ul></div>
+          <div class="bx" style="--i:2"><h4>Если повода нет или гнев мешает</h4><ul class="ul"><li>Вежливо отойди, вместо того чтобы нападать</li><li>Возьми паузу и медленно выдохни</li><li>Будь чуть добрее, а не резче</li><li>Попробуй понять, почему человек так поступил</li></ul></div>
+          <div class="bx s" style="--i:3"><h4>Через тело</h4><ul class="ul"><li>Разожми кулаки, раскрой ладони</li><li>Расслабь челюсть и лицо</li><li>Выпусти пар движением: быстро пройдись</li></ul></div>
+        </div></div></div>
+      </div>
+    </div>
+  </div></div>
+  <div class="fade"></div>
+  <button class="btn save" style="top:754px" id="save" type="button"><svg class="no" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 4h11v16.5L12 16.8l-5.5 3.7z"/></svg><svg class="ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Сохранить в календарь</span></button>
+</section>
+
+<style>
+.c-top{left:16px;top:24px;width:358px;height:40px;display:flex;align-items:center;justify-content:space-between}
+.c-top h2{margin:0;font:700 28px/33px var(--hd);color:#fff;letter-spacing:-.02em}
+.c-arr{display:flex;gap:8px}
+.c-arr button{width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.2)!important;color:#fff!important;display:grid;place-items:center}
+.c-arr svg{width:20px;height:20px}
+.seg{left:16px;top:80px;width:358px;height:40px;border-radius:999px;background:rgba(255,255,255,.2);padding:4px;display:grid;grid-template-columns:1fr 1fr}
+.seg::before{content:"";position:absolute;top:4px;left:4px;width:175px;height:32px;border-radius:999px;background:#fff;transition:transform .5s var(--e)}
+.seg.m::before{transform:translateX(175px)}
+.seg button{position:relative;font:600 15px var(--tx);color:#fff!important;transition:color .3s}
+.seg button.on{color:#5C3632!important}
+.c-body{left:16px;top:144px;width:358px;height:598px;overflow-y:auto;scrollbar-width:none;overscroll-behavior:contain}
+.c-body::-webkit-scrollbar{display:none}
+.c-body.sw{animation:soft .5s var(--soft) both}
+.wk,.mo{background:#fff;border-radius:28px}
+.wk{padding:6px 16px}
+.day{display:flex;gap:12px;align-items:center;min-height:57px;padding:8px 0;border-top:1px solid #F7DDD7}
+.day:first-child{border-top:0}
+.day.fut{opacity:.6}
+.d36{position:relative;flex:none;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font:600 14px var(--tx);color:#5C3632;transition:background .4s}
+.d36.today{border:2px dashed #8A6A64}
+.d36 em{position:absolute;inset:4px;border-radius:50%;background:#fff;display:grid;place-items:center;font-style:normal;color:#5C3632}
+.d36.pop{animation:entIn .7s .35s cubic-bezier(.3,1.4,.5,1) both}
+.dn{flex:1;display:grid;gap:6px}
+.dn b{font:600 13px/15px var(--tx);color:#795A57}
+.ents{display:flex;flex-wrap:wrap;gap:6px}
+.ent{height:28px;padding:0 10px 0 8px;border-radius:999px;display:inline-flex;align-items:center;gap:6px;font:600 13px var(--tx);color:#5C3632;white-space:nowrap}
+.ent i{width:8px;height:8px;border-radius:50%}
+.ent small{font:500 13px var(--tx);color:#795A57}
+.ent.new{animation:entIn .7s .55s cubic-bezier(.3,1.4,.5,1) both;box-shadow:0 0 0 0 rgba(206,104,111,.5)}
+@keyframes entIn{from{opacity:0;transform:scale(.5)}}
+.mark{justify-self:start;height:28px;padding:0 12px!important;border-radius:999px;background:#6F4036!important;color:#fff!important;font:600 13px var(--tx)}
+.sum{margin-top:12px;background:#fff;border-radius:24px;padding:18px;display:grid;gap:10px}
+.sum small{font:600 13px var(--tx);color:#795A57}
+.sum div{display:flex;align-items:baseline;gap:8px}
+.sum strong{font:600 22px/26px var(--hd);color:#5C3632}
+.sum span{font-size:15px;color:#795A57}
+.sum .bar{height:12px;border-radius:6px;overflow:hidden;display:flex;gap:2px;align-items:stretch}
+.bar i{display:block}
+.mo{padding:14px 12px;display:grid;gap:6px}
+.mg{display:grid;grid-template-columns:repeat(7,1fr);row-gap:4px;justify-items:center}
+.mg>b{font:600 12px/18px var(--tx);color:#795A57}
+.mg .d36{width:38px;height:38px;font-size:13px}
+.mg .d36.fu{color:#A08A84}
+.lg{display:flex;flex-wrap:wrap;gap:8px 14px;font:500 12px var(--tx);color:#795A57;padding:4px 4px 0}
+.lg span{display:flex;align-items:center;gap:6px}
+.lg i{width:10px;height:10px;border-radius:50%}
+.lg i.rg{position:relative;width:14px;height:14px}
+.lg i.rg::after{content:"";position:absolute;inset:3px;border-radius:50%;background:#fff}
+.cnav .home{position:absolute;left:10px;top:6px}
+.cnav .on.mid{position:absolute;left:50%;top:6px;transform:translateX(-50%)}
+</style>
+<section class="s" id="s-cal" aria-label="Календарь">
+  <div class="ab0 c-top"><h2 id="c-title">Календарь</h2><div class="c-arr"><button type="button" data-soon aria-label="Предыдущий период"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></button><button type="button" data-soon aria-label="Следующий период"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button></div></div>
+  <div class="ab0 seg" id="seg"><button type="button" data-view="week" class="on">Неделя</button><button type="button" data-view="month">Месяц</button></div>
+  <div class="ab0 c-body" id="c-body"></div>
+  <nav class="ab0 nav cnav" aria-label="Разделы">
+    <button type="button" class="home" data-home aria-label="Главная"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 9.5V20h14V9.5"/></svg></button>
+    <button class="on mid" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/></svg>Календарь</button>
+    <button type="button" data-soon aria-label="Настройки" style="left:271px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.2 2h-.4a2 2 0 0 0-2 2v.2a2 2 0 0 1-1 1.7l-.4.3a2 2 0 0 1-2 0l-.2-.1a2 2 0 0 0-2.7.7l-.2.4a2 2 0 0 0 .7 2.7l.2.1a2 2 0 0 1 1 1.7v.5a2 2 0 0 1-1 1.7l-.2.1a2 2 0 0 0-.7 2.7l.2.4a2 2 0 0 0 2.7.7l.2-.1a2 2 0 0 1 2 0l.4.3a2 2 0 0 1 1 1.7v.2a2 2 0 0 0 2 2h.4a2 2 0 0 0 2-2v-.2a2 2 0 0 1 1-1.7l.4-.3a2 2 0 0 1 2 0l.2.1a2 2 0 0 0 2.7-.7l.2-.4a2 2 0 0 0-.7-2.7l-.2-.1a2 2 0 0 1-1-1.7v-.5a2 2 0 0 1 1-1.7l.2-.1a2 2 0 0 0 .7-2.7l-.2-.4a2 2 0 0 0-2.7-.7l-.2.1a2 2 0 0 1-2 0l-.4-.3a2 2 0 0 1-1-1.7V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg></button>
+  </nav>
+</section>
+
+<div class="toast" id="toast"></div>
+<div class="touch" id="touch"></div>
+  </div></div></div>
+</div>
+
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const scr=$('#scr'),phone=$('#phone'),pw=$('#pw');
+const I={
+  check:'<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
+  ck16:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
+  rel:'<circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.6"/><path d="M15.6 14.3A5 5 0 0 1 21 19"/>',
+  health:'<path d="M12 20s-7.5-4.6-7.5-10.2A4.2 4.2 0 0 1 12 7.2a4.2 4.2 0 0 1 7.5 2.6C19.5 15.4 12 20 12 20z"/><path d="M7.5 12H10l1.4-2.4 1.8 4.4 1.1-2H16.5"/>',
+  lonely:'<circle cx="10" cy="9" r="3.4"/><path d="M3.5 20.5c0-3.6 2.9-6.5 6.5-6.5s6.5 2.9 6.5 6.5"/><path d="M19.4 3.6a3 3 0 1 0 1.9 5.2 3.4 3.4 0 0 1-1.9-5.2z"/>',
+  self:'<path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"/>',
+  moral:'<circle cx="12" cy="12" r="8.5"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/>',
+  safe:'<path d="M12 3l7 3v5.5c0 4.4-3 8-7 9.5-4-1.5-7-5.1-7-9.5V6z"/>',
+  goals:'<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1"/>',
+  past:'<path d="M3.8 12a8.2 8.2 0 1 0 2.4-5.8"/><path d="M3.5 3.8v4.4h4.4"/><path d="M12 8v4.5l3 2"/>'
+};
+const svg=p=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
+const CATS=[['rel','Отношения','с людьми'],['health','Здоровье','и тело'],['lonely','Одиночество','и изоляция'],['self','Самооценка','и статус'],['moral','Мораль','и ценности'],['safe','Безопасность','и угроза'],['goals','Цели','и ожидания'],['past','Память','и прошлое']];
+const SITS=[['attach','Привязанность и потеря','расставание, отдаление, утрата'],['jealous','Ревность и соперничество','сравнивают, кажется, что заменят'],['reject','Отвержение и игнор','не ответили, не позвали, отказали'],['betray','Предательство и границы','нарушили договоренность или твои границы']];
+const BODY=[['Дыхание и сердце',['Сдавленность в груди','Удушье','Ком в горле','Не хватает воздуха','Сердце колотится','Трудно глотать','Перехватывает дыхание']],['Напряжение в теле',['Мышцы напряжены','Сжатые зубы']],['Энергия',['Нет сил','Вялость, хочется лежать']],['Живот',['Тяжесть под ложечкой','Боль в животе']],['Лицо и голова',['Подступают слёзы','Головокружение']]];
+const PATH={cat:'rel',sit:'betray',chips:['Мышцы напряжены','Сжатые зубы']};
+const ORDER=['home','cat','sit','body','res','cal'];
+const NAMES=['Заставка','Главная','Что задело','Что случилось','Где в теле','Результат: гнев','Календарь'];
+const JUMP=['splash',...ORDER];
+const st={cur:'home',cat:null,sit:null,chips:new Set(),saved:false,view:'week',splash:false,time:''};
+
+$('#cats').innerHTML=CATS.map((c,i)=>`<button class="tile" type="button" data-cat="${c[0]}" style="--i:${i}"><span class="ic">${svg(I[c[0]])}</span><span class="lb">${c[1]}<br>${c[2]}</span><span class="ck">${I.check}</span></button>`).join('');
+$('#sits').innerHTML=SITS.map((s,i)=>`<button class="sit" type="button" data-sit="${s[0]}" style="--i:${i}"><span><strong>${s[1]}</strong><small>${s[2]}</small></span><em></em></button>`).join('');
+$('#area').innerHTML=BODY.map((g,i)=>`<div class="grp" style="--i:${i}"><header>${g[0]}<small></small></header><div class="chips">${g[1].map(c=>`<button class="chip" type="button" data-chip="${c}">${I.ck16}${c}</button>`).join('')}</div></div>`).join('');
+$('#steps').innerHTML=NAMES.map((n,i)=>`<li><button type="button" data-jump="${JUMP[i]}"><b>${i+1}</b>${n}</button></li>`).join('');
+
+/* дата и неделя */
+const now=new Date();
+const ds=new Intl.DateTimeFormat('ru',{weekday:'short',day:'numeric',month:'long'}).format(now).replace('.','');
+$('#date').textContent=ds;
+const C={joy:'#CE8B0F',calm:'#59AA5F',sad:'#485475',anx:'#765A86',anger:'#CE686F'};
+const WEEK=[[['sad','21:30']],[['joy','12:10'],['anger','19:45']],[['sad','08:50'],['anx','23:05']],[['anx','22:40']],[['calm','09:15']],[['joy','11:05']]];
+const N={joy:'Радость',calm:'Спокойствие',sad:'Печаль',anx:'Тревога',anger:'Гнев'};
+const LIGHT={joy:'#F8E7D0',calm:'#E6EBDC',sad:'#E4DFDF',anx:'#EADFE2',anger:'#F8E2DE'};
+const ON={sad:'#fff',anx:'#fff'};
+const today=(now.getDay()+6)%7;
+function ring(l){const g=[];l.forEach(k=>{const h=g.find(o=>o.k===k);h?h.n++:g.push({k,n:1})});let a=0;const s=['#fff 0deg 4deg'];g.forEach((o,i)=>{const b=a+360*o.n/l.length;s.push(`${C[o.k]} ${a+4}deg ${b-4}deg`,`#fff ${b-4}deg ${i===g.length-1?360:b+4}deg`);a=b});return `conic-gradient(${s.join(',')})`}
+function renderWeek(){$('#days').innerHTML=['пн','вт','ср','чт','пт','сб','вс'].map((d,i)=>{
+  const l=i===today?(st.saved?[['anger']]:[]):i<today?WEEK[i]:[];
+  if(i===today&&!l.length)return `<div>${d}<u class="today"></u></div>`;
+  if(i>today)return `<div>${d}<u style="background:#F3EAE8"></u></div>`;
+  const m=l.map(e=>e[0]),many=new Set(m).size>1;
+  return `<div>${d}<u style="background:${many?ring(m):C[m[0]]}">${many?`<em>${m.length}</em>`:''}</u></div>`;
+}).join('')}
+
+/* календарь */
+const DAYN=['Понедельник','Вторник','Среда','Четверг','Пятница','Суббота','Воскресенье'];
+const MG=['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'];
+const MP=['январе','феврале','марте','апреле','мае','июне','июле','августе','сентябре','октябре','ноябре','декабре'];
+const MN=['Январь','Февраль','Март','Апрель','Май','Июнь','Июль','Август','Сентябрь','Октябрь','Ноябрь','Декабрь'];
+const MS=[['calm'],['anx'],['anx','sad'],null,['joy'],['calm'],['joy'],null,['anx'],['anger','sad'],['sad'],['joy','calm']];
+const plural=(n,a,b,c)=>{const m=n%10,h=n%100;return m===1&&h!==11?a:m>=2&&m<=4&&(h<12||h>14)?b:c};
+const todayE=()=>st.saved?[['anger',st.time]]:[];
+const keys=l=>l.map(e=>e[0]);
+function circle(l,num,cls,fresh){
+  const k=keys(l),many=new Set(k).size>1;
+  const bg=l.length?(many?ring(k):C[k[0]]):'transparent';
+  const fg=l.length&&!many?(ON[k[0]]||'#2F1D1A'):'';
+  return `<span class="d36${cls}${fresh&&l.length?' pop':''}" style="background:${bg};${fg?'color:'+fg:''}">${many?`<em>${num}</em>`:num}</span>`;
+}
+function stats(all,title){
+  const c={};all.forEach(k=>c[k]=(c[k]||0)+1);
+  const o=Object.keys(c).sort((a,b)=>c[b]-c[a]);if(!o.length)return '';
+  return `<div class="sum"><small>${title}</small><div><strong>${N[o[0]]}</strong><span>${c[o[0]]} ${plural(c[o[0]],'отметка','отметки','отметок')} из ${all.length}</span></div><div class="bar">${o.map(k=>`<i style="flex:${c[k]};background:${C[k]}"></i>`).join('')}</div></div>`;
+}
+function renderCal(fresh){
+  const cb=$('#c-body'),m=st.view==='month';
+  $('#seg').classList.toggle('m',m);
+  $$('#seg button').forEach(b=>b.classList.toggle('on',b.dataset.view===st.view));
+  const mon=new Date(now);mon.setDate(now.getDate()-today);
+  const days=[...Array(7)].map((_,i)=>{const d=new Date(mon);d.setDate(mon.getDate()+i);return d});
+  if(!m){
+    const a=days[0],b=days[6];
+    $('#c-title').textContent=a.getMonth()===b.getMonth()?`${a.getDate()}–${b.getDate()} ${MG[b.getMonth()]}`:`${a.getDate()} ${MG[a.getMonth()]} – ${b.getDate()} ${MG[b.getMonth()]}`;
+    const all=[];
+    const rows=days.map((d,i)=>{
+      const isT=i===today,fut=i>today,l=isT?todayE():i<today?WEEK[i]:[];
+      all.push(...keys(l));
+      const bgEmpty=!l.length&&!fut&&!isT?' style="background:#FBEEEB"':'';
+      const c=l.length?circle(l,d.getDate(),'',isT&&fresh):`<span class="d36${isT?' today':''}"${bgEmpty}>${d.getDate()}</span>`;
+      const body=l.length?`<div class="ents">${l.map(e=>`<span class="ent${isT&&fresh?' new':''}" style="background:${LIGHT[e[0]]}"><i style="background:${C[e[0]]}"></i>${N[e[0]]}<small>${e[1]}</small></span>`).join('')}</div>`:isT?`<button class="mark" type="button" data-mark>+ Отметить сегодня</button>`:'';
+      return `<div class="day${fut?' fut':''}">${c}<div class="dn"><b>${DAYN[i]}${isT?' · сегодня':''}</b>${body}</div></div>`;
+    }).join('');
+    cb.innerHTML=`<div class="wk">${rows}</div>${stats(all,'Чаще всего на этой неделе')}`;
+  }else{
+    const y=now.getFullYear(),mo=now.getMonth(),td=now.getDate(),first=(new Date(y,mo,1).getDay()+6)%7,len=new Date(y,mo+1,0).getDate();
+    $('#c-title').textContent=`${MN[mo]} ${y}`;
+    const all=[];let cells='';
+    for(let i=0;i<first;i++)cells+='<span></span>';
+    for(let d=1;d<=len;d++){
+      let l=[];
+      if(d===td)l=todayE();
+      else if(d<td){const back=td-d;l=back<=today?WEEK[today-back].slice():(MS[(d*5)%MS.length]||[]).map(k=>[k,''])}
+      all.push(...keys(l));
+      cells+=l.length?circle(l,d,'',d===td&&fresh):`<span class="d36${d===td?' today':d>td?' fu':''}"${d<td?' style="background:#FBEEEB"':''}>${d}</span>`;
+    }
+    cb.innerHTML=`<div class="mo"><div class="mg">${['пн','вт','ср','чт','пт','сб','вс'].map(w=>`<b>${w}</b>`).join('')}${cells}</div><div class="lg">${Object.keys(N).map(k=>`<span><i style="background:${C[k]}"></i>${N[k]}</span>`).join('')}<span><i class="rg" style="background:${ring(['anger','sad','anx'])}"></i>кольцо — несколько за день</span></div></div>${stats(all,`Чаще всего в ${MP[mo]}`)}`;
+  }
+  if(!fresh){cb.classList.remove('sw');cb.offsetWidth;cb.classList.add('sw')}
+}
+
+/* масштаб телефона */
+let k=1;
+function fit(){
+  const emb=document.body.classList.contains('emb'),small=innerWidth<500,narrow=innerWidth<900;
+  const W=small?390:414,H=small?844:868;
+  const aw=innerWidth-(small?16:32),ah=innerHeight-(emb?16:narrow?150:48);
+  phone.style.padding=small?'0':'';phone.style.borderRadius=small?'44px':'';
+  k=narrow&&!emb?Math.min(1,aw/W,Math.max(ah,H*.62)/H):Math.min(1,aw/W,ah/H);
+  phone.style.transform=`scale(${k})`;phone.style.width=W+'px';phone.style.height=H+'px';
+  pw.style.width=W*k+'px';pw.style.height=H*k+'px';
+}
+const ro=new ResizeObserver(fit);ro.observe(document.documentElement);fit();
+
+/* переходы */
+function show(to,anim=true){
+  const from=st.cur;if(from===to)return;
+  const a=$('#s-'+from),b=$('#s-'+to),fwd=ORDER.indexOf(to)>ORDER.indexOf(from);
+  b.classList.add('nt');b.classList.remove('l','r','play');b.classList.add(fwd?'r':'l');b.offsetWidth;b.classList.remove('nt');
+  if(!anim){a.classList.add('nt');b.classList.add('nt')}
+  b.classList.add('on');b.classList.remove('l','r');
+  a.classList.remove('on');a.classList.add(fwd?'l':'r');
+  if(!anim){a.offsetWidth;a.classList.remove('nt');b.classList.remove('nt')}
+  st.cur=to;
+  if(to==='res')enterRes();
+  if(to==='cal'){$('#c-body').scrollTop=0;renderCal(true)}
+  if(to==='home'){renderWeek();if(!st.splash)b.classList.add('play')}
+  if(to==='body')$('#area').scrollTop=0;
+  ui();
+}
+function enterRes(){
+  const s=$('#s-res');s.classList.remove('play');$('#rs').scrollTop=0;
+  $$('.acc').forEach(a=>{a.classList.remove('open');delete a.dataset.man});
+  st.saved=false;$('#save').classList.remove('done');$('#save span').textContent='Сохранить в календарь';
+  s.offsetWidth;s.classList.add('play');
+}
+function ui(){
+  const i=ORDER.indexOf(st.cur);
+  const p=$('#prog');p.classList.toggle('show',i>=1&&i<=3);
+  $$('#prog i').forEach((b,j)=>b.classList.toggle('f',j<i&&i<=3));
+  if(i>=1&&i<=3)$('#prog-t').textContent=`Шаг ${i} из 3`;
+  $$('[data-cat]').forEach(b=>b.classList.toggle('sel',b.dataset.cat===st.cat));
+  $$('[data-sit]').forEach(b=>b.classList.toggle('sel',b.dataset.sit===st.sit));
+  $$('[data-chip]').forEach(b=>b.classList.toggle('sel',st.chips.has(b.dataset.chip)));
+  $$('.grp').forEach(g=>{const n=g.querySelectorAll('.chip.sel').length,s=g.querySelector('small');if(n)s.textContent=`выбрано ${n}`;s.classList.toggle('v',n>0)});
+  $('#n-cat').disabled=!st.cat;$('#n-sit').disabled=!st.sit;$('#n-body').disabled=!st.chips.size;
+  const cat=CATS.find(c=>c[0]===st.cat),sit=SITS.find(s=>s[0]===st.sit);
+  const ci=st.cat||'rel';
+  $('#pill-sit i').innerHTML=svg(I[ci]);$('#pill-sit span').textContent=cat?cat[1]:'Тема не выбрана';
+  $('#pill-body i').innerHTML=svg(I[ci]);$('#pill-body span').textContent=[cat?cat[1]:'',sit?sit[1]:''].filter(Boolean).join(' · ')||'Без уточнений';
+  const si=st.splash?0:i+1;
+  $$('#steps li').forEach((li,j)=>{li.classList.toggle('on',j===si);li.classList.toggle('done',j<si)});
+}
+let tt,calT,splT;
+function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('show'),2200)}
+
+/* аккордеоны раскрываются по скроллу */
+const rs=$('#rs');
+rs.addEventListener('scroll',()=>{
+  if(st.cur!=='res')return;
+  for(const a of $$('.acc')){
+    if(a.classList.contains('open')||a.dataset.man)continue;
+    if(a.offsetTop-rs.scrollTop<rs.clientHeight*.62)a.classList.add('open');
+    break;
+  }
+},{passive:true});
+
+/* клики */
+scr.addEventListener('click',e=>{
+  const t=e.target.closest('button');if(!t)return;
+  const d=t.dataset;
+  if(t.id==='go-check')show('cat');
+  else if(d.cat){st.cat=d.cat;ui()}
+  else if(d.sit){st.sit=d.sit;ui()}
+  else if(d.chip){st.chips.has(d.chip)?st.chips.delete(d.chip):st.chips.add(d.chip);ui()}
+  else if(t.id==='n-cat')show('sit');
+  else if(t.id==='n-sit')show('body');
+  else if(t.id==='n-body')show('res');
+  else if(d.skip)show(d.skip);
+  else if(t.id==='pill-sit')show('cat');
+  else if(t.classList.contains('ah')){const a=t.parentElement;a.classList.toggle('open');a.dataset.man=1}
+  else if(t.id==='save'){if(!st.saved){st.saved=true;st.time=new Date().toTimeString().slice(0,5);t.classList.add('done');t.querySelector('span').textContent='Сохранено в календарь';st.view='week';clearTimeout(calT);calT=setTimeout(()=>{if(st.cur==='res')show('cal')},1000)}else show('cal')}
+  else if(d.view){if(st.view!==d.view){st.view=d.view;renderCal(false)}}
+  else if('home' in d){st.cat=null;st.sit=null;st.chips.clear();show('home')}
+  else if('mark' in d){st.cat=null;st.sit=null;st.chips.clear();show('cat')}
+  else if(t.id==='other')toast('В этом демо сценарий ведёт к гневу');
+  else if('soon' in d)toast('Этот раздел — в следующей версии');
+});
+
+function splash(){
+  const sp=$('#splash'),h=$('#s-home');
+  sp.classList.remove('off','play');sp.offsetWidth;sp.classList.add('play');h.classList.remove('play');
+  st.splash=true;ui();clearTimeout(splT);splT=setTimeout(endSplash,2600);
+}
+function endSplash(){
+  if(!st.splash)return;clearTimeout(splT);
+  st.splash=false;$('#splash').classList.add('off');
+  const h=$('#s-home');h.classList.remove('play');h.offsetWidth;h.classList.add('play');ui();
+}
+$('#splash').addEventListener('click',endSplash);
+function reset(){
+  st.cat=null;st.sit=null;st.chips.clear();st.saved=false;st.view='week';
+  if(st.cur!=='home')show('home',false);else renderWeek();
+  splash();
+}
+function jump(to){
+  if(to==='splash'){reset();return}
+  if(st.splash)endSplash();
+  if(to==='cal'&&!st.saved){st.saved=true;st.time=new Date().toTimeString().slice(0,5)}
+  if(to==='res'){if(!st.cat)st.cat=PATH.cat;if(!st.sit)st.sit=PATH.sit;if(!st.chips.size)PATH.chips.forEach(c=>st.chips.add(c))}
+  show(to);
+}
+$('#steps').addEventListener('click',e=>{const b=e.target.closest('[data-jump]');if(b){stop();jump(b.dataset.jump)}});
+$('#again').addEventListener('click',()=>{stop();reset()});
+
+/* автопоказ */
+let run=0,loop=false;
+const T=$('#touch');
+const wait=(ms,id)=>new Promise((ok,no)=>setTimeout(()=>id===run?ok():no('stop'),ms));
+function pt(el){const r=el.getBoundingClientRect(),s=scr.getBoundingClientRect();return[(r.left-s.left+r.width/2)/k,(r.top-s.top+r.height/2)/k]}
+async function tap(el,id){
+  const[x,y]=pt(el);T.style.transform=`translate(${x-23}px,${y-23}px)`;T.classList.add('show');
+  await wait(600,id);T.classList.add('down');el.classList.add('pressed');
+  await wait(150,id);el.classList.remove('pressed');T.classList.remove('down');el.click();
+  await wait(250,id);
+}
+async function play(){
+  const id=++run;$('#auto span').textContent='Стоп';
+  try{
+    do{
+      reset();T.style.transform='translate(260px,640px)';
+      await wait(3900,id);
+      await tap($('#go-check'),id);await wait(900,id);
+      await tap($(`[data-cat="${PATH.cat}"]`),id);await wait(400,id);
+      await tap($('#n-cat'),id);await wait(900,id);
+      await tap($(`[data-sit="${PATH.sit}"]`),id);await wait(400,id);
+      await tap($('#n-sit'),id);await wait(1000,id);
+      for(const c of PATH.chips){await tap($(`[data-chip="${c}"]`),id);await wait(250,id)}
+      await wait(300,id);await tap($('#n-body'),id);
+      T.classList.remove('show');await wait(2600,id);
+      for(let n=0;n<40&&rs.scrollTop<rs.scrollHeight-rs.clientHeight-4;n++){rs.scrollTo({top:rs.scrollTop+170,behavior:'smooth'});await wait(n?750:300,id)}
+      await wait(900,id);await tap($('#save'),id);T.classList.remove('show');
+      await wait(3400,id);
+      await tap($('[data-view="month"]'),id);T.classList.remove('show');
+      await wait(3400,id);
+    }while(loop);
+    stop();
+  }catch(e){}
+}
+function stop(){run++;T.classList.remove('show','down');$('#auto span').textContent='Автопоказ'}
+$('#auto').addEventListener('click',()=>{$('#auto span').textContent==='Стоп'?stop():play()});
+scr.addEventListener('pointerdown',e=>{if(e.isTrusted&&$('#auto span').textContent==='Стоп')stop()},true);
+
+/* старт */
+function start(d){
+  renderWeek();
+  window.claude?.hot?.snapshot?.(()=>({cur:st.cur,cat:st.cat,sit:st.sit,chips:[...st.chips],saved:st.saved,time:st.time,view:st.view}));
+  const h=location.hash.slice(1);
+  if(h==='embed')document.body.classList.add('emb');
+  fit();
+  if(d&&d.cur&&d.cur!=='home'){st.cat=d.cat||null;st.sit=d.sit||null;(d.chips||[]).forEach(c=>st.chips.add(c));st.saved=!!d.saved;st.time=d.time||'';st.view=d.view||'week';$('#splash').classList.add('off');show(d.cur,false)}
+  else if(h!=='auto'&&h!=='embed')splash();
+  if(h==='auto'||h==='embed'){loop=true;setTimeout(play,0)}
+}
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>
