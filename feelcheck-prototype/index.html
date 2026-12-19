@@ -203,9 +203,7 @@ html.emb{color-scheme:normal}body.emb{background:transparent}body.emb .scr{point
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chip{position:relative;height:38px;padding:0 16px!important;border-radius:999px;border:1.5px solid #F3DDD8!important;background:#fff!important;font:500 15px var(--tx);color:#5C3632;display:flex;align-items:center;gap:0;transition:background .25s,color .25s,border-color .25s,transform .15s}
 .chip:active,.chip.pressed{transform:scale(.95)}
-.chip svg{width:0;height:16px;transition:width .25s var(--e),margin .25s var(--e)}
 .chip.sel{background:#6F4036!important;border-color:#6F4036!important;color:#fff}
-.chip.sel svg{width:16px;margin-right:8px}
 .s.on .tile,.s.on .sit,.s.on .grp{animation:up .5s var(--e) both;animation-delay:calc(var(--i,0)*45ms + .12s)}
 </style>
 <div class="prog" id="prog"><i></i><i></i><i></i><span id="prog-t">Шаг 1 из 3</span></div>
@@ -428,7 +426,7 @@ const st={cur:'home',cat:null,sit:null,chips:new Set(),saved:false,view:'week',s
 
 $('#cats').innerHTML=CATS.map((c,i)=>`<button class="tile" type="button" data-cat="${c[0]}" style="--i:${i}"><span class="ic">${svg(I[c[0]])}</span><span class="lb">${c[1]}<br>${c[2]}</span><span class="ck">${I.check}</span></button>`).join('');
 $('#sits').innerHTML=SITS.map((s,i)=>`<button class="sit" type="button" data-sit="${s[0]}" style="--i:${i}"><span><strong>${s[1]}</strong><small>${s[2]}</small></span><em></em></button>`).join('');
-$('#area').innerHTML=BODY.map((g,i)=>`<div class="grp" style="--i:${i}"><header>${g[0]}<small></small></header><div class="chips">${g[1].map(c=>`<button class="chip" type="button" data-chip="${c}">${I.ck16}${c}</button>`).join('')}</div></div>`).join('');
+$('#area').innerHTML=BODY.map((g,i)=>`<div class="grp" style="--i:${i}"><header>${g[0]}<small></small></header><div class="chips">${g[1].map(c=>`<button class="chip" type="button" data-chip="${c}">${c}</button>`).join('')}</div></div>`).join('');
 $('#steps').innerHTML=NAMES.map((n,i)=>`<li><button type="button" data-jump="${JUMP[i]}"><b>${i+1}</b>${n}</button></li>`).join('');
 
 /* дата и неделя */
