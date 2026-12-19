@@ -26,7 +26,7 @@ button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:tra
 .side{display:grid;gap:22px;max-width:440px;justify-self:end}
 .side h1{margin:0;font:700 clamp(36px,4.4vw,52px)/1.05 var(--hd);letter-spacing:-.02em;display:flex;align-items:center;gap:10px}
 .side h1 i{width:16px;height:16px;border-radius:50%;background:#F2B97E;display:inline-block}
-.lede{margin:0;font-size:17px;color:var(--mut)}
+.lede{margin:0;font-size:17px;color:var(--mut);text-wrap:pretty}
 .ctrl{display:flex;flex-wrap:wrap;gap:10px}
 .cb{height:48px;padding:0 20px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);font-weight:600;display:inline-flex;align-items:center;gap:8px}
 .cb.pri{background:var(--acc);border-color:var(--acc);color:#fff}
@@ -40,20 +40,20 @@ button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:tra
 .note{margin:0;font-size:14px;color:var(--mut)}
 .pw{position:relative}
 .phone{position:absolute;left:0;top:0;width:414px;height:868px;padding:12px;border-radius:56px;background:#140D0C;box-shadow:0 0 0 1.5px #3B2A27,0 40px 80px -30px rgba(60,20,14,.55);transform-origin:0 0}
-@media (max-width:899px){.wrap{grid-template-columns:1fr;justify-items:center;gap:20px}.side{justify-self:center;max-width:520px;gap:14px;text-align:center;justify-items:center}.steps,.note{display:none}.side h1{font-size:32px}.lede{font-size:15px}}
+@media (max-width:899px){.wrap{grid-template-columns:1fr;justify-items:center;gap:20px}.side{justify-self:center;max-width:520px;gap:14px;text-align:center;justify-items:center}.steps,.note{display:none}.side h1{font-size:32px}.lede{font-size:15px;text-wrap:balance}}
 html.emb{color-scheme:normal}body.emb{background:transparent}body.emb .scr{pointer-events:none}body.emb .side{display:none}body.emb .wrap{grid-template-columns:1fr;justify-items:center;align-content:start;padding:0;min-height:0}
 </style>
 
 <div class="wrap">
   <div class="side">
     <h1>feel check<i></i></h1>
-    <p class="lede">Кликабельный прототип мини-приложения: от ситуации и ощущений в теле к названию эмоции. Этот сценарий ведёт к гневу.</p>
+    <p class="lede">Кликабельный прототип мини-приложения: от&nbsp;ситуации и&nbsp;ощущений в&nbsp;теле к&nbsp;названию эмоции. Этот сценарий ведёт к&nbsp;гневу.</p>
     <div class="ctrl">
       <button class="cb pri" id="auto" type="button"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l10.5-6.5z"/></svg><span>Автопоказ</span></button>
       <button class="cb" id="again" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.8 12a8.2 8.2 0 1 0 2.4-5.8"/><path d="M3.5 3.8v4.4h4.4"/></svg>Сначала</button>
     </div>
     <ol class="steps" id="steps"></ol>
-    <p class="note">На экране результата листай вниз: блоки раскрываются по очереди. После сохранения откроется календарь.</p>
+    <p class="note">На&nbsp;экране результата листай вниз: блоки раскрываются по&nbsp;очереди. После сохранения откроется календарь.</p>
   </div>
   <div class="pw" id="pw"><div class="phone" id="phone"><div class="scr" id="scr">
 
@@ -139,13 +139,13 @@ html.emb{color-scheme:normal}body.emb{background:transparent}body.emb .scr{point
 <section class="s on" id="s-home" aria-label="Главная">
   <img class="ab0 sky" src="assets/sky-day.png" alt="">
   <div class="ab0 logo w">feel check<i></i></div>
-  <div class="ab0 date w" id="date">чт, 19 марта</div>
+  <div class="ab0 date w" id="date">чт, 19&nbsp;марта</div>
   <div class="ab0 hi w">Добрый день</div>
   <h2 class="ab0 hh w">Как ты<br>сейчас?</h2>
   <div class="ab0 glow"></div>
   <div class="ab0 hcard">
     <p style="top:44px">Отметь, что чувствуешь</p>
-    <p style="top:72px;font-weight:400">Это займет 1 минуту</p>
+    <p style="top:72px;font-weight:400">Это займет 1&nbsp;минуту</p>
     <button class="btn bt" id="go-check" type="button">Проверить себя</button>
   </div>
   <img class="ab0 panda" src="assets/panda-hello.png" alt="Красная панда выглядывает из-за карточки">
@@ -206,13 +206,13 @@ html.emb{color-scheme:normal}body.emb{background:transparent}body.emb .scr{point
 .chip.sel{background:#6F4036!important;border-color:#6F4036!important;color:#fff}
 .s.on .tile,.s.on .sit,.s.on .grp{animation:up .5s var(--e) both;animation-delay:calc(var(--i,0)*45ms + .12s)}
 </style>
-<div class="prog" id="prog"><i></i><i></i><i></i><span id="prog-t">Шаг 1 из 3</span></div>
+<div class="prog" id="prog"><i></i><i></i><i></i><span id="prog-t">Шаг 1&nbsp;из&nbsp;3</span></div>
 
 <section class="s" id="s-cat" aria-label="Шаг 1">
   <h2 class="ab0 st-h" style="top:64px">Что тебя<br>задело?</h2>
-  <p class="ab0 st-p" style="top:168px">Выбери, с чем это связано больше всего</p>
+  <p class="ab0 st-p" style="top:168px">Выбери, с&nbsp;чем это связано больше всего</p>
   <div class="ab0 grid" id="cats"></div>
-  <button class="ghost" type="button" data-skip="sit">Не знаю - пропустить</button>
+  <button class="ghost" type="button" data-skip="sit">Не&nbsp;знаю&nbsp;- пропустить</button>
   <button class="btn" style="top:754px" id="n-cat" type="button" disabled>Дальше</button>
 </section>
 
@@ -220,16 +220,16 @@ html.emb{color-scheme:normal}body.emb{background:transparent}body.emb .scr{point
   <button class="ab0 pill" type="button" id="pill-sit"><i></i><span></span><b>· изменить</b></button>
   <h2 class="ab0 st-h" style="top:104px">Что именно<br>случилось?</h2>
   <div class="ab0 sits" id="sits"></div>
-  <button class="ghost" type="button" data-skip="body">Не знаю - пропустить</button>
+  <button class="ghost" type="button" data-skip="body">Не&nbsp;знаю&nbsp;- пропустить</button>
   <button class="btn" style="top:754px" id="n-sit" type="button" disabled>Дальше</button>
 </section>
 
 <section class="s" id="s-body" aria-label="Шаг 3">
   <div class="ab0 pill" id="pill-body"><i></i><span></span></div>
-  <h2 class="ab0 st-h" style="top:104px">Где это в теле?</h2>
+  <h2 class="ab0 st-h" style="top:104px">Где это в&nbsp;теле?</h2>
   <p class="ab0 st-p" style="top:160px;font-size:16px">Отметь всё, что замечаешь</p>
   <div class="ab0 area" id="area"></div>
-  <button class="btn" style="top:754px" id="n-body" type="button" disabled>К результату</button>
+  <button class="btn" style="top:754px" id="n-body" type="button" disabled>К&nbsp;результату</button>
 </section>
 
 <style>
@@ -295,39 +295,39 @@ html.emb{color-scheme:normal}body.emb{background:transparent}body.emb .scr{point
     <div class="ab0 r-name">Гнев</div>
     <div class="ab0 r-also">Ещё может быть</div>
     <div class="ab0 r-tags"><span style="--i:0">раздражение</span><span style="--i:1">обида</span><span style="--i:2">возмущение</span></div>
-    <button class="ab0 r-other" type="button" id="other">Не то? Выбрать другую эмоцию</button>
+    <button class="ab0 r-other" type="button" id="other">Не&nbsp;то? Выбрать другую эмоцию</button>
     <div class="desc">
-      <p>Гнев появляется, когда нарушают твои границы или поступают несправедливо. Он даёт энергию, чтобы защитить себя и то, что важно.</p>
+      <p>Гнев появляется, когда нарушают твои границы или&nbsp;поступают несправедливо. Он&nbsp;даёт энергию, чтобы защитить себя и&nbsp;то, что важно.</p>
       <div class="acc" id="acc-body">
-        <button class="ah" type="button"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9.5" cy="8" r="3.5"/><path d="M3.5 20c0-3.6 2.7-6 6-6s6 2.4 6 6"/><path d="M18.5 3.5v4M16.5 5.5h4"/></svg></i><span>Как ощущается в теле</span><svg viewBox="0 0 24 24" fill="none" stroke="#8997C8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>
+        <button class="ah" type="button"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9.5" cy="8" r="3.5"/><path d="M3.5 20c0-3.6 2.7-6 6-6s6 2.4 6 6"/><path d="M18.5 3.5v4M16.5 5.5h4"/></svg></i><span>Как ощущается в&nbsp;теле</span><svg viewBox="0 0 24 24" fill="none" stroke="#8997C8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>
         <div class="ab"><div class="abi"><div class="abp">
-          <div class="lab" style="--i:0">В теле</div>
-          <div class="tg" style="--i:1"><span>Напряжены мышцы</span><span>Сжаты зубы</span><span>Сжаты кулаки</span><span>Горит лицо</span><span>Бросает в жар</span><span>Вот-вот взорвусь</span><span>Трудно сдержаться</span><span>Слезы от злости</span></div>
+          <div class="lab" style="--i:0">В&nbsp;теле</div>
+          <div class="tg" style="--i:1"><span>Напряжены мышцы</span><span>Сжаты зубы</span><span>Сжаты кулаки</span><span>Горит лицо</span><span>Бросает в&nbsp;жар</span><span>Вот-вот взорвусь</span><span>Трудно сдержаться</span><span>Слезы от&nbsp;злости</span></div>
           <div class="lab" style="--i:2">Хочется</div>
-          <div class="tg o" style="--i:3"><span>Ударить или что-то бросить</span><span>Накричать</span><span>Съязвить</span><span>Уйти, хлопнув дверью</span><span>Ответить тем же</span></div>
+          <div class="tg o" style="--i:3"><span>Ударить или&nbsp;что-то бросить</span><span>Накричать</span><span>Съязвить</span><span>Уйти, хлопнув дверью</span><span>Ответить тем&nbsp;же</span></div>
         </div></div></div>
       </div>
       <div class="acc" id="acc-when">
         <button class="ah" type="button"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg></i><span>Когда возникает</span><svg viewBox="0 0 24 24" fill="none" stroke="#8997C8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>
         <div class="ab"><div class="abi"><div class="abp">
-          <ul class="ul" style="--i:0"><li>Тебе мешают добраться до важной цели</li><li>Тебе или близким сделали больно</li><li>Тебя или близких оскорбляют или запугивают</li><li>С тобой обращаются без уважения</li><li>Все идет не так, как ты ожидаешь</li></ul>
+          <ul class="ul" style="--i:0"><li>Тебе мешают добраться до&nbsp;важной цели</li><li>Тебе или&nbsp;близким сделали больно</li><li>Тебя или&nbsp;близких оскорбляют или&nbsp;запугивают</li><li>С&nbsp;тобой обращаются без&nbsp;уважения</li><li>Все идет не&nbsp;так, как ты&nbsp;ожидаешь</li></ul>
           <div class="lab" style="--i:1">Мысли, которые его усиливают</div>
-          <div class="tg q" style="--i:2"><span>«Это нечестно»</span><span>«Так не должно быть»</span><span>«Это они виноваты»</span><span>«Правда на моей стороне»</span></div>
+          <div class="tg q" style="--i:2"><span>«Это нечестно»</span><span>«Так не&nbsp;должно быть»</span><span>«Это они виноваты»</span><span>«Правда на&nbsp;моей стороне»</span></div>
         </div></div></div>
       </div>
       <div class="acc" id="acc-help">
         <button class="ah" type="button"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7.5-4.6-7.5-10.2A4.2 4.2 0 0 1 12 7.2a4.2 4.2 0 0 1 7.5 2.6C19.5 15.4 12 20 12 20z"/></svg></i><span>Что может помочь</span><svg viewBox="0 0 24 24" fill="none" stroke="#8997C8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>
         <div class="ab"><div class="abi"><div class="abp">
-          <div class="bx f" style="--i:0"><h4><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#550D07" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg>Сверь с фактами</h4><div>Гнев уместен, если:</div><ul class="ul"><li>тебе мешают в чем-то важном</li><li>тебе или близким сделали больно или угрожают</li><li>тебя, близких или твоих людей оскорбили</li></ul></div>
-          <div class="bx" style="--i:1"><h4>Если повод реальный</h4><ul class="ul"><li>Защити себя, если это не обернется против тебя</li><li>Ищи, как обойти препятствие</li><li>Сделай так, чтобы это не повторилось</li><li>Держись подальше от тех, кто угрожает</li></ul></div>
-          <div class="bx" style="--i:2"><h4>Если повода нет или гнев мешает</h4><ul class="ul"><li>Вежливо отойди, вместо того чтобы нападать</li><li>Возьми паузу и медленно выдохни</li><li>Будь чуть добрее, а не резче</li><li>Попробуй понять, почему человек так поступил</li></ul></div>
-          <div class="bx s" style="--i:3"><h4>Через тело</h4><ul class="ul"><li>Разожми кулаки, раскрой ладони</li><li>Расслабь челюсть и лицо</li><li>Выпусти пар движением: быстро пройдись</li></ul></div>
+          <div class="bx f" style="--i:0"><h4><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#550D07" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg>Сверь с&nbsp;фактами</h4><div>Гнев уместен, если:</div><ul class="ul"><li>тебе мешают в&nbsp;чем-то важном</li><li>тебе или&nbsp;близким сделали больно или&nbsp;угрожают</li><li>тебя, близких или&nbsp;твоих людей оскорбили</li></ul></div>
+          <div class="bx" style="--i:1"><h4>Если повод реальный</h4><ul class="ul"><li>Защити себя, если это не&nbsp;обернется против тебя</li><li>Ищи, как обойти препятствие</li><li>Сделай так, чтобы это не&nbsp;повторилось</li><li>Держись подальше от&nbsp;тех, кто угрожает</li></ul></div>
+          <div class="bx" style="--i:2"><h4>Если повода нет или&nbsp;гнев мешает</h4><ul class="ul"><li>Вежливо отойди, вместо того чтобы нападать</li><li>Возьми паузу и&nbsp;медленно выдохни</li><li>Будь чуть добрее, а&nbsp;не&nbsp;резче</li><li>Попробуй понять, почему человек так поступил</li></ul></div>
+          <div class="bx s" style="--i:3"><h4>Через тело</h4><ul class="ul"><li>Разожми кулаки, раскрой ладони</li><li>Расслабь челюсть и&nbsp;лицо</li><li>Выпусти пар движением: быстро пройдись</li></ul></div>
         </div></div></div>
       </div>
     </div>
   </div></div>
   <div class="fade"></div>
-  <button class="btn save" style="top:754px" id="save" type="button"><svg class="no" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 4h11v16.5L12 16.8l-5.5 3.7z"/></svg><svg class="ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Сохранить в календарь</span></button>
+  <button class="btn save" style="top:754px" id="save" type="button"><svg class="no" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 4h11v16.5L12 16.8l-5.5 3.7z"/></svg><svg class="ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Сохранить в&nbsp;календарь</span></button>
 </section>
 
 <style>
@@ -415,12 +415,12 @@ const I={
   past:'<path d="M3.8 12a8.2 8.2 0 1 0 2.4-5.8"/><path d="M3.5 3.8v4.4h4.4"/><path d="M12 8v4.5l3 2"/>'
 };
 const svg=p=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
-const CATS=[['rel','Отношения','с людьми'],['health','Здоровье','и тело'],['lonely','Одиночество','и изоляция'],['self','Самооценка','и статус'],['moral','Мораль','и ценности'],['safe','Безопасность','и угроза'],['goals','Цели','и ожидания'],['past','Память','и прошлое']];
-const SITS=[['attach','Привязанность и потеря','расставание, отдаление, утрата'],['jealous','Ревность и соперничество','сравнивают, кажется, что заменят'],['reject','Отвержение и игнор','не ответили, не позвали, отказали'],['betray','Предательство и границы','нарушили договоренность или твои границы']];
-const BODY=[['Дыхание и сердце',['Сдавленность в груди','Удушье','Ком в горле','Не хватает воздуха','Сердце колотится','Трудно глотать','Перехватывает дыхание']],['Напряжение в теле',['Мышцы напряжены','Сжатые зубы']],['Энергия',['Нет сил','Вялость, хочется лежать']],['Живот',['Тяжесть под ложечкой','Боль в животе']],['Лицо и голова',['Подступают слёзы','Головокружение']]];
+const CATS=[['rel','Отношения','с людьми'],['health','Здоровье','и тело'],['lonely','Одиночество','и изоляция'],['self','Самооценка','и статус'],['moral','Мораль','и ценности'],['safe','Безопасность','и угроза'],['goals','Цели','и ожидания'],['past','Память','и прошлое']];
+const SITS=[['attach','Привязанность и потеря','расставание, отдаление, утрата'],['jealous','Ревность и соперничество','сравнивают, кажется, что заменят'],['reject','Отвержение и игнор','не ответили, не позвали, отказали'],['betray','Предательство и границы','нарушили договоренность или твои границы']];
+const BODY=[['Дыхание и сердце',['Сдавленность в груди','Удушье','Ком в горле','Не хватает воздуха','Сердце колотится','Трудно глотать','Перехватывает дыхание']],['Напряжение в теле',['Мышцы напряжены','Сжатые зубы']],['Энергия',['Нет сил','Вялость, хочется лежать']],['Живот',['Тяжесть под ложечкой','Боль в животе']],['Лицо и голова',['Подступают слёзы','Головокружение']]];
 const PATH={cat:'rel',sit:'betray',chips:['Мышцы напряжены','Сжатые зубы']};
 const ORDER=['home','cat','sit','body','res','cal'];
-const NAMES=['Заставка','Главная','Что задело','Что случилось','Где в теле','Результат: гнев','Календарь'];
+const NAMES=['Заставка','Главная','Что задело','Что случилось','Где в теле','Результат: гнев','Календарь'];
 const JUMP=['splash',...ORDER];
 const st={cur:'home',cat:null,sit:null,chips:new Set(),saved:false,view:'week',splash:false,time:''};
 
@@ -429,7 +429,7 @@ $('#sits').innerHTML=SITS.map((s,i)=>`<button class="sit" type="button" data-sit
 $('#area').innerHTML=BODY.map((g,i)=>`<div class="grp" style="--i:${i}"><header>${g[0]}<small></small></header><div class="chips">${g[1].map(c=>`<button class="chip" type="button" data-chip="${c}">${c}</button>`).join('')}</div></div>`).join('');
 $('#steps').innerHTML=NAMES.map((n,i)=>`<li><button type="button" data-jump="${JUMP[i]}"><b>${i+1}</b>${n}</button></li>`).join('');
 
-/* дата и неделя */
+/* дата и неделя */
 const now=new Date();
 const ds=new Intl.DateTimeFormat('ru',{weekday:'short',day:'numeric',month:'long'}).format(now).replace('.','');
 $('#date').textContent=ds;
@@ -466,7 +466,7 @@ function circle(l,num,cls,fresh){
 function stats(all,title){
   const c={};all.forEach(k=>c[k]=(c[k]||0)+1);
   const o=Object.keys(c).sort((a,b)=>c[b]-c[a]);if(!o.length)return '';
-  return `<div class="sum"><small>${title}</small><div><strong>${N[o[0]]}</strong><span>${c[o[0]]} ${plural(c[o[0]],'отметка','отметки','отметок')} из ${all.length}</span></div><div class="bar">${o.map(k=>`<i style="flex:${c[k]};background:${C[k]}"></i>`).join('')}</div></div>`;
+  return `<div class="sum"><small>${title}</small><div><strong>${N[o[0]]}</strong><span>${c[o[0]]} ${plural(c[o[0]],'отметка','отметки','отметок')} из ${all.length}</span></div><div class="bar">${o.map(k=>`<i style="flex:${c[k]};background:${C[k]}"></i>`).join('')}</div></div>`;
 }
 function renderCal(fresh){
   const cb=$('#c-body'),m=st.view==='month';
@@ -486,7 +486,7 @@ function renderCal(fresh){
       const body=l.length?`<div class="ents">${l.map(e=>`<span class="ent${isT&&fresh?' new':''}" style="background:${LIGHT[e[0]]}"><i style="background:${C[e[0]]}"></i>${N[e[0]]}<small>${e[1]}</small></span>`).join('')}</div>`:isT?`<button class="mark" type="button" data-mark>+ Отметить сегодня</button>`:'';
       return `<div class="day${fut?' fut':''}">${c}<div class="dn"><b>${DAYN[i]}${isT?' · сегодня':''}</b>${body}</div></div>`;
     }).join('');
-    cb.innerHTML=`<div class="wk">${rows}</div>${stats(all,'Чаще всего на этой неделе')}`;
+    cb.innerHTML=`<div class="wk">${rows}</div>${stats(all,'Чаще всего на этой неделе')}`;
   }else{
     const y=now.getFullYear(),mo=now.getMonth(),td=now.getDate(),first=(new Date(y,mo,1).getDay()+6)%7,len=new Date(y,mo+1,0).getDate();
     $('#c-title').textContent=`${MN[mo]} ${y}`;
@@ -499,7 +499,7 @@ function renderCal(fresh){
       all.push(...keys(l));
       cells+=l.length?circle(l,d,'',d===td&&fresh):`<span class="d36${d===td?' today':d>td?' fu':''}"${d<td?' style="background:#FBEEEB"':''}>${d}</span>`;
     }
-    cb.innerHTML=`<div class="mo"><div class="mg">${['пн','вт','ср','чт','пт','сб','вс'].map(w=>`<b>${w}</b>`).join('')}${cells}</div><div class="lg">${Object.keys(N).map(k=>`<span><i style="background:${C[k]}"></i>${N[k]}</span>`).join('')}<span><i class="rg" style="background:${ring(['anger','sad','anx'])}"></i>кольцо — несколько за день</span></div></div>${stats(all,`Чаще всего в ${MP[mo]}`)}`;
+    cb.innerHTML=`<div class="mo"><div class="mg">${['пн','вт','ср','чт','пт','сб','вс'].map(w=>`<b>${w}</b>`).join('')}${cells}</div><div class="lg">${Object.keys(N).map(k=>`<span><i style="background:${C[k]}"></i>${N[k]}</span>`).join('')}<span><i class="rg" style="background:${ring(['anger','sad','anx'])}"></i>кольцо — несколько за день</span></div></div>${stats(all,`Чаще всего в ${MP[mo]}`)}`;
   }
   if(!fresh){cb.classList.remove('sw');cb.offsetWidth;cb.classList.add('sw')}
 }
@@ -536,14 +536,14 @@ function show(to,anim=true){
 function enterRes(){
   const s=$('#s-res');s.classList.remove('play');$('#rs').scrollTop=0;
   $$('.acc').forEach(a=>{a.classList.remove('open');delete a.dataset.man});
-  st.saved=false;$('#save').classList.remove('done');$('#save span').textContent='Сохранить в календарь';
+  st.saved=false;$('#save').classList.remove('done');$('#save span').textContent='Сохранить в календарь';
   s.offsetWidth;s.classList.add('play');
 }
 function ui(){
   const i=ORDER.indexOf(st.cur);
   const p=$('#prog');p.classList.toggle('show',i>=1&&i<=3);
   $$('#prog i').forEach((b,j)=>b.classList.toggle('f',j<i&&i<=3));
-  if(i>=1&&i<=3)$('#prog-t').textContent=`Шаг ${i} из 3`;
+  if(i>=1&&i<=3)$('#prog-t').textContent=`Шаг ${i} из 3`;
   $$('[data-cat]').forEach(b=>b.classList.toggle('sel',b.dataset.cat===st.cat));
   $$('[data-sit]').forEach(b=>b.classList.toggle('sel',b.dataset.sit===st.sit));
   $$('[data-chip]').forEach(b=>b.classList.toggle('sel',st.chips.has(b.dataset.chip)));
@@ -551,15 +551,15 @@ function ui(){
   $('#n-cat').disabled=!st.cat;$('#n-sit').disabled=!st.sit;$('#n-body').disabled=!st.chips.size;
   const cat=CATS.find(c=>c[0]===st.cat),sit=SITS.find(s=>s[0]===st.sit);
   const ci=st.cat||'rel';
-  $('#pill-sit i').innerHTML=svg(I[ci]);$('#pill-sit span').textContent=cat?cat[1]:'Тема не выбрана';
-  $('#pill-body i').innerHTML=svg(I[ci]);$('#pill-body span').textContent=[cat?cat[1]:'',sit?sit[1]:''].filter(Boolean).join(' · ')||'Без уточнений';
+  $('#pill-sit i').innerHTML=svg(I[ci]);$('#pill-sit span').textContent=cat?cat[1]:'Тема не выбрана';
+  $('#pill-body i').innerHTML=svg(I[ci]);$('#pill-body span').textContent=[cat?cat[1]:'',sit?sit[1]:''].filter(Boolean).join(' · ')||'Без уточнений';
   const si=st.splash?0:i+1;
   $$('#steps li').forEach((li,j)=>{li.classList.toggle('on',j===si);li.classList.toggle('done',j<si)});
 }
 let tt,calT,splT;
 function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('show'),2200)}
 
-/* аккордеоны раскрываются по скроллу */
+/* аккордеоны раскрываются по скроллу */
 const rs=$('#rs');
 rs.addEventListener('scroll',()=>{
   if(st.cur!=='res')return;
@@ -584,12 +584,12 @@ scr.addEventListener('click',e=>{
   else if(d.skip)show(d.skip);
   else if(t.id==='pill-sit')show('cat');
   else if(t.classList.contains('ah')){const a=t.parentElement;a.classList.toggle('open');a.dataset.man=1}
-  else if(t.id==='save'){if(!st.saved){st.saved=true;st.time=new Date().toTimeString().slice(0,5);t.classList.add('done');t.querySelector('span').textContent='Сохранено в календарь';st.view='week';clearTimeout(calT);calT=setTimeout(()=>{if(st.cur==='res')show('cal')},1000)}else show('cal')}
+  else if(t.id==='save'){if(!st.saved){st.saved=true;st.time=new Date().toTimeString().slice(0,5);t.classList.add('done');t.querySelector('span').textContent='Сохранено в календарь';st.view='week';clearTimeout(calT);calT=setTimeout(()=>{if(st.cur==='res')show('cal')},1000)}else show('cal')}
   else if(d.view){if(st.view!==d.view){st.view=d.view;renderCal(false)}}
   else if('home' in d){st.cat=null;st.sit=null;st.chips.clear();show('home')}
   else if('mark' in d){st.cat=null;st.sit=null;st.chips.clear();show('cat')}
-  else if(t.id==='other')toast('В этом демо сценарий ведёт к гневу');
-  else if('soon' in d)toast('Этот раздел — в следующей версии');
+  else if(t.id==='other')toast('В этом демо сценарий ведёт к гневу');
+  else if('soon' in d)toast('Этот раздел — в следующей версии');
 });
 
 function splash(){
