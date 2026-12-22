@@ -181,6 +181,8 @@ a.case-card:hover h2{color:var(--text)}
 .prose p.proto__open{margin-top:14px;font-size:15px;line-height:22px}
 .prose p,.prose li,.case-hero__intro,.case-card p{text-wrap:pretty}
 @media (max-width:599px){.prose .proto{padding:0;background:none;border-radius:0}.prose .proto iframe{max-width:none;height:auto;aspect-ratio:390/844}}
+.t-fly .prose .proto{background:#AB3F4C}
+@media (max-width:599px){.t-fly .prose .proto{padding:24px 20px;border-radius:24px}}
 .prose figure.is-icon img{width:auto;max-height:160px;background:none;border-radius:0}
 .cols{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:20px;align-items:start}
 .cols > .col > * + *{margin-top:16px}
