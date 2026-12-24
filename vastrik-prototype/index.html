@@ -143,15 +143,15 @@ i.ap{display:grid;place-items:center;background:#E9E9EA;color:#1B1B1C;font:700 2
 <style>
 .tr{padding:16px 20px;display:flex;flex-direction:column;gap:12px}
 .st{margin:0;padding:24px 0 0;list-style:none;display:flex;flex-direction:column;gap:12px}
-.st li{position:relative;padding-left:20px}
-.st li:not(:last-child)::before{content:"";position:absolute;left:18px;top:48px;bottom:-40px;width:2px;background:#4B5262}
+.st li{position:relative}
 .st .cd{position:relative;overflow:hidden}
-.mk{position:absolute;left:-4px;top:16px;z-index:2;width:48px;height:48px;border:4px solid var(--bg);border-radius:24px;display:grid;place-items:center;font:700 18px/24px Ubuntu,sans-serif;background:#fff;color:#1B1B1C;transition:top .45s var(--e),background .3s,color .3s,box-shadow .3s}
-.wait .mk{top:20px;background:var(--bg);color:var(--mut);box-shadow:inset 0 0 0 2px #5A6274}.done .mk{top:12px;background:#424856;color:#fff}.bad .mk{background:var(--bad)}
-.now .cd>div,.bad .cd>div{padding:24px 20px 20px;display:flex;flex-direction:column;gap:24px}
-.now h2,.bad h2{padding-left:16px}
-.wait .cd>div{padding:20px 20px 20px 36px;display:flex;flex-direction:column;gap:4px}
-.done .cd>div{height:72px;padding:0 20px 0 36px;display:flex;align-items:center;justify-content:space-between}
+/* цифра внутри карточки, во всех состояниях на одном месте */
+.mk{position:absolute;left:20px;top:20px;z-index:2;width:32px;height:32px;border-radius:16px;display:grid;place-items:center;font:700 16px/24px Ubuntu,sans-serif;background:#fff;color:#1B1B1C;transition:background .3s,color .3s,box-shadow .3s}
+.wait .mk{background:transparent;color:var(--mut);box-shadow:inset 0 0 0 2px #5A6274}.done .mk{background:#424856;color:#fff}.bad .mk{background:var(--bad)}
+.now .cd>div,.bad .cd>div{padding:20px;display:flex;flex-direction:column;gap:24px}
+.now h2,.bad h2{padding-left:44px}
+.wait .cd>div{padding:20px 20px 20px 64px}.st .wait h3{line-height:32px}
+.done .cd>div{height:72px;padding:0 20px 0 64px;display:flex;align-items:center;justify-content:space-between}
 .scr .chg{padding:12px 0;font-size:14px;color:var(--t2);text-decoration:underline;text-underline-offset:4px}
 .up{margin-top:-12px!important}
 .tl4{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px}

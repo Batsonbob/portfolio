@@ -54,12 +54,12 @@
 <article class="prose">
 <h2 id="s0">Прототип</h2>
 <p>Прототип страницы подключения: три шага, проверка и&nbsp;подсказки, если VPN не&nbsp;включился. Сделан при&nbsp;помощи Claude Code по&nbsp;новым экранам, их&nbsp;я&nbsp;доработала уже после&nbsp;тестирования.</p>
-<div class="proto"><iframe src="vastrik-prototype/index.html?v=20261224#embed" title="Прототип Вастрик VPN" loading="lazy"></iframe></div>
-<p class="proto__open">Здесь прототип проигрывается сам. Пройти его самостоятельно можно в&nbsp;<a href="vastrik-prototype/index.html" target="_blank" rel="noopener">полноэкранной версии</a>.</p>
+<div class="proto"><iframe src="vastrik-prototype/index.html?v=20261224-2#embed" title="Прототип Вастрик VPN" loading="lazy"></iframe></div>
+<p class="proto__open">Здесь прототип проигрывается сам. Пройти его самостоятельно можно в&nbsp;<a href="vastrik-prototype/index.html?v=20261224-2" target="_blank" rel="noopener">полноэкранной версии</a>.</p>
 <h2 id="s1">Интро</h2>
 <p>Я&nbsp;провела исследование, заново продумала логику страницы и&nbsp;перерисовала интерфейс с&nbsp;нуля. На&nbsp;тестировании новой версии подключиться смогли все 20&nbsp;участников из&nbsp;20, а&nbsp;на&nbsp;старой получилось только у&nbsp;13.</p>
 <p class="lead-b"><b>Так стало</b></p>
-<figure><img src="img/vastrik-vpn/screens.webp" width="2400" height="1874" alt="Новые экраны Вастрик VPN: выбор способа, программа, подключение и готово" loading="lazy" decoding="async"></figure>
+<figure><img src="img/vastrik-vpn/screens.webp?v=2" width="2400" height="1878" alt="Новые экраны Вастрик VPN: выбор способа, программа, подключение и готово" loading="lazy" decoding="async"></figure>
 <p class="lead-b"><b>Так было</b></p>
 <figure><img src="img/vastrik-vpn/02.webp" width="2000" height="976" alt="Старая страница подключения Вастрик VPN" loading="lazy" decoding="async"></figure>
 <h2 id="s2">Задача</h2>
@@ -71,12 +71,12 @@
 <h2 id="s5">Дизайн-решения</h2>
 <p class="lead-b"><b>1. Шаги вместо&nbsp;перегруженного экрана</b></p>
 <p>Я&nbsp;разбила подключение на&nbsp;три шага: выбрать способ, скачать нужное и&nbsp;подключиться. На&nbsp;каждом шаге человек делает что-то одно и&nbsp;видит подсказку, что будет дальше, так что гадать ему не&nbsp;приходится.</p>
-<figure><img src="img/vastrik-vpn/screens-desktop.webp" width="2400" height="3198" alt="Первый и третий шаг подключения на компьютере" loading="lazy" decoding="async"><figcaption>На&nbsp;компьютере те&nbsp;же три шага, а&nbsp;QR-код для&nbsp;телефона сразу рядом</figcaption></figure>
+<figure><img src="img/vastrik-vpn/screens-desktop.webp?v=2" width="2400" height="3162" alt="Первый и третий шаг подключения на компьютере" loading="lazy" decoding="async"><figcaption>На&nbsp;компьютере те&nbsp;же три шага, а&nbsp;QR-код для&nbsp;телефона сразу рядом</figcaption></figure>
 <p class="lead-b"><b>2. Тот&nbsp;же стиль, что у&nbsp;Вастрик.Клуба</b></p>
 <p>Страницу я&nbsp;подтянула под&nbsp;визуальную систему клуба и&nbsp;взяла оттуда типографику, отступы и&nbsp;акцентные цвета. Теперь она не&nbsp;выглядит как отдельное приложение внутри&nbsp;клуба, это просто ещё один знакомый экран.</p>
 <p class="lead-b"><b>3. Пояснения к&nbsp;непонятным шагам</b></p>
 <p>Технические термины я&nbsp;оставила, но&nbsp;рядом добавила короткие пояснения, что именно человек выбирает и&nbsp;зачем.</p>
-<figure><img src="img/vastrik-vpn/screens-help.webp" width="2400" height="2090" alt="QR-код для другого устройства, серверы по одному и экран с подсказками, если VPN не включился" loading="lazy" decoding="async"><figcaption>Запасные варианты: QR-код, серверы по&nbsp;одному и&nbsp;подсказки, если VPN не&nbsp;включился</figcaption></figure>
+<figure><img src="img/vastrik-vpn/screens-help.webp?v=2" width="2400" height="2090" alt="QR-код для другого устройства, серверы по одному и экран с подсказками, если VPN не включился" loading="lazy" decoding="async"><figcaption>Запасные варианты: QR-код, серверы по&nbsp;одному и&nbsp;подсказки, если VPN не&nbsp;включился</figcaption></figure>
 <h2 id="s6">Тестирование старой страницы</h2>
 <p>В&nbsp;тесте участвовали 20&nbsp;человек, возраст 22–36, доход выше&nbsp;среднего. С&nbsp;задачей справились 13&nbsp;из&nbsp;20. Остальные не&nbsp;разобрались вот в&nbsp;чём:<br>•	когда обновляется трафик и&nbsp;где это вообще смотреть<br>•	зачем скачивать серверы по&nbsp;одному, если можно добавить все сразу<br>•	какой протокол выбрать и&nbsp;чем они отличаются</p>
 <h2 id="s7">Тестирование новой страницы</h2>
