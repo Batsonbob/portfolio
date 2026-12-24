@@ -183,6 +183,9 @@ a.case-card:hover h2{color:var(--text)}
 @media (max-width:599px){.prose .proto{padding:0;background:none;border-radius:0}.prose .proto iframe{max-width:none;height:auto;aspect-ratio:390/844}}
 .t-fly .prose .proto{background:#AB3F4C}
 @media (max-width:599px){.t-fly .prose .proto{padding:24px 20px;border-radius:24px}}
+.t-vpn .prose .proto{background:radial-gradient(130% 130% at 50% 0,#5F687C,#373E4C 78%)}
+@media (max-width:599px){.t-vpn .prose .proto{padding:24px 20px;border-radius:24px}}
+.t-vpn .prose p + figure{margin-top:20px}
 .prose figure.is-icon img{width:auto;max-height:160px;background:none;border-radius:0}
 .cols{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:20px;align-items:start}
 .cols > .col > * + *{margin-top:16px}

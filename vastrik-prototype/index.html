@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Прототип Вастрик VPN</title>
+<meta name="theme-color" content="#1A1D24">
+<meta name="claude:search" content="Кликабельный прототип страницы подключения Вастрик VPN в рамке телефона. Пользователь выбирает устройство и протокол, скачивает программу, добавляет серверы, включает VPN и проверяет подключение. Есть экран ошибки, QR-код, серверы по одному, автопоказ с пальцем-указателем и список экранов. Похоже на интерактивный макет из Figma.">
+<style>
+@font-face{font-family:Ubuntu;font-weight:400;font-display:swap;src:url(fonts/ubuntu-latin-400.woff2) format('woff2')}
+@font-face{font-family:Ubuntu;font-weight:400;font-display:swap;src:url(fonts/ubuntu-cyrillic-400.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:Ubuntu;font-weight:500;font-display:swap;src:url(fonts/ubuntu-latin-500.woff2) format('woff2')}
+@font-face{font-family:Ubuntu;font-weight:500;font-display:swap;src:url(fonts/ubuntu-cyrillic-500.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:Ubuntu;font-weight:700;font-display:swap;src:url(fonts/ubuntu-latin-700.woff2) format('woff2')}
+@font-face{font-family:Ubuntu;font-weight:700;font-display:swap;src:url(fonts/ubuntu-cyrillic-700.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+:root{color-scheme:dark;--pg:#1A1D24;--mut:#A9AEBA;--e:cubic-bezier(.22,.8,.24,1)}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--pg);color:#fff;font:16px/24px Ubuntu,system-ui,sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:2px solid #fff;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-x" viewBox="0 0 80 80"><path fill="currentColor" stroke="none" d="M20 0 40 20 60 0 80 20 60 40 80 60 60 80 40 60 20 80 0 60 20 40 0 20Z"/></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M7 4.800v14.400a1.2 1.2 0 0 0 1.8 1l11.7-7.200a1.2 1.2 0 0 0 0-2L8.800 3.800A1.2 1.2 0 0 0 7 4.800Z"/></symbol>
+<symbol id="i-pause" viewBox="0 0 24 24"><g fill="currentColor" stroke="none"><rect x="6" y="4" width="4" height="16" rx="1.200"/><rect x="14" y="4" width="4" height="16" rx="1.200"/></g></symbol>
+<symbol id="i-again" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.750 9.750 0 0 0-6.740 2.740L3 8"/><path d="M3 3v5h5"/></symbol>
+<symbol id="i-heart" viewBox="0 0 24 24"><path d="M19.5 12.572l-7.500 7.428l-7.500 -7.428a5 5 0 1 1 7.500 -6.566a5 5 0 1 1 7.500 6.572"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12l5 5l10 -10"/></symbol>
+<symbol id="i-close" viewBox="0 0 24 24"><path d="M18 6l-12 12M6 6l12 12"/></symbol>
+<symbol id="i-right" viewBox="0 0 24 24"><path d="M9 6l6 6l-6 6"/></symbol>
+<symbol id="i-left" viewBox="0 0 24 24"><path d="M15 6l-6 6l6 6"/></symbol>
+<symbol id="i-back" viewBox="0 0 24 24"><path d="M5 12l14 0M5 12l6 6M5 12l6 -6"/></symbol>
+<symbol id="i-out" viewBox="0 0 24 24"><path d="M17 7l-10 10M8 7l9 0l0 9"/></symbol>
+<symbol id="i-copy" viewBox="0 0 24 24"><path d="M7 9.667a2.667 2.667 0 0 1 2.667 -2.667h8.666a2.667 2.667 0 0 1 2.667 2.667v8.666a2.667 2.667 0 0 1 -2.667 2.667h-8.666a2.667 2.667 0 0 1 -2.667 -2.667l0 -8.666"/><path d="M4.012 16.737a2.005 2.005 0 0 1 -1.012 -1.737v-10c0 -1.100 .9 -2 2 -2h10c.75 0 1.158 .385 1.500 1"/></symbol>
+<symbol id="i-qr" viewBox="0 0 24 24"><path d="M4 5a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v4a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1l0 -4M7 17l0 .01M14 5a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v4a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1l0 -4M7 7l0 .01M4 15a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v4a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1l0 -4M17 7l0 .01M14 14l3 0M20 14l0 .01M14 14l0 3M14 20l3 0M17 17l3 0M20 17l0 3"/></symbol>
+<symbol id="i-server" viewBox="0 0 24 24"><path d="M3 7a3 3 0 0 1 3 -3h12a3 3 0 0 1 3 3v2a3 3 0 0 1 -3 3h-12a3 3 0 0 1 -3 -3v-2M3 15a3 3 0 0 1 3 -3h12a3 3 0 0 1 3 3v2a3 3 0 0 1 -3 3h-12a3 3 0 0 1 -3 -3l0 -2M7 8l0 .01M7 16l0 .01"/></symbol>
+<symbol id="i-chat" viewBox="0 0 24 24"><path d="M3 20l1.300 -3.900c-2.324 -3.437 -1.426 -7.872 2.100 -10.374c3.526 -2.501 8.590 -2.296 11.845 .48c3.255 2.777 3.695 7.266 1.029 10.501c-2.666 3.235 -7.615 4.215 -11.574 2.293l-4.700 1"/></symbol>
+<symbol id="i-book" viewBox="0 0 24 24"><path d="M19 4v16h-12a2 2 0 0 1 -2 -2v-12a2 2 0 0 1 2 -2h12M19 16h-12a2 2 0 0 0 -2 2M9 8h6"/></symbol>
+<symbol id="i-tg" viewBox="0 0 24 24"><path d="M15 10l-4 4l6 6l4 -16l-18 7l4 2l2 6l3 -4"/></symbol>
+<symbol id="i-lock" viewBox="0 0 24 24"><path d="M5 13a2 2 0 0 1 2 -2h10a2 2 0 0 1 2 2v6a2 2 0 0 1 -2 2h-10a2 2 0 0 1 -2 -2v-6M8 11v-4a4 4 0 1 1 8 0v4"/></symbol>
+<symbol id="i-iphone" viewBox="0 0 24 24"><g fill="currentColor" stroke="none"><path d="M15.079 5.999l.239 .012c1.430 .097 3.434 1.013 4.508 2.586a1 1 0 0 1 -.344 1.440c-.05 .028 -.372 .158 -.497 .217a4.150 4.150 0 0 0 -.722 .431c-.614 .461 -.948 1.009 -.942 1.694c.01 .885 .339 1.454 .907 1.846c.208 .143 .436 .253 .666 .33c.126 .043 .426 .116 .444 .122a1 1 0 0 1 .662 .942c0 2.621 -3.040 6.381 -5.286 6.381c-.79 0 -1.272 -.091 -1.983 -.315l-.098 -.031c-.463 -.146 -.702 -.192 -1.133 -.192c-.52 0 -.863 .06 -1.518 .237l-.197 .053c-.575 .153 -.964 .226 -1.500 .248c-2.749 0 -5.285 -5.093 -5.285 -9.072c0 -3.870 1.786 -6.920 5.286 -6.920c.297 0 .598 .045 .909 .128c.403 .107 .774 .26 1.296 .508c.787 .374 .948 .44 1.009 .44h.016c.03 -.003 .128 -.047 1.056 -.457c1.061 -.467 1.864 -.685 2.746 -.616l-.24 -.012z"/><path d="M14 1a1 1 0 0 1 1 1a3 3 0 0 1 -3 3a1 1 0 0 1 -1 -1a3 3 0 0 1 3 -3z"/></g></symbol>
+<symbol id="i-android" viewBox="0 0 24 24"><path d="M4 10l0 6M20 10l0 6M7 9h10v8a1 1 0 0 1 -1 1h-8a1 1 0 0 1 -1 -1v-8a5 5 0 0 1 10 0M8 3l1 2M16 3l-1 2M9 18l0 3M15 18l0 3"/></symbol>
+<symbol id="i-mac" viewBox="0 0 24 24"><path d="M3 19l18 0M5 7a1 1 0 0 1 1 -1h12a1 1 0 0 1 1 1v8a1 1 0 0 1 -1 1h-12a1 1 0 0 1 -1 -1l0 -8"/></symbol>
+<symbol id="i-win" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M21 13v5c0 1.570 -1.248 2.832 -2.715 2.923l-.113 .003l-.042 .018a1 1 0 0 1 -.336 .056l-.118 -.008l-4.676 -.585v-7.407zm-10 0v7.157l-5.300 -.662c-1.514 -.151 -2.700 -1.383 -2.700 -2.895v-3.600zm0 -9.158v7.158h-8v-3.600c0 -1.454 1.096 -2.648 2.505 -2.870zm10 2.058v5.100h-8v-7.409l4.717 -.589c1.759 -.145 3.283 1.189 3.283 2.898"/></symbol>
+<symbol id="i-sys" viewBox="0 -1 68 16"><g fill="currentColor" stroke="none"><rect x="0" y="9" width="3" height="4" rx="1"/><rect x="5" y="6.500" width="3" height="6.500" rx="1"/><rect x="10" y="3.500" width="3" height="9.500" rx="1"/><rect x="15" y="1" width="3" height="12" rx="1"/><path d="M31 3.200c2.200 0 4.200.9 5.700 2.300l1.100-1.200A9.800 9.800 0 0 0 31 1.500a9.800 9.800 0 0 0-6.800 2.800l1.100 1.200A8.200 8.200 0 0 1 31 3.200Zm0 3.700c1.200 0 2.300.5 3.100 1.200l1.200-1.200A6.200 6.200 0 0 0 31 5.200c-1.700 0-3.200.6-4.300 1.700l1.200 1.200c.8-.7 1.900-1.200 3.100-1.200Zm0 6.100 2-2.200a2.900 2.900 0 0 0-4 0l2 2.200Z"/><rect x="43.500" y="1.500" width="20" height="11" rx="3.500" fill="none" stroke="currentColor" stroke-width="1" stroke-opacity=".4"/><rect x="45" y="3" width="17" height="8" rx="2.200"/><path d="M65 5v4c.9-.3 1.500-1.100 1.500-2S65.900 5.300 65 5Z" fill-opacity=".5"/></g></symbol>
+</defs></svg>
+
+<style>
+.wrap{min-height:100%;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(24px,5vw,72px);align-items:center;max-width:1240px;margin:0 auto;padding:24px max(16px,4vw)}
+.side{display:grid;gap:24px;max-width:460px;justify-self:end}
+.side h1{margin:0;font-size:clamp(32px,4vw,44px);line-height:1.1;font-weight:700;letter-spacing:-.01em;display:flex;align-items:center;gap:12px;white-space:nowrap}
+.side h1 svg{width:.8em;height:.8em}
+.lede{margin:0;font-size:18px;line-height:28px;color:#C6CAD3;text-wrap:pretty}
+.ctrl{display:flex;flex-wrap:wrap;gap:12px}
+.cb{height:48px;padding:0 20px;border-radius:16px;border:0;box-shadow:inset 0 0 0 2px #fff;background:none;font-weight:500;display:inline-flex;align-items:center;gap:8px}
+.cb.pri{background:#fff;color:#1B1B1C}
+.cb svg{width:20px;height:20px}
+svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;grid-auto-flow:column;grid-template-rows:repeat(4,auto);gap:4px 8px}
+.list button{width:100%;display:flex;align-items:center;gap:12px;padding:8px 12px;border:0;border-radius:12px;background:none;text-align:left;color:var(--mut);font-weight:500}
+.list b{width:28px;height:28px;border-radius:14px;box-shadow:inset 0 0 0 2px #424856;display:grid;place-items:center;font-size:14px;font-weight:700;flex:none}
+.list .on button{background:#282C35;color:#fff}.list .on b{background:#fff;color:#1B1B1C;box-shadow:none}
+.note{margin:0;font-size:14px;line-height:20px;color:var(--mut);text-wrap:pretty}
+.pw{position:relative}
+.phone{position:absolute;left:50%;top:50%;width:452px;height:950px;margin:-475px 0 0 -226px;padding:12px;border-radius:68px;background:#08080A;box-shadow:0 0 0 2px #3A3F4C,0 40px 80px -30px rgba(0,0,0,.8)}
+.phone.bare{padding:0;width:428px;height:926px;margin:-463px 0 0 -214px;border-radius:44px;box-shadow:none}
+.phone.bare .scr{border-radius:44px}
+.phone:not(.bare)::after{content:"";position:absolute;inset:10px;border:4px solid #08080A;border-radius:58px;pointer-events:none;z-index:5}
+@media (max-width:899px){.wrap{grid-template-columns:minmax(0,1fr);justify-items:center;gap:20px}.side{justify-self:center;max-width:520px;gap:16px;text-align:center;justify-items:center}.list,.note{display:none}.lede{font-size:16px;line-height:24px;text-wrap:balance}}
+@media (max-width:499px){.side h1,.lede{display:none}.wrap{padding:12px 8px;gap:12px;align-content:start}.cb{height:44px}}
+html.emb{color-scheme:normal}body.emb{background:transparent;overflow:hidden}body.emb .scr{pointer-events:none}body.emb .side{display:none}body.emb .phone{box-shadow:0 0 0 2px #3A3F4C}body.emb .phone.bare{box-shadow:none}body.emb .wrap{grid-template-columns:minmax(0,1fr);justify-items:center;align-content:start;padding:0;min-height:0}body.emb .phone:not(.bare){margin-top:-473px}
+</style>
+
+<div class="wrap">
+  <div class="side">
+    <h1>Вастрик<svg><use href="#i-x"/></svg>VPN</h1>
+    <p class="lede">Кликабельный прототип страницы подключения: выбрать способ, скачать программу и&nbsp;подключиться.</p>
+    <div class="ctrl">
+      <button class="cb pri" id="auto" type="button"><svg><use href="#i-play"/></svg><span>Автопоказ</span></button>
+      <button class="cb" id="again" type="button"><svg><use href="#i-again"/></svg>Сначала</button>
+    </div>
+    <ol class="list" id="list"></ol>
+    <p class="note">Устройство, протокол и&nbsp;сервер можно менять. Если не&nbsp;включить VPN в&nbsp;программе, проверка это заметит.</p>
+  </div>
+  <div class="pw" id="pw"><div class="phone" id="phone"><div class="scr" id="scr">
+
+<style>
+.scr{--bg:#282C35;--card:#1B1B1C;--t2:#C6CAD3;--ln:#343945;--ok:#69C26D;--warn:#F39C12;--bad:#FF5A52;position:relative;width:428px;height:926px;border-radius:56px;overflow:hidden;background:var(--bg);color:#fff;isolation:isolate;user-select:none;-webkit-user-select:none}
+.scr button{border:0;background:none;padding:0;text-align:left}
+.scr h1,.scr h2,.scr h3,.scr p{margin:0}
+.scr svg{width:24px;height:24px;display:block}.scr img{display:block;flex:none;-webkit-user-drag:none}
+.scr h1{font-size:28px;line-height:36px;font-weight:700;letter-spacing:-.01em}
+.scr h2{font-size:22px;line-height:32px;font-weight:700}
+.scr h3{font-size:18px;line-height:24px;font-weight:500}
+.t2{color:var(--t2)}.g{color:var(--mut)}.s14{font-size:14px;line-height:20px}.b{font-weight:500}
+.rw{display:flex;align-items:center;justify-content:space-between}.cl{display:flex;flex-direction:column}.f1{flex:1}
+.s{position:absolute;inset:0;background:var(--bg);opacity:0;visibility:hidden;transition:transform .5s var(--e),opacity .35s var(--e),visibility 0s .5s;z-index:1}
+.s.on{opacity:1;visibility:visible;transform:none;transition:transform .5s var(--e),opacity .35s var(--e),visibility 0s;z-index:2}
+.s.r{transform:translateX(100%);opacity:1}.s.l{transform:translateX(-26%)}.s.z3{z-index:3}.s.d{transform:translateY(100%);opacity:1}
+.s.nt,.s.nt *{transition:none!important}
+.sc{position:absolute;inset:0;overflow:hidden auto;overscroll-behavior:contain;scrollbar-width:none;padding:56px 16px 32px}
+.sc::-webkit-scrollbar{display:none}
+.sb{position:absolute;left:-2px;right:-2px;top:-4px;height:60px;padding:4px 34px 0;display:flex;align-items:center;justify-content:space-between;font-weight:500;background:var(--bg);z-index:40;transition:background .3s;pointer-events:none}
+.sb svg{width:68px;height:16px}.sb.app{background:#0F0F10}
+.isl{position:absolute;left:50%;top:12px;width:120px;height:32px;margin-left:-60px;border-radius:16px;background:#050506;z-index:41}
+/* шапка сайта */
+.hd{height:76px}.hd>span{display:flex;align-items:center;gap:8px;font-size:22px;line-height:28px;font-weight:700}.hd>span svg{width:20px;height:20px}
+.hd div{display:flex;gap:4px}.scr .hd button{height:44px;padding:0 12px;font-size:14px;line-height:20px;font-weight:500;color:var(--mut)}
+.scr .hd button+button{padding-right:0;color:#fff;display:flex;align-items:center;gap:8px}.hd button svg{width:20px;height:20px}
+.hi{padding:16px 0 24px;display:flex;flex-direction:column;gap:4px}
+.cd{background:var(--card);border-radius:16px}
+.br{height:8px;border-radius:4px;background:#373C48;overflow:hidden}.br i{display:block;height:8px;border-radius:4px;background:#fff;width:28%}
+.play .br i{animation:grow 1s .3s var(--e) both}@keyframes grow{from{width:0}}
+/* кнопки */
+.scr .bt{width:100%;height:56px;border-radius:16px;background:#fff;color:#1B1B1C;font-weight:500;display:flex;align-items:center;justify-content:center;gap:8px;transition:transform .15s,background .3s,color .3s,box-shadow .3s}
+.scr .bt.o{background:transparent;color:#fff;box-shadow:inset 0 0 0 2px #fff}
+.scr .bt.w{background:#424856;color:var(--t2);box-shadow:none;pointer-events:none}
+.scr .sm{width:92px;height:44px;border-radius:12px;box-shadow:inset 0 0 0 2px #6B7282;font-size:14px;line-height:20px;font-weight:500;text-align:center;flex:none;transition:transform .15s}
+.scr button:active,.pressed{transform:scale(.97)}
+.spin{width:20px;height:20px;border-radius:10px;border:2px solid rgba(255,255,255,.24);border-top-color:#fff;animation:sp .8s linear infinite}@keyframes sp{to{transform:rotate(1turn)}}
+.scr .lr{width:100%;padding:12px 0;display:flex;align-items:center;gap:16px;box-shadow:inset 0 -1px 0 var(--ln)}.lr:last-child{box-shadow:none}
+.lr>span{flex:1;display:flex;flex-direction:column;gap:4px}.lr>svg:last-child{color:#8A91A0}
+.help{padding-top:32px}.help h3{margin-bottom:4px}
+.ap{width:44px;height:44px;border-radius:50%}
+i.ap{display:grid;place-items:center;background:#E9E9EA;color:#1B1B1C;font:700 20px/24px Ubuntu,sans-serif;flex:none}
+.toast{position:absolute;left:50%;top:64px;z-index:60;max-width:364px;width:max-content;background:#424856;color:#fff;border-radius:12px;padding:12px 16px;font-size:14px;line-height:20px;text-align:center;transform:translate(-50%,-16px);opacity:0;visibility:hidden;transition:.3s var(--e);pointer-events:none;box-shadow:0 12px 32px rgba(0,0,0,.4)}
+.toast.v{opacity:1;visibility:visible;transform:translate(-50%,0)}
+</style>
+
+<!-- Страница подключения -->
+<section class="s" id="s-steps"><div class="sc" id="sc">
+  <div data-hd></div>
+  <div class="hi"><h1>Olyaloa, привет!</h1><p class="t2" id="sub"></p></div>
+  <div class="cd tr"><div class="rw"><p class="b">Осталось 28 ГБ <span class="g" style="font-weight:400">из 100</span></p><p class="g" style="font-size:14px">Обновится 13&nbsp;марта</p></div><div class="br"><i></i></div></div>
+  <ol class="st" id="st"><li data-n="1"><i class="mk"></i><section class="cd"><div></div></section></li><li data-n="2"><i class="mk"></i><section class="cd"><div></div></section></li><li data-n="3"><i class="mk"></i><section class="cd"><div></div></section></li></ol>
+  <div class="help" data-help></div>
+</div></section>
+<style>
+.tr{padding:16px 20px;display:flex;flex-direction:column;gap:12px}
+.st{margin:0;padding:24px 0 0;list-style:none;display:flex;flex-direction:column;gap:12px}
+.st li{position:relative;padding-left:20px}
+.st li:not(:last-child)::before{content:"";position:absolute;left:18px;top:48px;bottom:-40px;width:2px;background:#4B5262}
+.st .cd{position:relative;overflow:hidden}
+.mk{position:absolute;left:-4px;top:16px;z-index:2;width:48px;height:48px;border:4px solid var(--bg);border-radius:24px;display:grid;place-items:center;font:700 18px/24px Ubuntu,sans-serif;background:#fff;color:#1B1B1C;transition:top .45s var(--e),background .3s,color .3s,box-shadow .3s}
+.wait .mk{top:20px;background:var(--bg);color:var(--mut);box-shadow:inset 0 0 0 2px #5A6274}.done .mk{top:12px;background:#424856;color:#fff}.bad .mk{background:var(--bad)}
+.now .cd>div,.bad .cd>div{padding:24px 20px 20px;display:flex;flex-direction:column;gap:24px}
+.now h2,.bad h2{padding-left:16px}
+.wait .cd>div{padding:20px 20px 20px 36px;display:flex;flex-direction:column;gap:4px}
+.done .cd>div{height:72px;padding:0 20px 0 36px;display:flex;align-items:center;justify-content:space-between}
+.scr .chg{padding:12px 0;font-size:14px;color:var(--t2);text-decoration:underline;text-underline-offset:4px}
+.up{margin-top:-12px!important}
+.tl4{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px}
+.scr .tl{height:80px;border-radius:12px;background:var(--bg);color:var(--t2);font-size:14px;line-height:20px;font-weight:500;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;box-shadow:inset 0 0 0 2px transparent;transition:box-shadow .2s,color .2s,transform .15s}
+.scr .tl[aria-checked=true]{box-shadow:inset 0 0 0 2px #fff;color:#fff}
+.scr .rd{width:100%;padding:16px;border-radius:12px;background:var(--bg);display:flex;gap:12px;box-shadow:inset 0 0 0 2px transparent;transition:box-shadow .2s,transform .15s}
+.scr .rd[aria-checked=true]{box-shadow:inset 0 0 0 2px #fff}
+.dot{width:24px;height:24px;border-radius:12px;box-shadow:inset 0 0 0 2px #8A91A0;flex:none;transition:box-shadow .25s var(--e)}[aria-checked=true]>.dot{box-shadow:inset 0 0 0 8px #fff}
+.rd>span{display:flex;flex-direction:column;gap:4px}.rd b{display:flex;align-items:center;gap:8px;font-weight:500}
+.bg{padding:0 8px;border-radius:8px;box-shadow:inset 0 0 0 1px #6B7282;color:var(--t2);font-size:14px;line-height:24px;font-weight:400}
+.rec{padding:16px;border-radius:12px;background:var(--bg);display:flex;flex-direction:column;gap:16px}.rec .bt{border-radius:12px}.rec .ap{width:56px;height:56px}
+.pr{padding:12px 0;display:flex;align-items:center;gap:12px;box-shadow:inset 0 -1px 0 var(--ln)}.pr:only-child,.pr.z{box-shadow:none}
+.fl{display:flex;margin:-4px}.fl img{width:48px;height:48px;border:4px solid var(--card);border-radius:24px}.fl img+img{margin-left:-16px}
+.tip{padding:16px 0;display:flex;gap:16px;box-shadow:inset 0 -1px 0 var(--ln)}.tip:last-child{box-shadow:none}.tip>b{width:16px;font-size:18px;color:var(--t2);flex:none}.tip>span{flex:1;display:flex;flex-direction:column;gap:4px}
+</style>
+
+<!-- Готово -->
+<section class="s" id="s-done"><div class="sc">
+  <div data-hd></div>
+  <div class="hero"><svg><use href="#i-x"/></svg><h1>Готово,<br>VPN работает</h1><p class="t2">Проверили, всё подключилось</p></div>
+  <div class="cd" style="padding:20px;display:flex;align-items:center;gap:16px"><img id="d-fl" alt="" width="48" height="48"><div class="f1 cl" style="gap:4px"><h3 id="d-n"></h3><p class="s14 g" id="d-p"></p></div><p class="on"><i></i>На связи</p></div>
+  <div class="cd" style="margin-top:12px;padding:20px;display:flex;flex-direction:column;gap:16px"><p class="big">28 ГБ<span class="t2">осталось из 100</span></p><div class="br"><i></i></div><p class="s14 g">13&nbsp;марта трафик обновится, снова будет 100&nbsp;ГБ</p></div>
+  <div class="cd" style="margin-top:12px;padding:24px 20px 20px;display:flex;flex-direction:column;gap:20px"><div class="cl" style="gap:8px"><h2>VPN живёт на донатах</h2><p class="t2">Для Клуба он бесплатный, а&nbsp;серверы стоят денег. Если всё заработало, поддержи проект.</p></div><button class="bt" data-toast="Спасибо! Но донаты в прототипе не работают"><svg><use href="#i-heart"/></svg>Поддержать</button></div>
+  <button class="bt o" style="margin-top:24px" data-act="more">Подключить ещё устройство</button>
+  <div class="help" data-help></div>
+</div></section>
+<style>
+.hero{position:relative;height:264px;margin:0 -16px;padding:0 16px 24px;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;gap:4px}
+.scr .hero svg{position:absolute;right:-72px;top:0;width:208px;height:208px}.hero h1{font-size:36px;line-height:40px}
+.play .hero svg{animation:cross .8s .1s var(--e) both}@keyframes cross{from{transform:rotate(-90deg) scale(.4);opacity:0}}
+.play .hero h1,.play .hero p{animation:up .5s .2s var(--e) both}@keyframes up{from{opacity:0;transform:translateY(12px)}}
+.on:not(.s):not(li){display:flex;align-items:center;gap:8px;font-size:14px;font-weight:500;color:var(--ok)}.on>i{width:8px;height:8px;border-radius:4px;background:var(--ok);animation:pulse 1.8s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(105,194,109,.5)}80%,100%{box-shadow:0 0 0 8px rgba(105,194,109,0)}}
+.big{font-size:36px;line-height:40px;font-weight:700;letter-spacing:-.01em}.big span{margin-left:8px;font-size:16px;line-height:24px;font-weight:400;letter-spacing:0}
+</style>
+
+<!-- Серверы по одному -->
+<section class="s" id="s-servers"><div class="sc">
+  <div data-hd></div>
+  <div class="cl" style="padding:8px 0 24px;gap:8px"><button data-back="steps" class="b t2 s14" style="display:flex;align-items:center;gap:8px;padding:12px 0;align-self:flex-start"><svg style="width:20px;height:20px"><use href="#i-back"/></svg>К подключению</button><h1>Серверы по одному</h1><p class="t2">Пригодится, если нужна одна конкретная страна. Скопируй ссылку и&nbsp;вставь её в&nbsp;программу или отсканируй QR.</p></div>
+  <div class="cd" style="padding:4px 20px" id="srv"></div>
+  <div class="cd" style="margin-top:12px;padding:20px;display:flex;flex-direction:column;gap:16px"><p class="t2"><span class="b" style="color:#fff">Нужны все?</span> Так быстрее, и&nbsp;новые серверы подтянутся сами.</p><button class="bt" data-act="add" id="srv-all"></button></div>
+  <div class="help" data-help></div>
+</div></section>
+<style>
+.sv{height:80px;display:flex;align-items:center;gap:12px;box-shadow:inset 0 -1px 0 var(--ln)}.sv:last-child{box-shadow:none}
+.sv small{display:flex;align-items:center;gap:8px;font-size:14px;line-height:24px;color:var(--mut)}.sv small::before{content:"";width:8px;height:8px;border-radius:4px;background:var(--ok)}
+.sv.fix small{color:var(--warn)}.sv.fix small::before{background:var(--warn)}.sv.cp small{color:var(--ok)}
+.scr .ib{width:48px;height:48px;border-radius:12px;background:var(--bg);display:grid;place-items:center;flex:none;transition:background .2s,color .2s,transform .15s}.sv.cp .ib:first-of-type{background:var(--ok);color:#1B1B1C}
+</style>
+
+<!-- Программа: упрощённый вид для прототипа -->
+<section class="s" id="s-app" style="background:#0F0F10"><div class="sc" style="padding-bottom:120px">
+  <button class="b s14" data-act="site" id="a-site" style="display:flex;align-items:center;gap:4px;padding:12px 0"><svg style="width:20px;height:20px"><use href="#i-left"/></svg>Вастрик VPN</button>
+  <div style="display:flex;align-items:center;gap:16px;padding:12px 0 24px"><span id="a-ic"></span><div class="cl"><h2 id="a-n"></h2><p class="s14 g" id="a-s"></p></div></div>
+  <div class="ab stt" id="a-st"><i></i><div class="cl f1" style="gap:4px"><h3 id="a-t"></h3><p class="s14 g" id="a-h"></p></div><button class="sm" data-act="off">Выключить</button></div>
+  <div class="ab" id="a-l" style="margin-top:12px;padding:4px 20px"></div>
+  <p class="s14 g" style="margin-top:16px;text-align:center">Упрощённый вид программы, только для&nbsp;прототипа</p>
+</div><div class="ft"><button class="bt" data-act="app" id="a-go"></button></div></section>
+<style>
+.ab{background:#1C1C1F;border-radius:16px}
+.stt{padding:20px;display:flex;align-items:center;gap:12px}
+.stt>i{width:12px;height:12px;border-radius:6px;background:#5A6274;align-self:flex-start;margin-top:6px;transition:background .3s}.stt.v>i{background:var(--ok);animation:pulse 1.8s infinite}
+.scr .stt .sm{width:104px;visibility:hidden}.scr .stt.v .sm{visibility:visible}
+.scr .as{width:100%;height:64px;display:flex;align-items:center;gap:12px;box-shadow:inset 0 -1px 0 #2C2C31}.as:last-child{box-shadow:none}.as.off{opacity:.48}
+.in .as{animation:up .4s var(--e) both}.in .as:nth-child(2){animation-delay:.08s}.in .as:nth-child(3){animation-delay:.16s}.in .as:nth-child(4){animation-delay:.24s}.in .as:nth-child(5){animation-delay:.32s}.in .as:nth-child(6){animation-delay:.4s}
+.ft{position:absolute;left:0;right:0;bottom:0;padding:16px 16px 32px;background:#0F0F10}
+</style>
+
+<div class="sb" id="sb"><span>9:41</span><svg><use href="#i-sys"/></svg></div>
+<div class="toast" id="toast" role="status"></div>
+<div class="dim" id="dim"></div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true"></div>
+<div class="isl"></div>
+<style>
+.dim{position:absolute;inset:0;background:rgba(14,15,18,.72);z-index:50;opacity:0;visibility:hidden;transition:.3s}.dim.v{opacity:1;visibility:visible}
+.sheet{position:absolute;left:0;right:0;bottom:-4px;z-index:51;background:var(--bg);border-radius:24px 24px 0 0;padding:24px 24px 36px;display:flex;flex-direction:column;align-items:center;gap:24px;transform:translateY(105%);visibility:hidden;transition:transform .45s var(--e),visibility 0s .45s}
+.sheet.v{transform:none;visibility:visible;transition:transform .45s var(--e),visibility 0s}
+.sheet>*{align-self:stretch}.scr .cls{width:48px;height:48px;margin:-8px -12px -8px 0;display:grid;place-items:center}
+.sheet .q{align-self:center;padding:24px;border-radius:24px;background:#fff}
+.ins{display:flex;align-items:center;gap:16px}.ins .ap{width:56px;height:56px}
+.ins .br i{width:100%;animation:grow 1.500s var(--e) both}
+.touch{position:fixed;left:0;top:0;z-index:99;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;background:rgba(255,255,255,.88);box-shadow:0 0 0 1px rgba(27,27,28,.3),0 8px 20px rgba(0,0,0,.5);opacity:0;pointer-events:none;transition:transform .6s cubic-bezier(.4,0,.2,1),opacity .25s}
+.touch.v{opacity:1}.touch.down{background:#A9AEBA}
+</style>
+  </div></div></div>
+</div>
+<div class="touch" id="touch"></div>
+
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const ic=n=>`<svg aria-hidden="true"><use href="#i-${n}"/></svg>`;
+const calm=matchMedia('(prefers-reduced-motion:reduce)');
+
+/* данные */
+const DEV={iphone:'iPhone',android:'Android',mac:'Mac',win:'Windows'};
+const PROT={VLESS:'Быстрый, блокируют реже всех',Trojan:'Притворяется обычным сайтом. Запасной, если VLESS не&nbsp;работает',Shadowsocks:'Самый простой, но блокируют его чаще. Работает через Outline'};
+/* первая программа в списке – та, которую советуем */
+const APPS={iphone:['V2Box','Streisand','FoXray'],android:['V2rayNG','NekoBox'],mac:['V2Box','Streisand'],win:['Nekoray']};
+const FROM={iphone:'в App Store',android:'в Google Play',mac:'в App Store',win:'с сайта программы'};
+const PIC={V2Box:'app-v2box',Streisand:'app-streisand',FoXray:'app-foxray'};
+const SRV=[['de','Германия'],['fi','Финляндия'],['us','США'],['kz','Казахстан'],['tr','Турция'],['ru','Россия']],FIX='tr';
+const LIST=[['one','Способ'],['two','Программа'],['three','Подключение'],['app','Включить VPN'],['done','Готово'],['fail','Не подключилось'],['qr','QR-код'],['servers','Серверы']];
+const DEPTH={steps:0,done:1,servers:1,app:2};
+
+const fresh=()=>({step:1,dev:'iphone',prot:'VLESS',app:'V2Box',added:false,vpn:false,sel:'de',srv:'de',fail:false});
+let st=fresh(),cur=null,tm=[];
+const later=(f,ms)=>{const t=setTimeout(f,ms);tm.push(t);return t},halt=()=>{tm.forEach(clearTimeout);tm=[]};
+const phone=$('#phone'),pw=$('#pw'),scr=$('#scr'),sc=$('#sc');
+const name=id=>SRV.find(s=>s[0]===id)[1];
+const apps=()=>st.prot==='Shadowsocks'?['Outline']:APPS[st.dev];
+const pic=a=>PIC[a]?`<img class="ap" src="assets/${PIC[a]}.svg" alt="">`:`<i class="ap">${a[0]}</i>`;
+const flag=(id,w)=>`<img src="assets/flag-${id}.svg" alt="" width="${w}" height="${w}">`;
+const row=(i,t,s,at,o)=>`<button class="lr" ${at}>${ic(i)}<span><b class="b">${t}</b>${s?`<span class="s14 g">${s}</span>`:''}</span>${o?ic(o):''}</button>`;
+
+/* шаги */
+const HEAD={1:'Выбери способ',2:'Скачай программу',3:'Подключись'};
+const NEXT={2:'Покажем те, что подойдут твоему устройству',3:'Добавим все серверы одной кнопкой'};
+const NOW={
+1:()=>`<div><b class="b">Куда ставим</b><div class="tl4" role="radiogroup" aria-label="Куда ставим">${Object.keys(DEV).map(d=>`<button class="tl" role="radio" data-dev="${d}" aria-checked="${d===st.dev}">${ic(d)}${DEV[d]}</button>`).join('')}</div></div>
+  <div><b class="b">Протокол</b><p class="s14 g" style="margin:4px 0 12px">Это то, как VPN прячет трафик. Не&nbsp;знаешь, какой нужен? Оставь VLESS.</p><div class="cl" style="gap:8px" role="radiogroup" aria-label="Протокол">${Object.keys(PROT).map((p,i)=>`<button class="rd" role="radio" data-prot="${p}" aria-checked="${p===st.prot}"><i class="dot"></i><span><b>${p}${i?'':'<span class="bg">Советуем</span>'}</b><span class="s14 t2">${PROT[p]}</span></span></button>`).join('')}</div></div>
+  <button class="bt" data-step="2">Дальше: скачать программу</button>`,
+2:()=>{const[a,...r]=apps(),ip=st.dev==='iphone'&&st.prot!=='Shadowsocks';return `<p class="t2 up">Через неё включается VPN. ${r.length?'Они почти одинаковые, бери любую.':`Для ${st.prot} подойдёт ${a}.`}</p>
+  <div class="rec"><div style="display:flex;align-items:center;gap:12px">${pic(a)}<div class="cl" style="gap:4px"><h3 style="display:flex;align-items:center;gap:8px">${a}${r.length?'<span class="bg">Советуем</span>':''}</h3><p class="s14 t2">Бесплатно, ${FROM[st.dev]}</p></div></div><button class="bt" data-get="${a}">Скачать ${a}</button></div>
+  ${r.length?`<div class="up">${r.map((x,i)=>`<div class="pr${!ip&&i===r.length-1?' z':''}">${pic(x)}<div class="f1"><p class="b">${x}</p><p class="s14 g">Бесплатно</p></div><button class="sm" data-get="${x}">Скачать</button></div>`).join('')}${ip?'<p class="s14 g" style="padding-top:12px">Ещё подойдёт Shadowrocket, он стоит 3&nbsp;$.</p>':''}</div>`:''}
+  <button class="bt o" data-have="${a}">Программа уже есть</button>`},
+3:()=>st.fail?`<div class="cl up" style="gap:8px"><p class="t2">Так бывает, и&nbsp;ты тут ни&nbsp;при&nbsp;чём. Обычно помогает одно из&nbsp;трёх:</p><div>
+  <div class="tip"><b>1</b><span><span class="b">${st.added?'Включи VPN':'Добавь серверы'} в&nbsp;${st.app}</span><span class="s14 t2">${st.added?'Серверы добавились, но сам VPN выключен':'Пока их там нет'}</span></span><button class="sm" data-act="${st.added?'open':'add'}">${st.added?'Открыть':'Добавить'}</button></div>
+  <div class="tip"><b>2</b><span><span class="b">Выбери другой сервер</span><span class="s14 t2">Например, ${st.sel==='fi'?'Германию':'Финляндию'}</span></span></div>
+  <div class="tip"><b>3</b><span><span class="b">Смени протокол</span><span class="s14 t2">${st.prot==='Trojan'?'VLESS обычно быстрее':'Trojan выручает, если VLESS блокируют'}</span></span><button class="sm" data-act="swap">Сменить</button></div></div></div>
+  <div class="cl" style="gap:12px"><button class="bt" data-act="check">Проверить ещё раз</button><button class="bt o" data-toast="Чатик в прототипе не открывается">${ic('chat')}Написать в чатик</button></div>`
+ :`<div class="cl" style="gap:12px"><div class="fl">${SRV.map(s=>`<img src="assets/flag-${s[0]}.svg" alt="">`).join('')}</div><p class="t2"><span class="b" style="color:#fff">${st.added?'Все 6 серверов добавлены.':'Добавим сразу все 6&nbsp;серверов.'}</span> Если появятся новые, они подтянутся сами.</p></div>
+  <div class="cl" style="gap:12px"><button class="bt${st.added?' o':''}" data-act="${st.added?'open':'add'}">${st.added?'Открыть':'Добавить в'} ${st.app}</button><p class="s14 g">${st.added?'':`Откроется ${st.app}. `}Выбери сервер, включи VPN и&nbsp;возвращайся сюда.</p><button class="bt${st.added?'':' o'}" data-act="check">Проверить подключение</button></div>
+  <div><p class="b g" style="margin-bottom:4px">Другие способы</p>${row('qr','Показать QR-код','Для другого устройства','data-qr="all"','right')}${row('copy','Скопировать ссылку',`Если ${st.app} сам не&nbsp;открылся`,'data-toast="Ссылка скопирована"')}${row('server','Добавить серверы по одному','Обычно не&nbsp;нужно, но можно','data-go="servers"','right')}</div>`};
+const body=(n,k)=>k==='wait'?`<h3>${HEAD[n]}</h3><p class="s14 g">${NEXT[n]}</p>`:k==='done'?`<h3>${n===1?DEV[st.dev]+', '+st.prot:st.app}</h3><button class="chg" data-step="${n}">Изменить</button>`:`<h2>${k==='bad'?'Пока не&nbsp;видим VPN':HEAD[n]}</h2>${NOW[n]()}`;
+function drawSteps(quick){
+  $('#sub').textContent=st.fail?'Почти получилось':['','Подключим VPN за 3 шага','Ещё чуть-чуть','Последний шаг'][st.step];
+  const L=$$('#st li').map(li=>{const n=+li.dataset.n,k=n<st.step?'done':n>st.step?'wait':n===3&&st.fail?'bad':'now',c=li.querySelector('.cd'),d=c.firstElementChild,h=c.offsetHeight,x=body(n,k);
+    if(d._h===x)return null;const other=li.className!==k;li.className=k;d.innerHTML=x;d._h=x;li.querySelector('.mk').innerHTML=k==='done'?ic('check'):n;return[c,d,h,other]});
+  if(quick||calm.matches)return;
+  L.forEach(v=>{if(!v)return;const[c,d,h,other]=v,h1=c.offsetHeight;if(h!==h1)c.animate([{height:h+'px'},{height:h1+'px'}],{duration:450,easing:'cubic-bezier(.22,.8,.24,1)'});if(other)d.animate([{opacity:0},{opacity:1}],{duration:350,delay:80,fill:'backwards'})});
+}
+function go(n){st.step=n;if(n<3){st.fail=false;st.added=false}drawSteps();sc.scrollTo({top:n>1?$('#st').offsetTop+24-72:0,behavior:calm.matches?'auto':'smooth'});list()}
+function mark(k,v){st[k]=v;$$(`[data-${k}]`).forEach(b=>b.setAttribute('aria-checked',b.dataset[k]===v));if(!apps().includes(st.app))st.app=apps()[0]}
+function get(a){
+  st.app=a;const s=$('#sheet');s.innerHTML=`<div class="ins">${pic(a)}<div class="cl f1" style="gap:4px"><h3>Скачиваем ${a}</h3><p class="s14 g">Бесплатно, ${FROM[st.dev]}</p></div></div><div class="br"><i></i></div>`;sheet(true);
+  later(()=>{s.querySelector('h3').textContent=a+' на месте'},1500);later(()=>{sheet(false);go(3)},2300);
+}
+
+/* программа */
+function drawApp(anim){
+  $('#a-ic').innerHTML=pic(st.app);$('#a-n').textContent=st.app;$('#a-s').textContent=st.added?'Добавлено 6 серверов':'Серверов пока нет';
+  const l=$('#a-l');l.classList.toggle('in',!!anim);l.innerHTML=SRV.map(([i,n])=>`<button class="as${i===FIX?' off':''}" role="radio" data-srv="${i}">${flag(i,32)}<span class="f1 b">${n}</span>${i===FIX?'<span class="s14 g">Чинят</span>':'<i class="dot"></i>'}</button>`).join('');
+  appState();
+}
+/* выбор сервера ничего не включает, пока не нажата кнопка внизу */
+let link=false;
+function appState(){
+  const same=st.vpn&&st.sel===st.srv,b=$('#a-go');
+  $('#a-st').classList.toggle('v',st.vpn);$('#a-t').textContent=st.vpn?'VPN включён':'VPN выключен';$('#a-h').textContent=st.vpn?name(st.srv)+', '+st.prot:'Выбери сервер и включи';
+  $$('#a-l [data-srv]').forEach(x=>x.setAttribute('aria-checked',x.dataset.srv===st.sel));
+  b.classList.toggle('w',link);b.innerHTML=link?`<i class="spin"></i>${st.vpn?'Переключаем':'Включаем'}`:same?'Проверить подключение':st.vpn?'Сменить сервер':'Включить VPN';
+}
+function appGo(){
+  if(st.vpn&&st.sel===st.srv){site();later(()=>{const b=$('#st [data-act=check]');if(b)check(b)},500);return}
+  link=true;appState();later(()=>{link=false;st.vpn=true;st.srv=st.sel;appState()},1200);
+}
+function openApp(anim){st.added=true;link=false;if(st.vpn)st.sel=st.srv;drawApp(anim);show('app','up')}
+function site(){drawSteps(true);show('steps','down')}
+
+/* проверка */
+function check(b){
+  b.classList.remove('o');b.classList.add('w');b.innerHTML='<i class="spin"></i>Проверяем';
+  later(()=>{if(st.vpn){drawDone();show('done','push');later(()=>{st.fail=false;drawSteps(true)},600)}else{st.fail=true;$$('#st li')[2].querySelector('.cd>div')._h='';drawSteps();list()}},1400);
+}
+function drawDone(){$('#d-fl').src=`assets/flag-${st.srv}.svg`;$('#d-n').textContent=name(st.srv);$('#d-p').textContent=st.prot+', IP 203.0.113.24'}
+
+/* серверы */
+function drawSrv(){
+  $('#srv').innerHTML=SRV.map(([i,n])=>`<div class="sv${i===FIX?' fix':''}" data-sv="${i}">${flag(i,40)}<div class="f1"><p class="b">${n}</p><small>${i===FIX?'Чиним, возьми пока другой':'Работает'}</small></div>${i===FIX?'':`<button class="ib" data-cp="${i}" aria-label="Скопировать ссылку: ${n}">${ic('copy')}</button><button class="ib" data-qr="${i}" aria-label="QR-код: ${n}" style="margin-left:-4px">${ic('qr')}</button>`}</div>`).join('');
+  $('#srv-all').textContent='Добавить все в '+st.app;
+}
+let cpT;function copy(i){
+  $$('.sv.cp').forEach(e=>{e.classList.remove('cp');e.querySelector('small').textContent='Работает';e.querySelector('use').setAttribute('href','#i-copy')});
+  if(!i)return;const e=$(`[data-sv="${i}"]`);e.classList.add('cp');e.querySelector('small').textContent='Ссылка скопирована';e.querySelector('use').setAttribute('href','#i-check');clearTimeout(cpT);cpT=setTimeout(copy,2400);
+}
+
+/* окна */
+function sheet(on){$('#dim').classList.toggle('v',on);$('#sheet').classList.toggle('v',on);if(!on)list()}
+function qr(i){
+  const all=i==='all';$('#sheet').innerHTML=`<div class="rw"><h2>${all?'QR для другого устройства':'QR, '+name(i)}</h2><button class="cls" data-act="close" aria-label="Закрыть">${ic('close')}</button></div><div class="q"><img src="assets/qr.svg" alt="QR-код с настройками" width="248" height="248"></div><p class="t2">Поставь там программу и&nbsp;отсканируй ею этот код. ${all?'Добавятся все 6&nbsp;серверов.':'Добавится только этот сервер.'}</p><button class="bt o" data-toast="Ссылка скопирована">${ic('copy')}Скопировать ссылку</button><p class="s14 g" style="display:flex;gap:8px;margin-top:-4px"><svg style="width:20px;height:20px"><use href="#i-lock"/></svg>Это твой личный доступ, никому не&nbsp;показывай</p>`;
+  sheet(true);list('qr');
+}
+let tt;function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('v');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('v'),2200)}
+
+/* размер телефона */
+let k=1;
+function fit(){
+  const emb=document.body.classList.contains('emb'),small=innerWidth<500,narrow=innerWidth<900,W=small?428:452,H=small?926:950;
+  const aw=emb?innerWidth-(small?0:4):innerWidth-(small?16:32),ah=emb?innerHeight-(small?0:4):innerHeight-(small?80:narrow?170:48);
+  phone.classList.toggle('bare',small);
+  k=narrow&&!emb?Math.min(1,aw/W,Math.max(ah,H*.62)/H):Math.min(1,aw/W,ah/H);
+  pw.style.width=W*k+'px';pw.style.height=H*k+'px';phone.style.transform=`scale(${k})`;
+}
+const ro=new ResizeObserver(fit);ro.observe(document.documentElement);
+
+/* переходы между экранами */
+function show(to,mode){
+  const from=cur;if(from===to){sheet(false);return}
+  mode=mode||(DEPTH[to]>DEPTH[from]?'push':DEPTH[to]<DEPTH[from]?'pop':'fade');
+  const a=from&&$('#s-'+from),b=$('#s-'+to);
+  b.classList.add('nt');b.classList.remove('l','r','d','z3','play');if(mode==='push')b.classList.add('r','z3');if(mode==='up')b.classList.add('d','z3');if(mode==='pop')b.classList.add('l');
+  if(mode==='push'||mode==='up'){const c=b.querySelector('.sc');c.scrollTop=0}
+  b.offsetWidth;b.classList.remove('nt');
+  if(a){a.classList.remove('on','z3','l','r','d','play');if(mode==='push')a.classList.add('l');if(mode==='pop')a.classList.add('r','z3');if(mode==='down')a.classList.add('d','z3')}
+  b.classList.add('on');b.classList.remove('l','r','d');cur=to;
+  if(to==='done')b.classList.add('play');
+  $('#sb').classList.toggle('app',to==='app');$('#toast').classList.remove('v');sheet(false);
+}
+function list(n){n=n||(cur==='steps'?(st.fail?'fail':['','one','two','three'][st.step]):cur);$$('#list li').forEach(l=>l.classList.toggle('on',l.dataset.s===n))}
+
+/* нажатия */
+const ACT={add:()=>openApp(true),open:()=>openApp(),site,app:appGo,off:()=>{st.vpn=false;appState()},close:()=>sheet(false),check:t=>check(t),
+  more:()=>{st={...fresh(),vpn:true,sel:st.srv,srv:st.srv};drawSteps(true);show('steps','pop');sc.scrollTop=0;list()},
+  swap:()=>{st.prot=st.prot==='Trojan'?'VLESS':'Trojan';st.fail=false;st.added=false;st.vpn=false;if(!apps().includes(st.app))st.app=apps()[0];drawSteps();list();toast(`Теперь ${st.prot}. Добавь серверы ещё раз`)}};
+scr.addEventListener('click',e=>{
+  if(e.target.id==='dim'){if($('#sheet .cls'))sheet(false);return}
+  const t=e.target.closest('button');if(!t)return;const d=t.dataset;
+  if(d.act)ACT[d.act](t);
+  else if(d.step)go(+d.step);
+  else if(d.dev)mark('dev',d.dev);
+  else if(d.prot)mark('prot',d.prot);
+  else if(d.get)get(d.get);
+  else if(d.have){st.app=d.have;go(3)}
+  else if(d.qr)qr(d.qr);
+  else if(d.go){drawSrv();show(d.go,'push')}
+  else if(d.back)show(d.back,'pop');
+  else if(d.cp)copy(d.cp);
+  else if(d.srv){if(d.srv===FIX)toast('Турцию пока чинят, возьми другой сервер');else if(!link){st.sel=d.srv;appState()}}
+  else if(d.toast)toast(d.toast);
+});
+
+/* с любого экрана по списку слева */
+function jump(to){
+  halt();const base=fresh();
+  if(to==='one')st=base;
+  if(to==='two')st={...base,step:2};
+  if(['three','qr','servers','app'].includes(to))st={...base,step:3,added:to==='app'};
+  if(to==='fail')st={...base,step:3,added:true,fail:true};
+  if(to==='done')st={...base,step:3,added:true,vpn:true};
+  if(to==='done'){drawDone();drawSteps(true);show('done');return}
+  if(to==='servers'){drawSteps(true);drawSrv();show('servers');return}
+  if(to==='app'){drawSteps(true);openApp(true);return}
+  drawSteps(cur!=='steps');show('steps');sc.scrollTo({top:st.step>1?$('#st').offsetTop+24-72:0,behavior:'smooth'});list();
+  if(to==='qr')qr('all');
+}
+function reset(){halt();sheet(false);st=fresh();drawSteps(true);copy();if(cur!=='steps')show('steps','fade');$$('.sc').forEach(e=>e.scrollTop=0);const s=$('#s-steps');s.classList.remove('play');s.offsetWidth;s.classList.add('play');list()}
+
+/* автопоказ */
+let run=0,loop=false;const T=$('#touch');
+const wait=(ms,id)=>new Promise((ok,no)=>setTimeout(()=>id===run?ok():no('stop'),ms));
+function at(el){const r=el.getBoundingClientRect();T.style.transform=`translate(${r.left+r.width/2}px,${r.top+r.height/2}px) scale(${Math.max(.5,k)})`}
+async function tap(s,id,after=700){
+  let el=$(s);if(!el)return;const c=el.closest('.sc');
+  if(c){const r=el.getBoundingClientRect(),v=c.getBoundingClientRect(),y=(r.top-v.top)/k;if(y<120||y>926-140){c.scrollBy({top:y-480,behavior:calm.matches?'auto':'smooth'});await wait(750,id)}}
+  at(el);T.classList.add('v');await wait(650,id);at(el);T.classList.add('down');el.classList.add('pressed');await wait(150,id);el.classList.remove('pressed');T.classList.remove('down');el.click();await wait(after,id);
+}
+const hide=()=>T.classList.remove('v');
+async function play(){
+  const id=++run;$('#auto span').textContent='Стоп';
+  try{do{
+    reset();hide();T.style.transform=`translate(${innerWidth/2}px,${innerHeight*.7}px)`;await wait(1800,id);
+    await tap('[data-prot=Trojan]',id,900);
+    await tap('[data-prot=VLESS]',id,900);
+    await tap('[data-step="2"]',id,1500);
+    await tap('.rec .bt',id,300);hide();await wait(3300,id);
+    await tap('#st [data-act=add]',id,300);hide();await wait(1900,id);
+    await tap('#a-site',id,1300);
+    await tap('#st [data-act=check]',id,300);hide();await wait(3400,id);
+    await tap('.tip [data-act=open]',id,1100);
+    await tap('[data-srv=fi]',id,700);
+    await tap('#a-go',id,300);hide();await wait(2300,id);
+    await tap('#a-go',id,300);hide();await wait(4800,id);
+    $('#s-done .sc').scrollTo({top:320,behavior:'smooth'});await wait(3000,id);
+  }while(loop);stop()}catch(e){if(e!=='stop')throw e}
+}
+function stop(){run++;T.classList.remove('v','down');$('#auto span').textContent='Автопоказ';$('#auto use').setAttribute('href','#i-play')}
+const busy=()=>$('#auto span').textContent==='Стоп';
+$('#auto').addEventListener('click',()=>{if(busy())stop();else{$('#auto use').setAttribute('href','#i-pause');play()}});
+$('#again').addEventListener('click',()=>{stop();reset()});
+$('#list').addEventListener('click',e=>{const b=e.target.closest('[data-jump]');if(b){stop();jump(b.dataset.jump)}});
+scr.addEventListener('pointerdown',e=>{if(e.isTrusted&&!document.body.classList.contains('emb')&&busy())stop()},true);
+addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#sheet .cls'))sheet(false)});
+
+/* старт */
+$$('[data-hd]').forEach(e=>{e.className='hd rw';e.innerHTML=`<span>Вастрик${ic('x')}VPN</span><div><button data-toast="В прототипе только русский язык">RU</button><button data-toast="Спасибо! Но донаты в прототипе не работают">${ic('heart')}Поддержать</button></div>`});
+$$('[data-help]').forEach(e=>e.innerHTML=`<h3>Нужна помощь?</h3>${[['chat','Наш уютный чатик','Чатик в прототипе не открывается'],['book','Статья в Клубе','Статья в прототипе не открывается'],['tg','Новости в Telegram','Канал в прототипе не открывается']].map(([i,t,m])=>row(i,t,'',`data-toast="${m}"`,'out')).join('')}`);
+$('#list').innerHTML=LIST.map(([s,n],i)=>`<li data-s="${s}"><button type="button" data-jump="${s}"><b>${i+1}</b>${n}</button></li>`).join('');
+function start(d){
+  const h=location.hash.slice(1);if(h==='embed'){document.body.classList.add('emb');document.documentElement.classList.add('emb')}
+  window.claude?.hot?.snapshot?.(()=>({st,cur}));
+  if(d&&d.st)st={...fresh(),...d.st};
+  drawSteps(true);drawSrv();drawDone();drawApp();show(d&&d.cur||'steps','fade');list();fit();
+  if(h==='embed'||h==='auto'){loop=true;setTimeout(play,0)}else $('#s-steps').classList.add('play');
+}
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>
