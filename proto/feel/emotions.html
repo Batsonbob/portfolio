@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Feel check: Страх, Отвращение и Печаль</title>
+<style>
+@font-face{font-family:'Geologica';font-weight:100 900;font-display:swap;src:url(fonts/geologica-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2212}
+@font-face{font-family:'Geologica';font-weight:100 900;font-display:swap;src:url(fonts/geologica-cyrillic.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:'Onest';font-weight:100 900;font-display:swap;src:url(fonts/onest-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2212}
+@font-face{font-family:'Onest';font-weight:100 900;font-display:swap;src:url(fonts/onest-cyrillic.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+*{box-sizing:border-box}
+html{overflow:hidden}body{margin:0;height:100vh;background:#4A3A68}
+#all{position:relative;width:1514px;height:1116px;display:grid;grid-template-columns:497px 520px 497px;transform-origin:0 0;font-family:'Onest',system-ui,sans-serif;color:#573833;user-select:none;-webkit-user-select:none}
+.pn{position:relative;background:var(--c)}
+.ph{position:absolute;left:52px;top:81px;width:390px;height:844px;border-radius:44px;background:linear-gradient(180deg,var(--c) 0,var(--c) 370px,#F4DFD9 860px);box-shadow:0 16px 60px rgba(10,4,14,.3)}
+#dsp .ph{left:65px}#sdp .ph{left:54px}
+.pn h3,.pn .cn{position:absolute;left:52px;margin:0;color:#fff}#dsp h3,#dsp .cn{left:65px}#sdp h3,#sdp .cn{left:54px}
+.pn h3{top:955px;font:700 34px/44px 'Geologica',system-ui,sans-serif;letter-spacing:-.01em}
+.pn .cn{top:1003px;font-size:21px;line-height:30px;opacity:.72}
+.ph>*{position:absolute}
+.k1,.k2,.oth{left:0;right:0;text-align:center;color:#fff;font-weight:500}
+.k1{top:34px;font-size:16px;line-height:22px}.k2{top:333px;font-size:14px;line-height:18px}.oth{top:405px;font-size:14px;line-height:20px;text-decoration:underline;text-underline-offset:3px}
+.gl{left:24px;top:199px;width:342px;height:116px;border-radius:24px;box-shadow:0 0 40px 10px rgba(255,255,255,.32)}
+.tags{left:0;right:0;top:357px;display:flex;justify-content:center;gap:8px}.tags span{height:32px;padding:0 16px;border-radius:999px;background:#fff;font-weight:600;font-size:14px;line-height:32px;color:#5C3632}
+.desc{left:16px;top:440px;width:358px;border-radius:24px;background:#fff;box-shadow:0 8px 24px rgba(56,36,36,.08)}
+.desc p{margin:0;padding:18px 20px 16px;font-size:14px;line-height:22px}
+.desc .ah{border-top:1px solid #F3ECEA}
+.ah{height:64px;padding:0 16px;display:flex;align-items:center;gap:12px}
+.ah i{width:32px;height:32px;flex:none;border-radius:50%;background:#F9EEEB;color:#543028;display:grid;place-items:center}
+.ah b{flex:1;font:600 15px/20px 'Geologica',system-ui,sans-serif;color:#382424}
+.open{left:16px;top:328px;width:358px;height:418px;padding-top:16px;background:#fff;overflow:hidden;-webkit-mask:linear-gradient(180deg,transparent 0,#000 22px,#000 calc(100% - 22px),transparent);mask:linear-gradient(180deg,transparent 0,#000 22px,#000 calc(100% - 22px),transparent)}
+.lab{padding:0 16px;font-size:13px;line-height:18px;font-weight:600;color:#7E625E}.lab.m{margin-top:14px}
+.tg{display:flex;flex-wrap:wrap;gap:6px;padding:8px 16px 0}.tg span{height:30px;padding:0 12px;border-radius:999px;display:inline-flex;align-items:center;font-size:14px;font-weight:500}
+.tg.f span{background:#F6F0E7;color:#7C5A24}.tg.o span{box-shadow:inset 0 0 0 1px #ECDFCC}.tg.q span{height:34px;border-radius:14px 14px 14px 4px;background:#F9EEEB;font-weight:400}
+.tg.q{flex-direction:column;align-items:flex-start}
+ul{list-style:none;margin:0;padding:0 16px;display:grid;gap:8px;font-size:14px;line-height:20px}li{display:flex;gap:10px}li::before{content:"";width:6px;height:6px;margin-top:7px;flex:none;border-radius:50%;background:var(--c)}
+.fade{left:0;right:0;bottom:0;height:104px;border-radius:0 0 44px 44px;background:linear-gradient(180deg,rgba(244,223,217,0),#F4DFD9 70%)}
+.sv{left:16px;top:754px;width:292px;height:58px;border-radius:999px;background:#6F4036;color:#fff;font-weight:600;font-size:18px;display:flex;align-items:center;justify-content:center;gap:10px}
+.go{left:316px;top:754px;width:58px;height:58px;border-radius:50%;background:#fff;color:#6F4036;display:grid;place-items:center;box-shadow:0 10px 30px rgba(119,61,51,.18)}
+.stage{left:0;top:0;width:390px;height:844px;overflow:visible;pointer-events:none}.stage text{font:700 46px 'Geologica',system-ui,sans-serif}
+</style>
+</head>
+<body>
+<div id="all">
+<section class="pn" id="frp" style="--c:#4A3A68"><div class="ph"><div class="k1">Похоже это</div><div class="gl" id="frglow"></div><div class="k2">Ещё может быть</div><div class="tags"><span>тревога</span><span>испуг</span><span>беспокойство</span></div><div class="oth">Не&nbsp;то? Выбрать другую эмоцию</div>
+<div class="desc"><p>Страх появляется, когда что-то угрожает тебе или&nbsp;близким. Он&nbsp;помогает вовремя заметить опасность и&nbsp;защититься.</p><div class="ah"><i><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9.5" cy="8" r="3.5"/><path d="M3.5 20c0-3.6 2.7-6 6-6s6 2.4 6 6"/><path d="M19.4 3.6a3 3 0 1 0 1.9 5.2 3.4 3.4 0 0 1-1.9-5.2z"/></svg></i><b>Как ощущается в&nbsp;теле</b><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#8997C8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></div><div class="ah"><i><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg></i><b>Когда возникает</b><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#8997C8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></div><div class="ah"><i><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7.5-4.6-7.5-10.2A4.2 4.2 0 0 1 12 7.2a4.2 4.2 0 0 1 7.5 2.6C19.5 15.4 12 20 12 20z"/></svg></i><b>Что может помочь</b><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#8997C8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></div></div><div class="fade"></div><div class="sv"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 4h11v16.5L12 16.8l-5.5 3.7z"/></svg>Сохранить в&nbsp;календарь</div><div class="go"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 9.5V20h14V9.5"/></svg></div>
+<svg class="stage" id="frstage" viewBox="0 0 390 844" fill="none" role="img" aria-label="Красная панда испуганно выглядывает из-за плашки"><defs><clipPath id="frabove"><rect x="-40" y="-300" width="470" height="499"/></clipPath><clipPath id="frlow"><rect x="-40" y="-300" width="470" height="508"/></clipPath><clipPath id="fredge"><rect id="fredgeR" x="-40" y="-300" width="470" height="499"/></clipPath><clipPath id="frinpl"><rect x="24" y="199" width="342" height="116" rx="24"/></clipPath></defs><g id="frback"></g><g id="frplate"></g><g id="frfront"></g></svg></div><h3>Страх</h3><p class="cn">темно-фиолетовый</p></section>
+<section class="pn" id="dsp" style="--c:#B48539"><div class="ph"><div class="k1">Похоже это</div><div class="gl" id="dsglow"></div><div class="open"><div class="ah"><i><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9.5" cy="8" r="3.5"/><path d="M3.5 20c0-3.6 2.7-6 6-6s6 2.4 6 6"/><path d="M19.4 3.6a3 3 0 1 0 1.9 5.2 3.4 3.4 0 0 1-1.9-5.2z"/></svg></i><b>Как ощущается в&nbsp;теле</b><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#8997C8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg></div><div class="lab">В&nbsp;теле</div><div class="tg f"><span>Подташнивает</span><span>Позывы к рвоте</span><span>Ком в горле</span><span>Пропал аппетит</span><span>Ощущение грязи</span><span>Дурнота</span><span>Морщится лицо</span></div><div class="lab m">Хочется</div><div class="tg o"><span>Отвернуться</span><span>Отойти или оттолкнуть</span><span>Выплюнуть</span><span>Отмыться, переодеться</span><span>Избавиться от этого</span></div></div><div class="fade"></div><div class="sv"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 4h11v16.5L12 16.8l-5.5 3.7z"/></svg>Сохранить в&nbsp;календарь</div><div class="go"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 9.5V20h14V9.5"/></svg></div>
+<svg class="stage" id="dsstage" viewBox="0 0 390 844" fill="none" role="img" aria-label="Красная панда морщится и отмахивается от слизи на плашке"><defs><clipPath id="dsabove"><rect x="-40" y="-300" width="470" height="499"/></clipPath><clipPath id="dslow"><rect x="-40" y="-300" width="470" height="508"/></clipPath><clipPath id="dsedge"><rect id="dsedgeR" x="-40" y="-300" width="470" height="499"/></clipPath><clipPath id="dsinpl"><rect x="24" y="199" width="342" height="116" rx="24"/></clipPath></defs><g id="dsback"></g><g id="dsplate"></g><g id="dsfront"></g></svg></div><h3>Отвращение</h3><p class="cn">горчичный</p></section>
+<section class="pn" id="sdp" style="--c:#495476"><div class="ph"><div class="k1">Похоже это</div><div class="gl" id="sdglow"></div><div class="open"><div class="ah"><i><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg></i><b>Когда возникает</b><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#8997C8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg></div><ul><li>Близкого человека или что-то важное уже не&nbsp;вернуть</li><li>Пришлось расстаться с&nbsp;тем, кто дорог</li><li>Все идет не&nbsp;так, как хотелось</li><li>Не&nbsp;сбывается то, над чем ты работаешь</li><li>Тебя отвергли, не&nbsp;одобрили или не&nbsp;позвали</li><li>Одиноко, будто ты вне всего</li></ul><div class="lab m">Мысли, которые ее усиливают</div><div class="tg q"><span>«Так будет всегда»</span><span>«Мне этого не получить»</span><span>«Все безнадежно»</span></div></div><div class="fade"></div><div class="sv"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 4h11v16.5L12 16.8l-5.5 3.7z"/></svg>Сохранить в&nbsp;календарь</div><div class="go"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 9.5V20h14V9.5"/></svg></div>
+<svg class="stage" id="sdstage" viewBox="0 0 390 844" fill="none" role="img" aria-label="Красная панда лежит на плашке и плачет"><defs><clipPath id="sdabove"><rect x="-40" y="-300" width="470" height="499"/></clipPath><clipPath id="sdlow"><rect x="-40" y="-300" width="470" height="508"/></clipPath><clipPath id="sdedge"><rect id="sdedgeR" x="-40" y="-300" width="470" height="499"/></clipPath><clipPath id="sdinpl"><rect x="24" y="199" width="342" height="116" rx="24"/></clipPath></defs><g id="sdback"></g><g id="sdplate"></g><g id="sdfront"></g></svg></div><h3>Печаль</h3><p class="cn">серо-синий</p></section>
+</div>
+<script>
+/* Три экрана результата для кейса: анимации из «Эмоции на плашке».
+   У каждого экрана свой набор функций и своя приставка к id, чтобы они не мешали друг другу */
+const box=Object.getOwnPropertyDescriptor(Element.prototype,'innerHTML');
+const scene=(X,put)=>{
+const ns=s=>s.replace(/\bid="([^"]+)"/g,`id="${X}$1"`).replace(/url\(#([^)]+)\)/g,`url(#${X}$1)`);
+for(const i of['back','plate','front'])Object.defineProperty(document.getElementById(X+i),'innerHTML',{set(v){box.set.call(this,ns(v))}});
+return put(X,ns)};
+const S=[scene('fr',(X,ns)=>{
+// shared helpers: time curves, the plate, the letters
+const $=i=>document.getElementById(X+i);
+const cl=t=>Math.max(0,Math.min(1,t)),p=(t,a,d)=>cl((t-a)/d),mix=(a,b,k)=>a+(b-a)*k;
+const out=k=>1-(1-k)**3,inn=k=>k*k,io=k=>k<.5?4*k*k*k:1-((-2*k+2)**3)/2,back=k=>1+2.4*(k-1)**3+1.4*(k-1)**2;
+const hump=(t,a,d)=>Math.sin(p(t,a,d)*Math.PI);                       // one bump: 0 - 1 - 0
+const ring=(t,a,f,z)=>t<a?0:Math.exp(-(t-a)*z)*Math.sin((t-a)*f);      // a hit that rings and dies out
+const T=(x,y,r=0,sx=1,sy=sx)=>`translate(${x.toFixed(2)} ${y.toFixed(2)}) rotate(${r.toFixed(2)}) scale(${sx.toFixed(3)} ${sy.toFixed(3)})`;
+const set=(e,k,v)=>e.setAttribute(k,typeof v==='string'&&v.startsWith('url(#')?ns(v):v),show=(e,v)=>{e.style.opacity=v};
+const P={x:24,y:199,w:342,h:116,cx:195,cy:257};                        // the plate on the 390 px screen
+const EMO=[];
+
+// word split into letters, each one can move on its own
+const mc=document.createElement('canvas').getContext('2d');
+function word(name){
+  mc.font='700 46px Geologica, system-ui, sans-serif';
+  const sp=-.92,m=mc.measureText(name),n=name.length,full=m.width+sp*n,x0=P.cx-full/2,base=P.cy+(m.fontBoundingBoxAscent-m.fontBoundingBoxDescent)/2;
+  return [...name].map((c,i)=>{const a=mc.measureText(name.slice(0,i)).width+sp*i,b=mc.measureText(name.slice(0,i+1)).width+sp*i;return{c,w:b-a,x:x0+(a+b)/2,y:base}});
+}
+const letters=(L,col,cls='lt')=>L.map(l=>`<g class="${cls}" transform="translate(${l.x} ${l.y})"><text x="${-l.w/2}" y="0" fill="${col}">${l.c}</text></g>`).join('');
+const plate=(L,col)=>`<rect x="${P.x}" y="${P.y}" width="${P.w}" height="${P.h}" rx="24" fill="#fff"/>${letters(L,col)}`;
+const img=(id,b)=>`<image id="${id}" href="assets/${id}.webp" x="${b[0]}" y="${b[1]}" width="${b[2]}" height="${b[3]}"/>`;
+
+// plate appears, takes hits: dy in px, sq = squash
+function movePlate(t,dy=0,sq=0,rot=0,dx=0){
+  const k=out(p(t,200,600)),s=mix(.9,1,k),land=dy;
+  set($('plate'),'transform',`translate(${P.cx+dx} ${P.cy+land}) rotate(${rot}) scale(${s*(1+sq)} ${s*(1-sq)}) translate(${-P.cx} ${-P.cy})`);
+  show($('plate'),k);show($('glow'),k);$('glow').style.transform=`translate(${dx}px,${land}px) rotate(${rot}deg) scale(${s})`;
+}
+// while a panda rises she is cut by the top edge of the plate, then her paws slide over it
+const edge=k=>set($('edgeR'),'height',mix(499,560,k));
+const line=a=>'M'+a.map(q=>q[0].toFixed(1)+' '+q[1].toFixed(1)).join('L');
+
+// Fear: peeks out, a letter falls over, she dives behind the plate, the letters huddle together
+EMO.push((()=>{
+  const K=.27,COL='#4A3A68',CLACK=3050,DIVE=3190,BACK=4120,HOP=4760,CALM=5750;
+  const EY=[[818,528],[1066,528]],SW=[[700,410,1.1],[1190,404,1.15],[800,330,.7],[1090,322,.85],[943,410,.8],[642,540,.75],[1244,524,.75]];
+  // gaze: time, x, y
+  const LOOK=[[0,0,3],[1660,11,2],[1990,-11,2],[2330,0,-1],[2860,9,6],[3060,0,0],[4150,10,3],[4420,-10,3],[4640,10,7],[5180,0,0],[5560,9,2],[5900,-9,2],[6260,0,3]];
+  // outline of the head, it holds the thin shadow above the plate
+  const SIL='M1332.4 551.8C1332.8 551.1 1333.3 550.3 1333.8 549.5C1335.7 546.3 1337.8 543.1 1338.8 539.5C1339.3 537.8 1338.6 535.4 1336.6 535.0C1335.8 534.9 1335.1 535.0 1334.5 535.4C1333.6 535.1 1332.3 535.2 1330.9 535.9C1329.7 536.2 1328.5 536.5 1327.3 536.9C1327.9 536.0 1328.5 535.0 1329.1 534.1C1330.5 531.3 1334.3 527.6 1334.8 524.2C1335.8 521.3 1331.9 518.4 1329.8 516.6C1324.4 511.8 1319.2 506.9 1313.6 502.2C1303.9 494.0 1294 485.9 1283.6 478.4C1283.5 477.3 1283.3 476.2 1283.1 475.2C1285.9 474.8 1288.6 474.2 1291.4 473.6C1293.9 473.6 1296.4 473.6 1298.9 473.3C1302.7 474.5 1306.1 476.6 1309.6 478.4C1313.3 479.7 1315.2 476.2 1313.7 473.7C1313.9 473.6 1314.1 473.6 1314.2 473.5L1313.3 473.2C1313.0 472.8 1312.6 472.5 1312.1 472.2C1307.3 469.1 1302.0 466.6 1296.5 465.1C1295.5 464.5 1294.2 464.2 1293.1 464.4C1290.3 464.0 1287.4 464.0 1284.6 464.1C1283.7 464.1 1282.6 464.2 1281.6 464.3C1282.9 462.8 1283.7 460.9 1283.8 458.5C1288.9 457.6 1292.7 452.0 1291.0 446.9C1306.0 450.5 1309.9 432.5 1296.9 426.6C1266.2 411.1 1234.9 397.0 1204.2 381.4C1219.8 385.8 1233.9 394.1 1248.8 400.5C1256.8 404.1 1265.0 408.7 1274.1 408.1C1285.5 408.3 1286.9 394.7 1278.9 388.8C1258.1 377.8 1235.0 371.4 1213.6 361.5C1220.7 362.1 1228.5 366.8 1235.2 362.5C1239.0 360.1 1240.0 355.1 1238.4 351.0C1249.2 351.8 1261.7 344.1 1253.8 332.6C1248.3 325.3 1238.1 325.5 1230.2 322.5C1208.4 316.3 1186.3 311.3 1164.1 307.1C1170.0 306.4 1174.0 300.0 1171.7 294.4C1173.3 293.4 1174.5 291.9 1175.1 289.9C1175.3 289.3 1175.4 288.6 1175.4 288.0C1187.7 281.8 1194.2 269.4 1198.2 256.8C1201.9 255.3 1204.4 251.7 1204.6 247.7C1204.7 245.4 1204.2 243.4 1203.3 241.5C1209.7 224.2 1200.6 206.7 1183.9 199.8C1201.3 196.8 1193.0 176.7 1179.5 174.9C1166.7 173.0 1153.9 174.8 1141.1 177.2C1141.3 177.2 1141.5 177.1 1141.7 177.1C1154.3 174.1 1167.2 172.7 1180.1 171.8C1183.8 171.3 1189.7 172.6 1190.7 167.8C1191.0 165.3 1188.5 163.8 1186.3 163.6C1166.6 163.8 1146.5 166.0 1127.9 172.6C1120.0 175.7 1112.0 178.1 1103.7 179.9C1091.1 183.6 1079.2 189.2 1067.2 194.5C1064.1 195.7 1060.9 196.9 1057.7 198.1C1057.2 198.4 1056.6 198.6 1056.0 198.8C1054.9 198.5 1053.9 198.2 1053.2 197.9C1031.7 190.1 1008.5 190.7 985.9 192.8C983.8 190.9 981.5 189.2 979.0 187.7C973.6 184.5 967.5 181.7 961.1 181.2C959.6 181.1 959.0 181.5 958.9 181.9C958.3 182.2 958.4 183.1 959.3 183.3C961.3 183.7 963.8 186.7 966.1 190.2C961.7 187.5 957.1 185.5 952.4 183.7C947.7 182.0 942.9 180.4 938.0 179.8C935.1 179.4 932.2 179.5 929.3 179.8C928.4 179.9 927.3 179.8 926.5 180.2C926.3 180.4 926.2 180.7 926.3 180.9C926.1 181.3 926.3 181.8 926.7 182.1C927.0 182.3 927.4 182.2 927.7 182.3C933.3 183.7 936.9 187.5 939.6 192.1C939.3 191.9 939.0 191.7 938.6 191.5C937.7 190.9 936.8 190.4 935.8 189.8C934.9 189.3 933.9 188.9 933.0 188.4C932.1 188.0 931.1 187.6 930.2 187.2C928.2 186.5 926.2 185.8 924.2 185.2C923.1 185.0 922.1 184.7 921.0 184.4C919.9 184.2 918.8 184.0 917.7 183.8C916.7 183.6 915.8 183.4 914.8 183.3C913.8 183.2 912.8 183.0 911.8 183.0C910.6 182.9 909.4 182.8 908.3 182.7C907.2 182.6 906.2 182.6 905.2 182.6C903.1 182.5 901.0 182.6 898.9 182.7C897.4 182.8 895.7 183.0 894.1 183.1C893.3 183.2 892.5 183.3 891.7 183.5C891.3 183.5 890.9 183.6 890.6 183.6C890.4 183.6 890.2 183.7 890.1 183.7C890.1 183.7 890.0 183.7 890.0 183.7C890.0 183.7 890.0 183.7 890.0 183.7C890.0 183.7 890.0 183.7 890.0 183.8C890.0 183.8 889.9 183.8 889.9 183.8C889.8 183.8 889.7 183.9 889.7 183.9C889.4 184.0 889.3 184.2 889.2 184.4C889.2 185.8 891.7 185.7 892.6 186.2C899.1 188.3 905.3 191.0 911.2 194.4C914.1 196.0 916.9 197.7 919.4 199.8C918.5 199.9 917.6 199.9 916.8 199.9C908.9 193.9 889.4 197.9 878.7 197.3C865.1 199.1 843.4 192.9 839.2 210.9C839.1 210.9 839.1 210.9 839.1 211.0C833.5 206.2 823.4 203.8 817.8 201.4C809.9 198.6 801.9 195.8 793.9 193.4C790.0 191.2 786.2 188.9 782.3 186.6C778.2 184.1 774.2 181.3 770.0 178.9C767.1 176.6 760.7 176.5 759.2 181.0C754.1 177.7 749.5 173.5 744.3 170.4C737.4 167.3 734.8 176.4 739.2 180.6C746.2 187.6 753.9 193.8 761.7 199.8C753.5 202.6 757.9 212.8 762.6 216.9C762.6 217.1 762.6 217.2 762.6 217.4C761.4 217.0 760.3 216.6 759.2 216.2C753.2 214.4 751.6 222.8 754.4 226.6C760.6 234.3 769.4 239.4 777.5 244.8C777.5 247.9 778.7 250.9 780.8 253.0C780.8 253.2 780.8 253.4 780.8 253.6C776.0 256.9 771.4 260.8 766.6 263.6C749.1 276.1 732.4 289.6 716.0 303.4C698.7 316.2 682.6 330.5 666.1 344.3C658.2 351.1 642.1 360.7 651.1 372.5C643.2 384.7 625.6 400.8 627.9 416.1C620.2 430.9 611.5 445.8 607.3 462.0C606.5 462.4 605.8 463.0 605.3 463.7C602.5 463.7 599.7 463.6 597.0 463.0C593.1 461.5 589.8 466.3 591.9 469.0C589.5 469.4 587.2 469.9 584.9 470.5C582.8 470.8 581.6 473.2 582.9 475.0C584.5 477.5 587.7 477.3 590.0 476.1C592.6 475.4 595.2 474.9 597.8 474.5C599.7 474.2 601.7 474.1 603.7 474.1C603.8 474.1 603.9 474.1 604.0 474.1C605.6 474.2 607.2 474.4 608.8 474.6C610.6 476.6 613.2 477.6 615.9 477.7C615.8 478.4 615.7 479.1 615.5 479.8C614.7 480.9 613.8 482.0 613.0 483.1C603.5 490.2 594.3 497.6 585.3 505.3C579.8 509.9 574.5 514.9 569.1 519.7C567.0 521.5 563.1 524.3 564.1 527.3C564.6 530.7 568.4 534.4 569.8 537.2C570.4 538.1 571.0 539.0 571.6 539.9C571.6 539.9 571.5 539.9 571.4 539.8C570.9 539.5 570.3 539.2 569.7 539.0C568.6 538.5 567.5 538.1 566.3 537.9C565.4 537.7 564.4 537.6 563.5 537.6C562.8 537.7 562.1 537.9 561.5 538.2C561.2 538.4 561.0 538.6 560.9 538.9C560.0 539.8 559.8 541.4 560.1 542.6C561.1 546.2 563.2 549.4 565.1 552.6C565.6 553.4 566.1 554.1 566.5 554.9C570.4 562.4 574.4 569.9 578.4 577.3C580.3 580.9 582.3 584.4 584.3 587.9C580.3 587.1 576.3 586.2 572.3 585.1C571.1 584.7 569.9 584.4 568.8 584.0C568.0 583.8 567.2 583.6 566.5 583.4C566.3 583.3 566.1 583.3 565.9 583.2L565.7 583.1C565.6 583.1 565.6 583.1 565.5 583.0C565.2 583.0 564.8 582.8 564.5 582.8C564.5 582.8 564.5 582.8 564.4 582.8C564.1 582.7 563.7 582.7 563.2 582.7C558.1 584.8 562.6 591.1 564.3 594.3C567.0 599.2 569.9 604.0 573.2 608.5C583.6 624.3 596.4 638.4 611.1 650.3C611.1 650.3 611.1 650.3 611.1 650.3C611.3 650.4 611.4 650.5 611.6 650.6C611.9 650.9 612.2 651.1 612.4 651.3C612.5 651.4 612.6 651.5 612.7 651.5C612.9 651.7 613.2 651.9 613.4 652.1C613.5 652.2 613.6 652.3 613.8 652.3C613.8 652.3 613.8 652.3 613.8 652.3C613.8 652.4 613.9 652.4 614.0 652.5C614.1 652.6 614.2 652.7 614.4 652.8C617.6 655.3 621 657.7 624.4 659.9C625.3 660.7 626.2 661.4 627.2 662.1C633.7 666.8 640.7 670.9 647.6 675.0C654.4 678.8 661.3 682.4 668.3 685.6C677.7 689.7 687.4 693.0 697.1 696.3C697.0 696.2 697.0 696.2 697.0 696.2C705.2 699.0 713.4 701.4 721.7 703.7C732.5 708.0 743.3 712.1 754.3 715.7C772.2 721.8 790.7 726.1 809.2 730.0C814.7 731.1 820.2 732.3 825.7 733.3C852.5 740.5 879.9 745.3 907.8 746.0C907.9 746.0 907.9 746.0 908.0 746.0C916.0 746.9 924.1 747.8 932.1 748.5C938.3 748.1 944.4 747.8 950.6 747.5C955.3 747.3 960.1 747.1 964.9 747.1C967.4 747.0 970.0 747.0 972.6 747.0C972.9 747.0 973.3 747.0 973.7 747.0C975.7 746.9 977.8 746.8 979.9 746.7H979.9C979.9 746.7 980.0 746.7 980.0 746.7H980.0C981.7 746.6 983.4 746.5 985.1 746.5C985.0 746.5 984.9 746.5 984.9 746.5C986.8 746.4 988.8 746.4 990.7 746.4C993.1 746.4 995.5 746.4 997.8 746.4C998.8 746.4 999.8 746.4 1000.7 746.4C1001.4 746.5 1002.2 746.5 1002.9 746.5C1006.6 746.1 1010.3 745.7 1014.1 745.5C1016.4 745.4 1018.8 745.2 1021.1 745.1C1022.4 745.0 1023.6 744.8 1024.8 744.6C1025.0 744.6 1025.1 744.6 1025.3 744.7C1026.3 744.5 1027.3 744.4 1028.3 744.2C1038.0 742.6 1047.7 741.0 1057.4 739.7C1060.1 739.3 1062.9 739.0 1065.6 738.6C1066.0 738.5 1066.5 738.4 1067.0 738.4C1068.6 738.1 1070.2 737.8 1071.8 737.6C1073.5 737.4 1075.2 737.2 1076.9 737.0C1079.9 736.7 1082.9 736.4 1085.9 736.1C1086.3 736.0 1086.7 735.8 1087.2 735.6C1087.3 735.6 1087.3 735.6 1087.4 735.6C1092.5 734.9 1097.7 734.2 1102.8 733.5C1103.8 733.3 1104.8 733.2 1105.8 733.0C1105.9 733.0 1106.1 733.0 1106.3 733.0C1106.7 732.9 1107.2 732.8 1107.7 732.8C1107.9 732.7 1108.2 732.7 1108.5 732.7C1108.5 732.7 1108.5 732.7 1108.5 732.7H1108.5C1108.5 732.7 1108.5 732.7 1108.5 732.7C1109.4 732.4 1110.3 732.2 1111.2 731.9C1112.2 731.7 1113.3 731.4 1114.3 731.1C1120.1 729.6 1125.9 728.1 1131.8 726.5C1133.4 726.1 1135.1 725.7 1136.7 725.2C1136.7 725.2 1136.7 725.2 1136.7 725.2C1136.7 725.2 1136.7 725.2 1136.7 725.2C1136.7 725.2 1136.7 725.2 1136.7 725.2C1136.7 725.2 1136.8 725.2 1136.8 725.2C1136.8 725.2 1136.7 725.2 1136.7 725.2C1136.7 725.2 1136.7 725.2 1136.7 725.2C1136.7 725.2 1136.7 725.2 1136.7 725.2C1136.7 725.2 1136.8 725.2 1136.8 725.2H1136.8C1136.8 725.2 1136.8 725.2 1136.8 725.2H1136.8C1136.8 725.2 1136.8 725.2 1136.8 725.2C1136.8 725.2 1136.8 725.2 1136.8 725.2C1136.9 725.2 1136.9 725.2 1136.9 725.2C1136.9 725.2 1136.9 725.2 1136.9 725.2C1136.9 725.2 1136.9 725.2 1136.9 725.2C1136.9 725.2 1136.9 725.2 1136.9 725.2C1136.9 725.2 1136.9 725.1 1136.9 725.1C1136.9 725.1 1136.9 725.1 1137 725.1C1137.0 725.1 1137.1 725.1 1137.1 725.1C1137.9 724.9 1138.6 724.7 1139.4 724.5C1139.4 724.5 1139.4 724.5 1139.4 724.5C1139.4 724.5 1139.4 724.5 1139.4 724.5C1139.4 724.5 1139.4 724.5 1139.4 724.5C1142.9 723.6 1146.4 722.7 1149.9 721.9C1150.8 721.6 1151.8 721.4 1152.7 721.1C1152.7 721.1 1152.8 721.1 1152.8 721.1C1153.9 720.8 1155.1 720.5 1156.2 720.2C1156.2 720.2 1156.2 720.2 1156.2 720.2C1156.2 720.2 1156.3 720.2 1156.3 720.2C1157.7 719.7 1159.2 719.3 1160.7 718.8C1160.7 718.8 1160.8 718.8 1160.8 718.8C1161.2 718.6 1161.6 718.5 1162.0 718.4C1163.3 718.0 1164.7 717.6 1166.0 717.3C1166.8 717.0 1167.6 716.8 1168.5 716.6C1169.8 716.2 1171.1 715.9 1172.4 715.6C1177.8 713.3 1183.2 710.8 1188.6 708.1C1221 694.4 1252.5 677.7 1278.5 654.1C1297.1 641.1 1313.0 624.5 1325.7 605.5C1328.9 600.9 1331.8 596.1 1334.6 591.2C1336.2 588.0 1340.7 581.7 1335.6 579.7C1334.9 579.6 1334.4 579.7 1333.9 579.9C1333.2 579.9 1332.6 580.1 1332.0 580.4C1330.2 580.9 1328.4 581.5 1326.5 582.0C1322.6 583.1 1318.6 584.0 1314.5 584.9C1316.6 581.4 1318.6 577.9 1320.5 574.3C1324.5 566.9 1328.4 559.4 1332.3 551.9L1332.4 551.8Z';
+  let r;
+  return{
+    id:'fear',name:'Страх',col:COL,grad:'#4A3A68 0,#4A3A68 360px,#6E5C8E 560px,#CDBCD6 860px,#F4DFD9 1080px',end:7100,
+    tags:['тревога','испуг','беспокойство'],
+    desc:'Страх появляется, когда что-то угрожает тебе или&nbsp;близким. Он&nbsp;помогает вовремя заметить опасность и&nbsp;защититься.',
+    say:'Выглядывает и осматривается. Одна буква падает, панда ныряет за плашку, а остальные буквы сбиваются в кучку. Потом выдыхает, и дрожь проходит.',
+    build(){
+      const L=word('Страх');
+      // eyes, drops and shiver lines are the ones from the file
+      const EP='M-29 -25C-19 -37 11 -39 25 -23C36 -8 36 17 25 29C11 39 -13 37 -24 24C-35 10 -38 -12 -29 -25Z';
+      const eye=i=>`<g class="eye"><path d="${EP}" fill="#CC4E2E" stroke="#CC4E2E" stroke-width="13" stroke-linejoin="round"/><path d="${EP}" fill="#fff"/><clipPath id="ec${i}"><path d="${EP}"/></clipPath><g clip-path="url(#ec${i})"><g class="iris"><ellipse cy="-1" rx="28.5" ry="26.8" transform="rotate(-42 0 -1)" fill="#452C32"/><g transform="translate(2 -1) scale(.83)"><ellipse rx="26" ry="21.5" transform="rotate(14)" fill="#774C4A"/><g class="pup"><ellipse cx="-5.6" cy="-2.5" rx="10.9" ry="12.2" transform="rotate(24 -5.6 -2.5)" fill="#fff"/><ellipse cx="2" cy=".5" rx="13.9" ry="12.2" transform="rotate(10 2 .5)" fill="#3B2324"/></g></g></g></g><path d="${EP}" stroke="#3B2324" stroke-width="2.8" stroke-linejoin="round"/></g>`;
+      $('back').innerHTML=`<g clip-path="url(#low)"><g id="panda">${img('f-head',[558.3,161.7,782.5,589.2])}<g id="eL">${img('f-earl',[563.3,141.7,240.0,346.7])}</g><g id="eR">${img('f-earr',[1087.5,141.7,240.0,345.8])}</g>${eye(0)}${eye(1)}<g id="tw" stroke="#7A3A3A" stroke-width="4.5" stroke-linecap="round"><path d="M755 510C745 522 745 537 756 546M742 518C732 525 732 533 743 538M1129 510C1139 522 1139 537 1128 546M1142 518C1152 525 1152 533 1141 538"/></g><g id="bL">${img('f-browl',[762.5,383.3,105.0,90.0])}</g><g id="bR">${img('f-browr',[1018.3,383.3,105.0,89.2])}</g>
+        ${SW.map(()=>`<g class="sw"><path d="M0 -30C10 -12 19 -2 19 12A19 19 0 0 1 -19 12C-19 -2 -10 -12 0 -30Z" fill="#8A9BCD"/><path d="M4 -22C12 -8 19 0 19 12A19 19 0 0 1 -2 31C14 22 12 0 4 -22Z" fill="#7583B4"/><path d="M-10 8C-11 16 -7 21 -2 23" stroke="#fff" stroke-width="3.6" stroke-linecap="round"/></g>`).join('')}</g>
+        <clipPath id="hs"><path id="hse" d="${SIL}"/></clipPath><rect id="hsh" clip-path="url(#hs)" x="60" y="195.4" width="270" height="12" fill="#3B2324" opacity=".3"/></g>`;
+      $('plate').innerHTML=plate(L,COL);
+      const paw=(s,b,c)=>`<g class="pw_"><g clip-path="url(#inpl)"><g class="pin">${img('f-sh'+s,c)}</g></g><g class="pin">${img('f-paw'+s,b)}</g></g>`;
+      const WV='M0 0C10 14 -8 26 2 40C10 52 -6 62 2 76',wav=(x,a)=>`<g class="wv"><g transform="translate(${x} 127) rotate(${a}) scale(.27)" stroke="#C3D2F0" stroke-linecap="round"><path d="${WV}" stroke-width="7"/><path d="${WV}" transform="translate(20 14) scale(.8)" stroke-width="7.5"/></g></g>`;
+      $('front').innerHTML=`${wav(66,6)}${wav(324,-6)}${paw('l',[597.5,674.2,227.5,185.0],[597.5,703.3,227.5,173.3])}${paw('r',[1065.0,674.2,228.3,180.0],[1065.0,697.5,228.3,173.3])}<g id="clk" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path/><path/><path/></g>`;
+      const all=q=>[...$('stage').querySelectorAll(q)];
+      r={L,lt:all('.lt'),eye:all('.eye'),iris:all('.iris'),pup:all('.pup'),sw:all('.sw'),paw:all('.pw_'),wv:all('.wv'),clk:[...$('clk').children]};
+    },
+    draw(t){
+      // how scared she is right now
+      const scare=p(t,2450,450)*.55+(t>CLACK?.45:0),calm=p(t,5200,500)*.45,
+        // then it lets go: she looks around once more, breathes out and stops trembling for good
+        ease=io(p(t,CALM,1150)),s=Math.max(0,scare-calm)*(1-ease);
+      const tr=(f,a=1)=>Math.sin(t*f)*s*a;
+      // height of the head: 0 is the final pose, bigger is lower, px
+      let h=150;
+      if(t<2150)h=mix(150,17,io(p(t,1180,480)));else if(t<CLACK+20)h=mix(17,0,io(p(t,2150,280)));
+      else if(t<DIVE)h=-15*out(p(t,CLACK+20,90));else if(t<BACK)h=mix(-15,152,inn(p(t,DIVE,150)));
+      else h=t<5200?mix(152,17,io(p(t,BACK,480))):mix(17,0,io(p(t,5200,330)));
+      const shock=p(t,CLACK+10,70)*(1-p(t,DIVE+200,200)),lift=hump(t,CLACK+10,260);
+      movePlate(t,ring(t,900,.03,.012)*1.6+ring(t,1120,.03,.012)*1.6+ring(t,CLACK,.03,.009)*3+ring(t,DIVE+130,.03,.01)*3+tr(.13,.5),0,tr(.061,.3),tr(.097,1.1));
+      const sigh=-4.5*hump(t,6150,620)+3*hump(t,6620,700),x=tr(.104,1.5),y=h+tr(.131,.7)+sigh+Math.sin((t-7000)*.0019)*1.3*p(t,7000,800),M=`translate(${(195+x).toFixed(2)} ${(199+y).toFixed(2)}) scale(${K}) translate(-945 -649)`;
+      set($('panda'),'transform',M);set($('hse'),'transform',M);show($('panda'),t<1150?0:1);show($('hsh'),t<1150?0:.3);
+      // ears flick back when she listens, stand up at the noise
+      const ear=Math.sin(t*.09)*s*1.6+(p(t,1700,120)-p(t,2150,300))*-7+shock*9-(1-shock)*p(t,BACK,400)*(1-p(t,5200,400))*10+ease*2.5;
+      set($('eL'),'transform',`rotate(${(-ear).toFixed(2)} 700 330)`);set($('eR'),'transform',`rotate(${ear.toFixed(2)} 1190 330)`);
+      const bw=shock*-20-s*6;set($('bL'),'transform',`translate(0 ${bw}) rotate(${2.5-2.5*s-6*shock} 815 428)`);set($('bR'),'transform',`translate(0 ${bw}) rotate(${-2.5+2.5*s+6*shock} 1071 428)`);
+      // eyes: look around, blink, go huge at the noise
+      let gx=0,gy=0;for(let i=0;i<LOOK.length;i++){const [a,b,c]=LOOK[i],k=out(p(t,a,130));if(t>=a){gx=mix(gx,b,k);gy=mix(gy,c,k)}}
+      // quiet after that: a slow glance to the side and a blink now and then
+      const IDLE=7600,PER=4600,q0=t>IDLE?(t-IDLE)%PER:-1,sd=Math.floor((t-IDLE)/PER)%2?-1:1;
+      if(q0>=0){const k=out(p(q0,700,320))*(1-out(p(q0,1900,320)));gx=mix(0,8*sd,k);gy=mix(3,2,k)}
+      const bl=Math.max(hump(t,1880,150),hump(t,4300,150),hump(t,5420,150),hump(t,6560,420),q0>=0?hump(q0,3100,210):0),open=Math.max(.07,1-bl)*(1+shock*.2),wide=1+shock*.16;
+      r.eye.forEach((e,i)=>set(e,'transform',`translate(${EY[i][0]} ${EY[i][1]}) scale(${((i?-1:1)*1.12*wide).toFixed(3)} ${(1.12*open).toFixed(3)})`));
+      r.iris.forEach((e,i)=>set(e,'transform',`translate(${((i?-1:1)*(gx*.62+tr(.17,1.6))).toFixed(2)} ${(gy*.6).toFixed(2)}) scale(${(1-shock*.16).toFixed(3)})`));r.pup.forEach(e=>set(e,'transform',`scale(${(1-shock*.25).toFixed(3)})`));
+      show($('tw'),s*(.4+.6*Math.abs(Math.sin(t*.012))));
+      // sweat runs down and starts over
+      r.sw.forEach((e,i)=>{const [a,b,z]=SW[i],per=1500+i*170,q=((t+i*520)%per)/per,on=p(t,2350+i*60,250)*(1-p(t,CALM+100+i*90,450));show(e,on*Math.min(1,q*8)*cl((1-q)*4));set(e,'transform',T(a+(a-943)*.04*q,b-14+q*46-shock*24,(a>1150?6:a<720?-6:0),z*(.7+.3*Math.min(1,q*5))))});
+      // paws grab the edge one after the other and hold on even when she is gone
+      r.paw.forEach((e,i)=>{
+        const a=i?860:640,up=out(p(t,a,170)),dn=inn(p(t,a+170,100)),q=t<a+170?mix(58,-36,up):mix(-36,0,dn),sl=(p(t,DIVE+60,140)-p(t,BACK+250,350))*3.5,jit=tr(.12+i*.017,.9)+(t>DIVE&&t<BACK?Math.sin(t*.15+i)*.7:0);
+        show(e,t<a?0:1);set(e,'clip-path',t<a+175?'url(#above)':'');
+        for(const g of e.querySelectorAll('.pin'))set(g,'transform',`translate(${(195+(i?-1:1)*0+jit).toFixed(2)} ${(199+q+sl-hump(t,CLACK+10,170)*9).toFixed(2)}) scale(${K}) translate(-945 -739)`);
+      });
+      r.wv.forEach((e,i)=>{show(e,s*(.45+.55*Math.abs(Math.sin(t*.011+i*1.4)))*(t>DIVE&&t<BACK?.25:1));set(e,'transform',`translate(${Math.sin(t*.05+i)*1.6*s} ${h*.6+Math.sin(t*.04+i*2)*1.2*s})`)});
+      // letters: the last one falls over, the others jump away and huddle, then it sneaks back in
+      const hud=back(p(t,DIVE+90,260))*(1-io(p(t,CALM+350,900))),mid=r.L[2].x,gap=3.1,lean=[6,3,0,-3,-6];
+      r.L.forEach((l,i)=>{
+        const j=s*(.7+hud*.5),jx=Math.sin(t*.13+i*2.1)*j,jy=Math.sin(t*.157+i*1.3)*j*.9,hop=hump(t,CLACK+30+i*14,230)*9+hump(t,DIVE+90+i*30,240)*8*(i<4?1:0);
+        let x=l.x+(2-i)*gap*hud,yy=l.y-hop,a=lean[i]*hud+Math.sin(t*.12+i)*j*1.5;
+        if(i===4){
+          const f=inn(p(t,2830,CLACK-2830)),w=hump(t,2560,250)*7-hump(t,2700,200)*5,b=ring(t,CLACK,.03,.011)*5,back_=io(p(t,HOP,330)),H=hump(t,HOP,330)*15;
+          const x1=l.x+l.w*.62,a1=88;      // lies on its side
+          x=mix(mix(l.x,x1,f),l.x-2*gap*hud,back_);yy=mix(l.y-f*2.5,l.y,back_)-H;a=mix(mix(w,a1,f)-Math.abs(b)*1.4,lean[4]*hud,back_)+Math.sin(t*.12+4)*j*1.5;
+        }
+        set(r.lt[i],'transform',T(x+jx,yy+jy,a));
+      });
+      const c=p(t,CLACK,240),[lx,ly]=[r.L[4].x+30,r.L[4].y-2];show($('clk'),c>0&&c<1?1:0);
+      if(c>0&&c<1)r.clk.forEach((e,i)=>{const a=[-1.15,-.45,.25][i],q=11+out(c)*10,z=q+8*(1-c);set(e,'stroke',COL);set(e,'d',`M${lx+Math.cos(a)*q} ${ly+Math.sin(a)*q}L${lx+Math.cos(a)*z} ${ly+Math.sin(a)*z}`)});
+    }
+  };
+})());
+
+return{e:EMO[0],p:document.getElementById(X+'p')}}),
+scene('ds',(X,ns)=>{
+// shared helpers: time curves, the plate, the letters
+const $=i=>document.getElementById(X+i);
+const cl=t=>Math.max(0,Math.min(1,t)),p=(t,a,d)=>cl((t-a)/d),mix=(a,b,k)=>a+(b-a)*k;
+const out=k=>1-(1-k)**3,inn=k=>k*k,io=k=>k<.5?4*k*k*k:1-((-2*k+2)**3)/2,back=k=>1+2.4*(k-1)**3+1.4*(k-1)**2;
+const hump=(t,a,d)=>Math.sin(p(t,a,d)*Math.PI);                       // one bump: 0 - 1 - 0
+const ring=(t,a,f,z)=>t<a?0:Math.exp(-(t-a)*z)*Math.sin((t-a)*f);      // a hit that rings and dies out
+const T=(x,y,r=0,sx=1,sy=sx)=>`translate(${x.toFixed(2)} ${y.toFixed(2)}) rotate(${r.toFixed(2)}) scale(${sx.toFixed(3)} ${sy.toFixed(3)})`;
+const set=(e,k,v)=>e.setAttribute(k,typeof v==='string'&&v.startsWith('url(#')?ns(v):v),show=(e,v)=>{e.style.opacity=v};
+const P={x:24,y:199,w:342,h:116,cx:195,cy:257};                        // the plate on the 390 px screen
+const EMO=[];
+
+// word split into letters, each one can move on its own
+const mc=document.createElement('canvas').getContext('2d');
+function word(name){
+  mc.font='700 46px Geologica, system-ui, sans-serif';
+  const sp=-.92,m=mc.measureText(name),n=name.length,full=m.width+sp*n,x0=P.cx-full/2,base=P.cy+(m.fontBoundingBoxAscent-m.fontBoundingBoxDescent)/2;
+  return [...name].map((c,i)=>{const a=mc.measureText(name.slice(0,i)).width+sp*i,b=mc.measureText(name.slice(0,i+1)).width+sp*i;return{c,w:b-a,x:x0+(a+b)/2,y:base}});
+}
+const letters=(L,col,cls='lt')=>L.map(l=>`<g class="${cls}" transform="translate(${l.x} ${l.y})"><text x="${-l.w/2}" y="0" fill="${col}">${l.c}</text></g>`).join('');
+const plate=(L,col)=>`<rect x="${P.x}" y="${P.y}" width="${P.w}" height="${P.h}" rx="24" fill="#fff"/>${letters(L,col)}`;
+const img=(id,b)=>`<image id="${id}" href="assets/${id}.webp" x="${b[0]}" y="${b[1]}" width="${b[2]}" height="${b[3]}"/>`;
+
+// plate appears, takes hits: dy in px, sq = squash
+function movePlate(t,dy=0,sq=0,rot=0,dx=0){
+  const k=out(p(t,200,600)),s=mix(.9,1,k),land=dy;
+  set($('plate'),'transform',`translate(${P.cx+dx} ${P.cy+land}) rotate(${rot}) scale(${s*(1+sq)} ${s*(1-sq)}) translate(${-P.cx} ${-P.cy})`);
+  show($('plate'),k);show($('glow'),k);$('glow').style.transform=`translate(${dx}px,${land}px) rotate(${rot}deg) scale(${s})`;
+}
+// while a panda rises she is cut by the top edge of the plate, then her paws slide over it
+const edge=k=>set($('edgeR'),'height',mix(499,560,k));
+const line=a=>'M'+a.map(q=>q[0].toFixed(1)+' '+q[1].toFixed(1)).join('L');
+
+// Disgust: a blob of goo lands on the plate, she jumps back and waves it off
+EMO.push((()=>{
+  const K=.2084,COL='#B48539',GOO='#93A83A',DARK='#6E8226',LITE='#D3DE86',HIT=2230,POP=4150,PER=3600;
+  // drips: x, half width, length below the edge, start delay, speed. The word starts at x 47, y 240:
+  // the long one runs down the empty margin on the left, the rest stop above the letters
+  const dr=[[29,8.6,108,420,.0011],[54,8,17,120,.0014],[73,8.5,7,0,.0016],[92,9,20,60,.0012],[111,7.5,6,260,.0014],[128,8,15,200,.0011],[146,6,6,420,.0012]];
+  const TIP=199+9+107;
+  const fl=[[-1,-250,5],[-.72,-330,6],[-.4,-390,4.5],[.1,-430,5.5],[.42,-370,6.5],[.7,-330,4.5],[1,-260,6],[1.2,-190,4.5]];
+  let r;
+  return{
+    id:'disgust',name:'Отвращение',col:COL,grad:'#B48539 0,#B48539 360px,#C79F5E 560px,#EBD8B8 860px,#F4DFD9 1080px',end:5200,
+    tags:['неприязнь','брезгливость','презрение'],
+    desc:'Отвращение говорит «держись подальше». Оно включается рядом с&nbsp;тем, что кажется грязным, опасным или&nbsp;неправильным.',
+    say:'На плашку плюхается слизь. Панда отскакивает и машет лапами, а пузырь лопается и добивает.',
+    build(){
+      const L=word('Отвращение');
+      $('back').innerHTML=`<g clip-path="url(#low)"><g id="panda"><g id="bod">${img('d-back',[574.2,570.0,870.0,331.7])}</g><g id="head">${img('d-head',[659.2,69.2,750.8,616.7])}</g><g id="pL">${img('d-pawl',[469.2,464.2,269.2,437.5])}</g><g id="pF">${img('d-pawf',[743.3,596.7,323.3,305])}</g></g></g>`;
+      $('plate').innerHTML=`${plate(L,COL)}<g id="goo"><path id="gs" fill="${DARK}" opacity=".28"/><path id="gd" fill="${DARK}"/><path id="gg" fill="${GOO}"/>${dr.map(()=>`<path class="hl" stroke="${LITE}" stroke-width="3" stroke-linecap="round"/>`).join('')}<path d="M46 193C56 189.4 67 189 77 191" stroke="${LITE}" stroke-width="3.4" stroke-linecap="round"/><path d="M85 192.6L89 193.4" stroke="${LITE}" stroke-width="3.4" stroke-linecap="round"/><path id="drop" d="M0 -8.6C2.2 -4.6 5 -2 5 1.6A5 5 0 0 1 -5 1.6C-5 -2 -2.2 -4.6 0 -8.6Z" fill="${GOO}"/></g>
+        <g id="bub"><circle r="9" fill="#A9BC4F"/><circle r="9" stroke="${DARK}" stroke-width="1.6"/><path d="M-5 -2A5.4 5.4 0 0 1 -.6 -5.6" stroke="#fff" stroke-width="2" stroke-linecap="round"/></g><g id="pops" stroke="${DARK}" stroke-width="2.2" stroke-linecap="round">${[-150,-110,-70,-30].map(()=>'<path class="pp"/>').join('')}</g>`;
+      $('front').innerHTML=`<path id="blob" fill="${GOO}"/><path id="blobh" stroke="${LITE}" stroke-width="3.4" stroke-linecap="round" d="M-5 4A8 8 0 0 0 -1 10"/>${fl.map(()=>`<g class="fd"><path d="M0 -8.6C2.2 -4.6 5 -2 5 1.6A5 5 0 0 1 -5 1.6C-5 -2 -2.2 -4.6 0 -8.6Z" fill="${GOO}"/></g>`).join('')}
+        <g id="fly"><g id="w1"><ellipse cx="-3.4" cy="-4.4" rx="4.6" ry="2.7" transform="rotate(35 -3.4 -4.4)" fill="#fff" fill-opacity=".8"/></g><g id="w2"><ellipse cx="3.4" cy="-4.4" rx="4.6" ry="2.7" transform="rotate(-35 3.4 -4.4)" fill="#fff" fill-opacity=".8"/></g><ellipse rx="4.4" ry="3.2" fill="#2B2320"/><circle cx="4" cy="-.6" r="2.3" fill="#2B2320"/><circle cx="5" cy="-1.3" r=".9" fill="#CC4E2E"/></g>`;
+      r={hl:[...$('stage').querySelectorAll('.hl')],fd:[...$('stage').querySelectorAll('.fd')],pp:[...$('stage').querySelectorAll('.pp')]};
+    },
+    draw(t){
+      const g=t-HIT,pops=n=>POP+n*PER,n=Math.max(0,Math.floor((t-POP+1000)/PER)),pop=pops(n),last=t>=pop?pop:pop-PER;
+      const up=t<960?mix(760,-44,out(p(t,520,440))):mix(-44,0,out(p(t,960,220)));
+      movePlate(t,ring(t,1130,.026,.009)*2.4+ring(t,HIT,.026,.0075)*7,0,-ring(t,HIT,.017,.0055)*1.4);
+      // jump back at the splat, half a step forward again, another flinch when the bubble pops
+      const jump=g<0?0:Math.min(1,g/110)*(.5+.5*Math.exp(-Math.max(0,g-480)*.004)),fl2=last>=POP&&t>=last?Math.exp(-(t-last)*.0045)*Math.min(1,(t-last)/70):0;
+      const rec=jump*1+fl2*.45,brr=hump(t,HIT+420,820),shake=Math.sin(t*.052)*brr;
+      set($('panda'),'transform',`translate(${181.8+rec*13} ${200+(up-rec*10)*K+hump(t,HIT,240)*-6}) scale(${K}) translate(-945 -779)`);show($('panda'),t<520?0:1);
+      set($('bod'),'transform',`skewX(${-rec*3}) translate(${rec*40} 0)`);
+      set($('head'),'transform',`rotate(${rec*8+shake*3+Math.sin(t*.0019)*.7} 1020 690)`);
+      // paws are hidden first and shoot up at the splat
+      const a=back(p(t,HIT+60,230)),b=back(p(t,HIT+130,250)),wv=hump(t,HIT+380,1000),w=Math.sin(t*.034)*wv,idle=Math.sin(t*.0034)*2;
+      set($('pL'),'transform',`translate(${-rec*50-10*a} ${mix(420,-14,a)-fl2*26}) rotate(${w*13-3+idle+fl2*8} 640 790)`);
+      set($('pF'),'transform',`translate(${-rec*46} ${mix(300,-6,b)-fl2*22}) rotate(${-w*12-idle-fl2*7} 905 800)`);
+      // the falling blob
+      const f=p(t,HIT-380,380),bl=$('blob');show(bl,f>0&&f<1?1:0);show($('blobh'),f>0&&f<1?1:0);
+      if(f>0&&f<1){const y=mix(-46,182,f**1.7),st=1+f*.9;set(bl,'d',`M0 ${-26*st}C5 ${-13*st} 15 -5 15 5A15 14 0 0 1 -15 5C-15 -5 -5 ${-13*st} 0 ${-26*st}Z`);set(bl,'transform',T(80,y));set($('blobh'),'transform',T(80,y))}
+      show($('goo'),g>=0?1:0);
+      if(g>=0){
+        const sq=1-Math.exp(-g*.016)*Math.cos(g*.021),len=dr.map(([,,l,d,s],i)=>l*(1-Math.exp(-Math.max(0,g-140-d)*s*1.25))+Math.sin(t*.0016+i*2)*1.3*cl(g/2500));
+        const sp=io(p(g,70,620)),x0=mix(38,17,sp),x1=mix(140,158,sp),xs=[];for(let q=0;q<=150;q++)xs.push(mix(x0,x1,q/150));
+        const side=x=>Math.min(1,Math.sqrt(cl((x-x0)/15))*1,Math.sqrt(cl((x1-x)/15)));
+        const low=(x,k=0)=>{const b=8*side(x);let v=b;dr.forEach(([cx,w],i)=>{const u=Math.abs(x-cx)/(w*1.02);v=Math.max(v,b+(len[i]+1)*Math.exp(-(u**3.4))+2*side(x)*Math.exp(-((u*.55)**2)))});return 199+(v+k*Math.min(1,side(x)*1.6))*sq};
+        const top=x=>199-(side(x)*(9+2.4*Math.sin(x*.11)+1.6*Math.sin(x*.24+1)))*(sq+ring(t,HIT,.02,.006)*.5);
+        const up_=xs.map(x=>[x,top(x)]).reverse(),d=k=>line([...xs.map(x=>[x,low(x,k)]),...up_])+'Z';
+        set($('gg'),'d',d(0));set($('gd'),'d',d(2.4));set($('gs'),'d',d(6));
+        r.hl.forEach((e,i)=>{const [cx,w]=dr[i],l=len[i],y=199+9+l;show(e,l>11?1:0);set(e,'d',`M${cx-w*.38} ${y-Math.min(20,l*.4)-6}L${cx-w*.38} ${y-7}`)});
+      }
+      // a drop gathers at the tip of the long drip and lets go
+      const dq=((t-HIT-3300)%2600+2600)%2600,dg=p(dq,0,900),df=Math.max(0,dq-900)/1000,dy=520*df*df;
+      show($('drop'),t>HIT+3300&&dy<34?cl((34-dy)/12):0);set($('drop'),'transform',T(29,TIP-1+dg*4+dy,0,.35+.5*dg));
+      r.fd.forEach((e,i)=>{const [vx,vy,s]=fl[i],q=g/1000;const fy=190+vy*q+640*q*q;show(e,q>.03&&q<.85?cl((.85-q)*6)*(vy+1280*q>0?cl((222-fy)/16):1):0);if(q>0)set(e,'transform',T(82+vx*(150+i*9)*q,190+vy*q+640*q*q,Math.atan2(vx*150,-(vy+1280*q))*57.3,s/5))});
+      // bubble swells for a second and pops
+      const bk=p(t,pop-1000,900),alive=t>=pop-1000&&t<pop&&g>0;show($('bub'),alive?1:0);
+      set($('bub'),'transform',T(108,197-bk*5,0,Math.max(.01,back(bk)*(1+Math.sin(t*.02)*.04)),Math.max(.01,back(bk)*(1-Math.sin(t*.02)*.04))));
+      const pk=t>=last&&last>=POP?p(t,last,260):0;show($('pops'),pk>0&&pk<1?1:0);
+      r.pp.forEach((e,i)=>{const A=[-160,-115,-65,-20][i]*Math.PI/180,q=9+out(pk)*9,z=q+7*(1-pk);set(e,'d',`M${108+Math.cos(A)*q} ${192+Math.sin(A)*q}L${108+Math.cos(A)*z} ${192+Math.sin(A)*z}`)});
+      // and of course a fly
+      const fa=p(t,3050,900),ft=t-3050,fx=mix(-30,50+Math.sin(ft*.0023)*24+Math.sin(ft*.0071)*8,out(fa)),fy=mix(120,148+Math.sin(ft*.0037+1)*14+Math.cos(ft*.0093)*5,out(fa)),fw=Math.cos(ft*.0023)<0&&fa>=1?-1:1;
+      show($('fly'),t>3050?1:0);set($('fly'),'transform',T(fx,fy,Math.sin(ft*.006)*10,fw*1.35,1.35));
+      set($('w1'),'transform',`scale(1 ${.5+.5*Math.abs(Math.sin(t*.06))})`);set($('w2'),'transform',`scale(1 ${.5+.5*Math.abs(Math.cos(t*.06))})`);
+    }
+  };
+})());
+
+return{e:EMO[0],p:document.getElementById(X+'p')}}),
+scene('sd',(X,ns)=>{
+// shared helpers: time curves, the plate, the letters
+const $=i=>document.getElementById(X+i);
+const cl=t=>Math.max(0,Math.min(1,t)),p=(t,a,d)=>cl((t-a)/d),mix=(a,b,k)=>a+(b-a)*k;
+const out=k=>1-(1-k)**3,inn=k=>k*k,io=k=>k<.5?4*k*k*k:1-((-2*k+2)**3)/2,back=k=>1+2.4*(k-1)**3+1.4*(k-1)**2;
+const hump=(t,a,d)=>Math.sin(p(t,a,d)*Math.PI);                       // one bump: 0 - 1 - 0
+const ring=(t,a,f,z)=>t<a?0:Math.exp(-(t-a)*z)*Math.sin((t-a)*f);      // a hit that rings and dies out
+const T=(x,y,r=0,sx=1,sy=sx)=>`translate(${x.toFixed(2)} ${y.toFixed(2)}) rotate(${r.toFixed(2)}) scale(${sx.toFixed(3)} ${sy.toFixed(3)})`;
+const set=(e,k,v)=>e.setAttribute(k,typeof v==='string'&&v.startsWith('url(#')?ns(v):v),show=(e,v)=>{e.style.opacity=v};
+const P={x:24,y:199,w:342,h:116,cx:195,cy:257};                        // the plate on the 390 px screen
+const EMO=[];
+
+// word split into letters, each one can move on its own
+const mc=document.createElement('canvas').getContext('2d');
+function word(name){
+  mc.font='700 46px Geologica, system-ui, sans-serif';
+  const sp=-.92,m=mc.measureText(name),n=name.length,full=m.width+sp*n,x0=P.cx-full/2,base=P.cy+(m.fontBoundingBoxAscent-m.fontBoundingBoxDescent)/2;
+  return [...name].map((c,i)=>{const a=mc.measureText(name.slice(0,i)).width+sp*i,b=mc.measureText(name.slice(0,i+1)).width+sp*i;return{c,w:b-a,x:x0+(a+b)/2,y:base}});
+}
+const letters=(L,col,cls='lt')=>L.map(l=>`<g class="${cls}" transform="translate(${l.x} ${l.y})"><text x="${-l.w/2}" y="0" fill="${col}">${l.c}</text></g>`).join('');
+const plate=(L,col)=>`<rect x="${P.x}" y="${P.y}" width="${P.w}" height="${P.h}" rx="24" fill="#fff"/>${letters(L,col)}`;
+const img=(id,b)=>`<image id="${id}" href="assets/${id}.webp" x="${b[0]}" y="${b[1]}" width="${b[2]}" height="${b[3]}"/>`;
+
+// plate appears, takes hits: dy in px, sq = squash
+function movePlate(t,dy=0,sq=0,rot=0,dx=0){
+  const k=out(p(t,200,600)),s=mix(.9,1,k),land=dy;
+  set($('plate'),'transform',`translate(${P.cx+dx} ${P.cy+land}) rotate(${rot}) scale(${s*(1+sq)} ${s*(1-sq)}) translate(${-P.cx} ${-P.cy})`);
+  show($('plate'),k);show($('glow'),k);$('glow').style.transform=`translate(${dx}px,${land}px) rotate(${rot}deg) scale(${s})`;
+}
+// while a panda rises she is cut by the top edge of the plate, then her paws slide over it
+const edge=k=>set($('edgeR'),'height',mix(499,560,k));
+const line=a=>'M'+a.map(q=>q[0].toFixed(1)+' '+q[1].toFixed(1)).join('L');
+
+// Sadness: she cries into the plate until the word floats. The word never sinks: tears fall behind it, the water over it is clear
+EMO.push((()=>{
+  const K=.2121,COL='#495476',EYE=[[162,144],[219,145.5]],BOT=315;
+  // [start, eye, size]: every next one comes sooner, the last one takes its time
+  const small=[1950,2420,2760,3020,3240,3430,3600,3750],big={t:3900,e:0,fall:4780},FALL=430;
+  const tears=small.map((s,i)=>({t:s,e:i%2,s:.95+i*.03,f:s+230}));
+  tears.push({t:big.t,e:0,s:3.3,f:big.fall,big:1});
+  const drop='M0 -8.6C2.2 -4.6 5 -2 5 1.6A5 5 0 0 1 -5 1.6C-5 -2 -2.2 -4.6 0 -8.6Z';
+  let r;
+  const land=q=>q.f+FALL,bigAt=big.fall+FALL;
+  const level=t=>{let l=0;for(const q of tears)l+=(q.big?15:5.4)*out(p(t,land(q),q.big?260:320));return l};
+  return{
+    id:'sadness',name:'Печаль',col:COL,grad:'#495476 0,#495476 360px,#747E9D 560px,#C7CCDC 860px,#F4DFD9 1080px',end:6800,
+    tags:['грусть','тоска','разочарование'],
+    desc:'Печаль приходит, когда мы&nbsp;теряем что-то важное или&nbsp;ожидания не&nbsp;сбываются. Она замедляет, чтобы было время прожить потерю.',
+    say:'Сначала капает потихоньку, потом все чаще. После последней, самой большой слезы буквы всплывают.',
+    build(){
+      const L=word('Печаль');
+      // every tear is drawn twice: over the panda above the line y 217, behind the letters below it
+      const tear=k=>[...tears,0,0].map(()=>`<g class="tr${k}"><path d="${drop}" fill="#8997C8"/><path d="M-2.6 2.2A2.8 2.8 0 0 0 -.4 4.4" stroke="#fff" stroke-width="1.3" stroke-linecap="round"/></g>`).join('')+Array.from({length:18},()=>`<path class="sp${k}" d="${drop}" fill="#8997C8"/>`).join('');
+      $('back').innerHTML=`<g clip-path="url(#low)"><g id="body">${img('s-body',[787.5,638.3,344.2,165.8])}</g></g>`;
+      $('plate').innerHTML=`<defs><clipPath id="lowt"><rect x="0" y="215.5" width="390" height="140"/></clipPath><linearGradient id="wa" x1="0" y1="240" x2="0" y2="315" gradientUnits="userSpaceOnUse"><stop stop-color="#8997C8" stop-opacity=".5"/><stop offset="1" stop-color="#5F6EA6" stop-opacity=".72"/></linearGradient></defs>
+        <rect x="24" y="199" width="342" height="116" rx="24" fill="#fff"/><g clip-path="url(#inpl)"><path id="wb" fill="#D3D9EC"/><path id="wf" fill="url(#wa)"/><g clip-path="url(#lowt)">${tear('B')}</g><path id="wl" stroke="#fff" stroke-width="2.4" stroke-opacity=".8"/>${letters(L,COL)}<path id="wg" fill="#8997C8" fill-opacity=".2"/></g>`;
+      $('front').innerHTML=`<g id="fc" clip-path="url(#edge)"><g id="slv">${img('s-slv',[483.3,472.5,950.8,189.2])}</g><g id="head">${img('s-head',[546.7,126.7,796.7,643.3])}<clipPath id="eyeW"><path d="M783 474H855V490C849 501 838 507 824 509.3C812 510 799 506 787 496.5Z"/></clipPath><g clip-path="url(#eyeW)"><g id="wat">${img('s-water',[785.8,485.0,68.3,25.0])}</g></g></g><g id="arms">${img('s-arms',[476.7,567.5,959.2,314.2])}</g></g>
+        <clipPath id="upt"><rect x="0" y="0" width="390" height="217"/></clipPath><g clip-path="url(#upt)">${tear('A')}</g>`;
+      const two=c=>{const a=$('stage').querySelectorAll('.'+c+'A'),b=$('stage').querySelectorAll('.'+c+'B');return[...a].map((e,i)=>[e,b[i]])};
+      r={L,lt:[...$('plate').querySelectorAll('.lt')],tr:two('tr'),sp:two('sp')};
+    },
+    draw(t){
+      // after the finale she keeps crying quietly: one tear every two seconds
+      const all=[...tears];for(let i=0;i<2;i++){const n=Math.floor((t-6900)/2100)-i;if(n>=0){const s=6900+n*2100;all.push({t:s,e:(n+1)%2,s:1,f:s+260,idle:1})}else all.push(null)}
+      const L=level(t),ys=BOT-L;
+      // heavy, slow climb; she flops on the edge and sighs
+      const h=t<1560?mix(860,-26,out(p(t,560,1000))):mix(-26,0,inn(p(t,1560,130)));
+      edge(p(t,1540,150));set($('fc'),'clip-path',t<1700?'url(#edge)':'');
+      const flop=ring(t,1690,.022,.008)*3,plop=ring(t,bigAt,.02,.006)*4;movePlate(t,flop+plop);
+      const sob=[...small,big.t].reduce((a,s)=>a+hump(t,s-60,420)*13,0)+p(t,1700,250)*(1-p(t,1950,400)*.5)*16,strain=p(t,big.t+150,300)*(t<big.fall?1:0);
+      const shake=strain*Math.sin(t*.09)*4,ty=h*K+flop+plop*.8,sigh=Math.sin(t*.0021)*3*p(t,5600,600);
+      const at=(x,y)=>`translate(${195.4+x*K} ${209.7+ty+y*K}) scale(${K}) translate(-956 -806)`;
+      set($('head'),'transform',at(shake,sob+sigh+hump(t,big.fall-120,300)*18));set($('arms'),'transform',at(0,0));set($('slv'),'transform',at(0,0));set($('body'),'transform',at(0,0));
+      // the eyes are dry at first, then the left one fills up; every tear takes a little of the water with it
+      const wk=io(p(t,1500,430)),dipw=all.reduce((a,q)=>a+(q&&!q.e?hump(t,q.f,520)*(q.big?9:4):0),0);set($('wat'),'transform',`translate(0 ${((1-wk)*27+dipw+Math.sin(t*.0031)*.8*wk).toFixed(2)})`);show($('wat'),t<1480?0:1);
+      show($('fc'),t<560?0:1);show($('body'),t<560?0:1);
+      // waves: a lazy one plus a ripple from every landed tear
+      const hits=all.filter(q=>q&&t>q.f+FALL&&t<q.f+FALL+2600),amp=Math.min(1,L/14)*(1.5+3.2*Math.exp(-Math.max(0,t-bigAt)*.0011)*(t>bigAt?1:0));
+      const wy=(x,ph=0)=>{let y=ys+Math.sin(x*.041+t*.0031+ph)*amp+Math.sin(x*.023-t*.0021+ph)*amp*.7;for(const q of hits){const g=t-q.f-FALL,d=Math.abs(x-EYE[q.e][0]);y-=(q.big?8:3)*Math.exp(-g*.0021-d*.009)*Math.cos(d*.07-g*.013)*Math.min(1,L/10)}return y};
+      const xs=Array.from({length:39},(_,i)=>20+i*9.2),f=line(xs.map(x=>[x,wy(x)])),b=line(xs.map(x=>[x,wy(x,1.9)-2.4]));
+      const on=L>.2?1:0;for(const i of ['wb','wf','wl','wg'])show($(i),on);
+      set($('wf'),'d',f+'L372 330L18 330Z');set($('wg'),'d',f+'L372 330L18 330Z');set($('wl'),'d',f);set($('wb'),'d',b+'L372 330L18 330Z');
+      // letters stay put until the water reaches them, then ride on it, only their feet are wet
+      r.L.forEach((l,i)=>{
+        const y=Math.min(l.y,wy(l.x)+7),k=cl((l.y-y)/7),d=Math.abs(l.x-EYE[0][0]),j=Math.max(0,ring(t,bigAt+d*1.1,.0085,.0035))*mix(15,8,cl(d/120));
+        const tilt=Math.max(-9,Math.min(9,(wy(l.x+10)-wy(l.x-10))*1.5))+Math.sin(t*.0017+i*1.9)*3.4;
+        set(r.lt[i],'transform',T(l.x+k*Math.sin(t*.0012+i*2.1)*1.4,Math.max(247,y-j),k*tilt+j*(l.x<EYE[0][0]?-.5:.5)));
+      });
+      // tears swell in the eye, run and drop
+      let s=0;
+      r.tr.forEach((e,i)=>{
+        const q=all[i];if(!q||t<q.t||t>q.f+FALL){e.forEach(o=>show(o,0));return}
+        const [ex,ey]=EYE[q.e],g=back(p(t,q.t,q.big?640:210)),f=p(t,q.f,FALL),wob=q.big?Math.sin(t*.03)*.06*(f?0:1):0,y0=ey+4+q.s*3.4,sz=q.s*g;
+        e.forEach(o=>show(o,1));const m=T(ex,mix(y0,Math.min(ys,BOT-4),f<.25?f*.35:mix(.0875,1,((f-.25)/.75)**1.7)),0,sz*(1+wob-hump(t,q.f,FALL)*.14),sz*(1-wob+hump(t,q.f,FALL)*.22));e.forEach(o=>set(o,'transform',m));
+      });
+      r.sp.forEach(e=>e.forEach(o=>show(o,0)));
+      for(const q of hits){const g=(t-q.f-FALL)/1000,n=q.big?14:4;if(g>.75||g<.03)continue;for(let i=0;i<n&&s<18;i++,s++){const a=(i+.5)/n*Math.PI,v=q.big?230+((i*53)%90):90+((i*37)%40),vx=-Math.cos(a)*v*.62,vy=-Math.sin(a)*v-30,e=r.sp[s],y=ys+vy*g+520*g*g,a_=vy+1040*g>0&&y>ys-3?0:cl((.72-g)*6),m=T(EYE[q.e][0]+vx*g,y,Math.atan2(vx,-(vy+1040*g))*57.3,q.big?.75+((i*7)%5)*.09:.42);e.forEach(o=>{show(o,a_);set(o,'transform',m)})}}
+    }
+  };
+})());
+
+return{e:EMO[0],p:document.getElementById(X+'p')}})];
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches,all=document.getElementById('all');
+const fit=()=>{all.style.transform=`scale(${innerWidth/1514})`};addEventListener('resize',fit);fit();
+let raf=0,prev=0,on=false;
+/* каждый следующий экран начинает чуть позже, дальше все живут сами; навели или нажали, играет сначала */
+const start=()=>S.forEach((s,i)=>{s.t=-i*650});
+const paint=()=>S.forEach(s=>s.e.draw(Math.max(0,s.t)));
+const tick=n=>{const d=Math.min(60,n-prev);prev=n;S.forEach(s=>s.t+=d);paint();raf=requestAnimationFrame(tick)};
+const see=v=>{if(v===on||still)return;on=v;cancelAnimationFrame(raf);if(v){prev=performance.now();raf=requestAnimationFrame(tick)}};
+S.forEach(s=>{const again=()=>{if(!still&&s.t>s.e.end+600)s.t=0};s.p.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')again()});s.p.addEventListener('click',again)});
+window.__at=t=>{see(false);S.forEach((s,i)=>s.t=Array.isArray(t)?t[i]:t);paint()};
+let ready=false;
+Promise.all([document.fonts.load('700 46px Geologica','Страх').catch(()=>0),new Promise(r=>setTimeout(r,60))]).then(()=>{
+  S.forEach(s=>s.e.build());start();if(still)S.forEach(s=>s.t=s.e.end);paint();
+  const im=[...document.querySelectorAll('.stage image')].map(i=>{const m=new Image;m.src=i.getAttribute('href');return m.decode().catch(()=>0)});
+  Promise.all([document.fonts.ready,...im]).then(()=>{ready=true;if(parent===window)see(true);else parent.postMessage({emo:1},'*')});
+});
+addEventListener('message',e=>{if(e.source!==parent||!e.data||!ready)return;if(e.data.do==='see')see(true);if(e.data.do==='hide')see(false)});
+</script>
+</body>
+</html>
